@@ -440,30 +440,24 @@ static void keepalive_timer_cb(lv_timer_t *timer)
 static void enviar_ack_cb(lv_event_t *e)
 {
     (void)e;
-    if (uart_send_json("{\"cmdACK\":{}}"))
-        panel_ui_notice("Enviado", "Aceptacion enviado correctamente");
-    else
-        panel_ui_notice("Error", "Error enviando aceptacion");
+    panel_ui_button_cooldown(objects.btn_ack);
+    /* Feedback: el botón queda bloqueado (cooldown); sin avisos */
+    uart_send_json("{\"cmdACK\":{}}");
 }
 
 static void do_reset(void *arg)
 {
     (void)arg;
-    if (uart_send_json("{\"cmdReset\":{}}")) {
-        panel_ui_set_unknown();          /* gris hasta el próximo estado (como el widget) */
-        panel_ui_notice("Enviado", "Reset enviado correctamente");
-    }
-    else
-        panel_ui_notice("Error", "Error enviando comando");
+    panel_ui_button_cooldown(objects.btn_reset);
+    uart_send_json("{\"cmdReset\":{}}");
+    panel_ui_set_unknown();          /* gris hasta el próximo estado (como el widget) */
 }
 
 static void do_test(void *arg)
 {
     (void)arg;
-    if (uart_send_json("{\"cmdTest\":{}}"))
-        panel_ui_notice("Enviado", "Test enviado correctamente");
-    else
-        panel_ui_notice("Error", "Error enviando test");
+    panel_ui_button_cooldown(objects.btn_test);
+    uart_send_json("{\"cmdTest\":{}}");
 }
 
 static void go_screen(enum ScreensEnum id)

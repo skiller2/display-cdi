@@ -11,6 +11,10 @@
 #define REFRESH_MS      200
 #define CLOCK_MIN_YEAR  2024    /* hora del sistema anterior a este año = no seteada -> "--:--:--" */
 #define CONN_TIMEOUT_MS 5000    /* sin JSON en este tiempo -> "Sin conexion con la central" */
+#define TOAST_MS        3500    /* duración del toast (igual que el widget) */
+#define BTN_COOLDOWN_MS 2000    /* botón deshabilitado tras enviar un comando */
+#define TOAST_COL_OK    0x198754
+#define TOAST_COL_ERR   0xdc3545
 
 static void show(lv_obj_t *o, bool on)
 {
@@ -102,58 +106,83 @@ static bar_look_t input_look(int st)
     }
 }
 
-/* Ventana de aviso (equivale a setAlert de la web): título, texto y botón OK */
-static void notice_ok_cb(lv_event_t *e)
+/* ---- Toast (aviso que se cierra solo) ------------------------------------ */
+static lv_obj_t   *s_toast;
+static lv_timer_t *s_toast_timer;
+
+static void toast_close(void)
 {
-    lv_obj_delete((lv_obj_t *)lv_event_get_user_data(e));
+    if (s_toast_timer) { lv_timer_delete(s_toast_timer); s_toast_timer = NULL; }
+    if (s_toast)       { lv_obj_delete(s_toast);         s_toast = NULL; }
 }
 
-void panel_ui_notice(const char *title, const char *text)
+static void toast_timer_cb(lv_timer_t *t)
 {
-    lv_obj_t *ov = lv_obj_create(lv_layer_top());
-    lv_obj_remove_style_all(ov);
-    lv_obj_set_size(ov, LV_PCT(100), LV_PCT(100));
-    lv_obj_set_style_bg_color(ov, lv_color_black(), 0);
-    lv_obj_set_style_bg_opa(ov, LV_OPA_50, 0);
-    lv_obj_add_flag(ov, LV_OBJ_FLAG_CLICKABLE);
+    (void)t;
+    s_toast_timer = NULL;      /* repeat_count 1: LVGL lo borra solo al terminar */
+    if (s_toast) { lv_obj_delete(s_toast); s_toast = NULL; }
+}
 
-    lv_obj_t *box = lv_obj_create(ov);
+static void toast_click_cb(lv_event_t *e)
+{
+    (void)e;
+    toast_close();
+}
+
+void panel_ui_toast(const char *title, const char *text, bool error)
+{
+    toast_close();             /* uno a la vez: el nuevo reemplaza al anterior */
+
+    lv_obj_t *box = lv_obj_create(lv_layer_top());
     lv_obj_set_size(box, 420, LV_SIZE_CONTENT);
-    lv_obj_center(box);
-    lv_obj_set_style_bg_color(box, lv_color_hex(0xf8f9fa), 0);
-    lv_obj_set_style_border_color(box, lv_color_black(), 0);
-    lv_obj_set_style_border_width(box, 2, 0);
+    lv_obj_align(box, LV_ALIGN_BOTTOM_MID, 0, -20);
+    lv_obj_set_style_bg_color(box, lv_color_hex(error ? TOAST_COL_ERR : TOAST_COL_OK), 0);
+    lv_obj_set_style_bg_opa(box, LV_OPA_90, 0);
+    lv_obj_set_style_border_width(box, 0, 0);
     lv_obj_set_style_radius(box, 8, 0);
-    lv_obj_set_style_pad_all(box, 16, 0);
-    lv_obj_set_style_pad_row(box, 12, 0);
-    lv_obj_set_style_text_color(box, lv_color_black(), 0);
+    lv_obj_set_style_pad_all(box, 12, 0);
+    lv_obj_set_style_pad_row(box, 4, 0);
+    lv_obj_set_style_shadow_width(box, 12, 0);
+    lv_obj_set_style_shadow_opa(box, LV_OPA_30, 0);
+    lv_obj_set_style_text_color(box, lv_color_white(), 0);
     lv_obj_set_flex_flow(box, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_flex_align(box, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+    lv_obj_set_flex_align(box, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
     lv_obj_remove_flag(box, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(box, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(box, toast_click_cb, LV_EVENT_CLICKED, NULL);
 
-    lv_obj_t *t = lv_label_create(box);
-    lv_obj_set_style_text_font(t, &lv_font_montserrat_24, 0);
-    lv_label_set_text(t, title);
+    if (title && title[0]) {
+        lv_obj_t *t = lv_label_create(box);
+        lv_obj_set_style_text_font(t, &lv_font_montserrat_24, 0);
+        lv_label_set_text(t, title);
+    }
+    if (text && text[0]) {
+        lv_obj_t *c = lv_label_create(box);
+        lv_obj_set_width(c, LV_PCT(100));
+        lv_obj_set_style_text_font(c, &lv_font_montserrat_20, 0);
+        lv_obj_set_style_text_align(c, LV_TEXT_ALIGN_CENTER, 0);
+        lv_label_set_long_mode(c, LV_LABEL_LONG_WRAP);
+        lv_label_set_text(c, text);
+    }
 
-    lv_obj_t *c = lv_label_create(box);
-    lv_obj_set_width(c, LV_PCT(100));
-    lv_obj_set_style_text_font(c, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_align(c, LV_TEXT_ALIGN_CENTER, 0);
-    lv_label_set_long_mode(c, LV_LABEL_LONG_WRAP);
-    lv_label_set_text(c, text);
+    s_toast = box;
+    s_toast_timer = lv_timer_create(toast_timer_cb, TOAST_MS, NULL);
+    lv_timer_set_repeat_count(s_toast_timer, 1);
+}
 
-    lv_obj_t *ok = lv_button_create(box);
-    lv_obj_set_size(ok, 140, 50);
-    lv_obj_set_style_bg_color(ok, lv_color_hex(0xf8f9fa), 0);
-    lv_obj_set_style_border_color(ok, lv_color_black(), 0);
-    lv_obj_set_style_border_width(ok, 2, 0);
-    lv_obj_set_style_radius(ok, 8, 0);
-    lv_obj_set_style_shadow_width(ok, 0, 0);
-    lv_obj_t *ol = lv_label_create(ok);
-    lv_obj_set_style_text_font(ol, &lv_font_montserrat_20, 0);
-    lv_label_set_text(ol, "OK");
-    lv_obj_center(ol);
-    lv_obj_add_event_cb(ok, notice_ok_cb, LV_EVENT_CLICKED, ov);
+/* ---- Bloqueo de botones tras un comando ---------------------------------- */
+static void cooldown_end_cb(lv_timer_t *t)
+{
+    lv_obj_t *btn = lv_timer_get_user_data(t);
+    if (btn) lv_obj_remove_state(btn, LV_STATE_DISABLED);
+}
+
+void panel_ui_button_cooldown(lv_obj_t *btn)
+{
+    if (!btn) return;
+    lv_obj_add_state(btn, LV_STATE_DISABLED);    /* LVGL no manda clicks a un objeto deshabilitado */
+    lv_timer_t *t = lv_timer_create(cooldown_end_cb, BTN_COOLDOWN_MS, btn);
+    lv_timer_set_repeat_count(t, 1);
 }
 
 /* Avisa una sola vez cuando una entrada PASA a 10 (ACK) o 11 (reset) */
@@ -165,8 +194,8 @@ static void check_input_notices(const panel_model_t *m)
         int n = m->inputs[i].number, st = m->inputs[i].status;
         if (n < 0 || n > PANEL_MAX_INPUTS) continue;
         if (!first && st != last[n]) {
-            if (st == 10) panel_ui_notice(TXT_ACK_INPUT_HDR, TXT_ACK_INPUT_TXT);
-            else if (st == 11) panel_ui_notice(TXT_RESET_INPUT_HDR, TXT_RESET_INPUT_TXT);
+            if (st == 10) panel_ui_toast(TXT_ACK_INPUT_HDR, TXT_ACK_INPUT_TXT, false);
+            else if (st == 11) panel_ui_toast(TXT_RESET_INPUT_HDR, TXT_RESET_INPUT_TXT, false);
         }
         last[n] = st;
     }
@@ -438,6 +467,11 @@ static void refresh_timer_cb(lv_timer_t *t)
 
 void panel_ui_start(void)
 {
+    /* Botones de comando: atenuados mientras están bloqueados (cooldown) */
+    lv_obj_t *cmd_btns[] = { objects.btn_ack, objects.btn_reset, objects.btn_test };
+    for (int i = 0; i < 3; i++)
+        if (cmd_btns[i]) lv_obj_set_style_opa(cmd_btns[i], LV_OPA_40, LV_PART_MAIN | LV_STATE_DISABLED);
+
     /* Lista de barras (falla de conexión + líneas + entradas): columna con scroll */
     if (objects.bars_list) {
         lv_obj_set_flex_flow(objects.bars_list, LV_FLEX_FLOW_COLUMN);
