@@ -12,7 +12,8 @@ python tools/serial_api.py COM5 http://192.168.1.50 --password CLAVE --poll 2 -v
 - `{"cmdGetData":"SSI_xxx"}` → `GET /api/...` → respuesta por serie.
 - `cmdACK` / `cmdReset` / `cmdTest` → `POST /api/cmd`.
 - `cfgGeneral` (Guardar en pantalla General) → `POST /api/cfg`; devuelve `RESULT`.
-- Estado y líneas: consulta cada `--poll` s, envía solo si cambian.
+- Estado y líneas: consulta cada `--poll` s, envía si cambian (o cada 30 s).
+- `localhost` se usa como `127.0.0.1` (evita ~2 s extra por pedido en Windows).
 - `SSI_GETINFOSYS` no tiene URL en la central.
 - Máximo 2048 B por trama.
 

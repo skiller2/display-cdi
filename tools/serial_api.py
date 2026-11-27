@@ -45,11 +45,14 @@ SSI_URL = {
 # Se consultan solos: la API no avisa cambios como lo hace la central por serie
 POLL = ("SSI_BARRAESTADOS", "SSI_ESTADOLINEAS")
 COMMANDS = ("cmdACK", "cmdReset", "cmdTest")
+# Sin cambios se reenvia igual cada RESEND_S (por si el display se reinicio)
+RESEND_S = 30
 
 
 class Bridge:
     def __init__(self, a):
-        self.base = a.url.rstrip("/")
+        # "localhost" en Windows prueba primero IPv6: ~2 s extra por pedido
+        self.base = a.url.rstrip("/").replace("//localhost", "//127.0.0.1")
         self.timeout = a.timeout
         self.verbose = a.verbose
         self.headers = {}
@@ -70,10 +73,13 @@ class Bridge:
     def forward(self, ssi, only_changes=False):
         """GET a la API y envío por serie."""
         obj = self.http(SSI_URL[ssi])
-        if only_changes and self.last.get(ssi) == obj:
+        # TIMESTAMP cambia siempre: no cuenta como cambio
+        data = {k: v for k, v in obj.items() if k != "TIMESTAMP"}
+        old, sent = self.last.get(ssi, (None, 0.0))
+        if only_changes and old == data and time.monotonic() - sent < RESEND_S:
             return
         self.ser.write(build_frame(obj))  # ValueError si supera 2048 B
-        self.last[ssi] = obj
+        self.last[ssi] = (data, time.monotonic())
         if self.verbose or (ssi != "SSI_TIEMPO"):
             print(f">> {ssi}" + (f" {json.dumps(obj)}" if self.verbose else ""))
 
