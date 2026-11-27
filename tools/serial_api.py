@@ -95,7 +95,7 @@ class Bridge:
             rta = self.http("/api/cmd", json.dumps(obj).encode())
             print("-- /api/cmd:", rta)
             self.last.clear()  # reenviar estado en la próxima consulta
-        elif "cfgGeneral" in obj:
+        elif "cfgGeneral" in obj or "cfgLines" in obj:
             rta = self.http("/api/cfg", json.dumps(obj).encode())
             print("-- /api/cfg:", rta)
             self.ser.write(build_frame(rta))  # {"RESULT":...} para el display

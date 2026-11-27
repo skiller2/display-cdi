@@ -148,8 +148,30 @@ def msg_lye():
                                       "numInputs": len(state["ENTRADAS"])}}
 
 
+def msg_cfg_lines():
+    """Igual que createJsonCfgLineas: "modo" de la configuracion es "type" en el estado."""
+    return {"MAC": MAC, "FILTER_ANLINES": cfg_general["FILTER-ANLINES"],
+            "cfgLines": [{"number": l["number"], "enable": l["enable"], "alias": l["alias"],
+                          "modo": l["type"], "cam": l["cam"]} for l in state["LINEAS"]]}
+
+
+def save_cfg_lines(new):
+    """Guardado desde la pantalla Lineas: solo lineas y campos que cambiaron."""
+    if not isinstance(new, list):
+        return {"RESULT": "ERROR"}
+    lines = {l["number"]: l for l in state["LINEAS"]}
+    for item in new:
+        line = lines.get(item.get("number"))
+        if line:
+            line.update({k: item[k] for k in ("enable", "alias", "cam") if k in item})
+            if "modo" in item:
+                line["type"] = item["modo"]
+    return {"RESULT": "OK"}
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
-GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye}
+GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
+            "SSI_CONFIGLINEAS": msg_cfg_lines}
 
 
 def save_cfg_general(new):
@@ -238,6 +260,11 @@ class Link:
                 elif "cfgGeneral" in obj:
                     if not self.paused:
                         self.send(save_cfg_general(obj["cfgGeneral"]), "RESULT cfgGeneral")
+                elif "cfgLines" in obj:
+                    if not self.paused:
+                        self.send(save_cfg_lines(obj["cfgLines"]), "RESULT cfgLines")
+                        time.sleep(0.15)
+                        self.send_all()
                 elif obj.get("cmd") == "getStatus":
                     print("   -> respondiendo getStatus")
                     self.send_all()

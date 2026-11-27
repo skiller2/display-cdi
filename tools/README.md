@@ -11,7 +11,7 @@ python tools/serial_api.py COM5 http://192.168.1.50 --password CLAVE --poll 2 -v
 
 - `{"cmdGetData":"SSI_xxx"}` → `GET /api/...` → respuesta por serie.
 - `cmdACK` / `cmdReset` / `cmdTest` → `POST /api/cmd`.
-- `cfgGeneral` (Guardar en pantalla General) → `POST /api/cfg`; devuelve `RESULT`.
+- `cfgGeneral` / `cfgLines` (Guardar en pantallas General y Líneas) → `POST /api/cfg`; devuelve `RESULT`.
 - Estado y líneas: consulta cada `--poll` s, envía si cambian (o cada 30 s).
 - `localhost` se usa como `127.0.0.1` (evita ~2 s extra por pedido en Windows).
 - `SSI_GETINFOSYS` no tiene URL en la central.
@@ -114,6 +114,8 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cmdACK":{}}` | Solo lo muestra |
 | `{"cmdGetData":"SSI_CONFIGRAL"}` | `cfgGeneral` |
 | `{"cmdGetData":"SSI_CANTLI"}` | `getCantLi` |
+| `{"cmdGetData":"SSI_CONFIGLINEAS"}` | `cfgLines` |
+| `{"cfgLines":[…]}` | Aplica en memoria, responde `{"RESULT":"OK"}` y envía el estado |
 | `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |
 | `{"cmdGetData":"SSI_TIEMPO"}` | `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}` (sin log; con `v` muestra pedido y respuesta, 1 por segundo; ver `k`) |
 
