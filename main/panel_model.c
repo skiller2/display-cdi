@@ -99,8 +99,7 @@ static int parse_bars(const cJSON *arr, panel_bar_t *out, int max)
     return n;
 }
 
-/* base64 -> bytes. Devuelve largo o -1. */
-static int b64_decode(const char *in, unsigned char *out, size_t out_max)
+int panel_b64_decode(const char *in, unsigned char *out, size_t out_max)
 {
     static const char *tbl = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     uint32_t acc = 0;
@@ -126,7 +125,7 @@ static bool parse_users(const char *b64)
     size_t max = strlen(b64);              /* decodificado <= codificado */
     unsigned char *buf = malloc(max + 1);
     if (!buf) return false;
-    int n = b64_decode(b64, buf, max);
+    int n = panel_b64_decode(b64, buf, max);
     if (n <= 0) { free(buf); return false; }
     buf[n] = '\0';
 

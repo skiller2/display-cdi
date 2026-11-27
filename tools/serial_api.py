@@ -16,6 +16,7 @@ import argparse
 import base64
 import json
 import queue
+import re
 import threading
 import time
 import urllib.request
@@ -43,12 +44,18 @@ SSI_URL = {
     "SSI_RZONES": "/api/config/zonasrobo",
 }
 # Se consultan solos: la API no avisa cambios como lo hace la central por serie
-POLL = ("SSI_BARRAESTADOS", "SSI_ESTADOLINEAS")
+# SSI_GETUSUARIOS: el teclado PIN del display usa los usuarios de la central
+POLL = ("SSI_BARRAESTADOS", "SSI_ESTADOLINEAS", "SSI_GETUSUARIOS")
 COMMANDS = ("cmdACK", "cmdReset", "cmdTest")
 # Guardado desde las pantallas de configuracion
-CONFIG_KEYS = ("cfgGeneral", "cfgLines", "cfgInputs", "cfgZonesRobo", "cfgOutputs")
+CONFIG_KEYS = ("cfgGeneral", "cfgLines", "cfgInputs", "cfgZonesRobo", "cfgOutputs", "cfgUsers")
 # Sin cambios se reenvia igual cada RESEND_S (por si el display se reinicio)
 RESEND_S = 30
+
+
+def hide_users(text):
+    """No mostrar la lista de usuarios (base64 de nombres y codigos) en consola."""
+    return re.sub(r'("USR"\s*:\s*")[^"]*', r"\g<1>***", text)
 
 
 class Bridge:
@@ -83,7 +90,7 @@ class Bridge:
         self.ser.write(build_frame(obj))  # ValueError si supera 2048 B
         self.last[ssi] = (data, time.monotonic())
         if self.verbose or (ssi != "SSI_TIEMPO"):
-            print(f">> {ssi}" + (f" {json.dumps(obj)}" if self.verbose else ""))
+            print(f">> {ssi}" + (f" {hide_users(json.dumps(obj))}" if self.verbose else ""))
 
     def handle(self, obj):
         """Mensaje recibido del display."""
@@ -102,7 +109,7 @@ class Bridge:
             print("-- /api/cfg:", rta)
             self.ser.write(build_frame(rta))  # {"RESULT":...} para el display
         elif obj.get("cmd") == "getStatus":
-            for s in POLL + ("SSI_GETUSUARIOS",):
+            for s in POLL:
                 self.forward(s)
         else:
             print("!! mensaje desconocido:", obj)
@@ -155,7 +162,7 @@ class Bridge:
                     if keepalive and not rx.empty():
                         continue  # HTTP lento: no acumular keepalives
                     if self.verbose or not keepalive:
-                        print("<<", txt)
+                        print("<<", hide_users(txt))
                     rx.put(obj)
         except serial.SerialException as e:
             rx.put(e)

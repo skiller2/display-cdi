@@ -205,11 +205,25 @@ def save_cfg_list(key, new):
     return {"RESULT": "OK"}
 
 
+def save_cfg_users(new):
+    """Guardado desde la pantalla Codigos de acceso: lista completa en base64."""
+    try:
+        b64 = new["USR"]
+        users = json.loads(base64.b64decode(b64, validate=True))
+    except (TypeError, KeyError, ValueError):
+        return {"RESULT": "ERROR"}
+    if len(b64) > 254 or not isinstance(users, list):
+        return {"RESULT": "ERROR"}
+    state["USERS"] = users
+    return {"RESULT": "OK"}
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
 GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_CONFIGLINEAS": msg_cfg_lines,
             "SSI_CONFIGENTRADAS": msg_cfg_inputs, "SSI_RZONES": msg_cfg_zones,
-            "SSI_TOUTPUTS": msg_cfg_outputs}
+            "SSI_TOUTPUTS": msg_cfg_outputs,
+            "SSI_GETUSUARIOS": lambda: msg_users()}
 
 
 def save_cfg_general(new):
@@ -307,6 +321,9 @@ class Link:
                     key = next(k for k in CFG_LISTS if k in obj)
                     if not self.paused:
                         self.send(save_cfg_list(key, obj[key]), f"RESULT {key}")
+                elif "cfgUsers" in obj:
+                    if not self.paused:
+                        self.send(save_cfg_users(obj["cfgUsers"]), "RESULT cfgUsers")
                 elif obj.get("cmd") == "getStatus":
                     print("   -> respondiendo getStatus")
                     self.send_all()

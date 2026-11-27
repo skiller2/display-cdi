@@ -61,6 +61,9 @@ enum {
     PANEL_UPD_USERS  = 1 << 3,
 };
 
+/* base64 -> bytes. Devuelve el largo o -1 si no entra. */
+int panel_b64_decode(const char *in, unsigned char *out, size_t out_max);
+
 void panel_model_init(void);
 /* Devuelve máscara PANEL_UPD_*, o -1 si el JSON es inválido. */
 int panel_model_feed(const char *json, size_t len, uint32_t now_ms);
