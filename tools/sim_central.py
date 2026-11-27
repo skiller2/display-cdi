@@ -169,9 +169,47 @@ def save_cfg_lines(new):
     return {"RESULT": "OK"}
 
 
+# Entradas, zonas de robo y salidas: mismas claves que la central
+cfg_inputs = [{"number": n, "enable": 1 if n <= 3 else 0, "alias": f"ENTRADA {n}",
+               "type": 1, "zone": 0, "cam": {"url": ""}} for n in range(1, 15)]
+cfg_zones = [{"number": n, "Activacion": 0, "DeclaraAlarma": 1, "Name": f"INTRUSION {n}",
+              "camUrl": ""} for n in range(1, 5)]
+cfg_outputs = [{"number": n, "ENABLE": False, "TON": 0, "TOFF": 0, "ALIAS": f"RELE {n}",
+                "SEQ_ENABLE": 0, "SEQ_TON": 0, "SEQ_TOFF": 0, "SEQ_REPS": 0} for n in range(1, 7)]
+# clave de guardado -> lista
+CFG_LISTS = {"cfgInputs": cfg_inputs, "cfgZonesRobo": cfg_zones, "cfgOutputs": cfg_outputs}
+
+
+def msg_cfg_inputs():
+    return {"MAC": MAC, "cfgInputs": cfg_inputs}
+
+
+def msg_cfg_zones():
+    return {"MAC": MAC, "cfgZonesRobo": cfg_zones}
+
+
+def msg_cfg_outputs():
+    return {"MAC": MAC, "OUTPUTS": cfg_outputs}
+
+
+def save_cfg_list(key, new):
+    if not isinstance(new, list):
+        return {"RESULT": "ERROR"}
+    records = {r["number"]: r for r in CFG_LISTS[key]}
+    for item in new:
+        rec = records.get(item.get("number"))
+        if rec:
+            rec.update({k: v for k, v in item.items() if k in rec})
+            if "SEQ_ENABLE" in rec:     # la central la devuelve como numero
+                rec["SEQ_ENABLE"] = int(rec["SEQ_ENABLE"])
+    return {"RESULT": "OK"}
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
 GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
-            "SSI_CONFIGLINEAS": msg_cfg_lines}
+            "SSI_CONFIGLINEAS": msg_cfg_lines,
+            "SSI_CONFIGENTRADAS": msg_cfg_inputs, "SSI_RZONES": msg_cfg_zones,
+            "SSI_TOUTPUTS": msg_cfg_outputs}
 
 
 def save_cfg_general(new):
@@ -265,6 +303,10 @@ class Link:
                         self.send(save_cfg_lines(obj["cfgLines"]), "RESULT cfgLines")
                         time.sleep(0.15)
                         self.send_all()
+                elif any(k in obj for k in CFG_LISTS):
+                    key = next(k for k in CFG_LISTS if k in obj)
+                    if not self.paused:
+                        self.send(save_cfg_list(key, obj[key]), f"RESULT {key}")
                 elif obj.get("cmd") == "getStatus":
                     print("   -> respondiendo getStatus")
                     self.send_all()

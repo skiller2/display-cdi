@@ -32,6 +32,7 @@
 #include "panel_keypad.h"
 #include "panel_cfg_general.h"
 #include "panel_cfg_lines.h"
+#include "panel_cfg_list.h"
 #include "screens.h"
 
 /* ---- Configuración ---- */
@@ -306,6 +307,7 @@ static void on_frame_payload(const char *json, size_t len)
     /* Antes del keepalive: cfgGeneral también trae "TIEMPO" */
     panel_cfg_general_feed(json, len);
     panel_cfg_lines_feed(json, len);
+    panel_cfg_list_feed(json, len);
 
     /* Respuesta al keepalive ({"TIEMPO":...,"MAC":...,"TIMESTAMP":...}), llega
      * cada 1 s: renueva la conexión y controla la diferencia de hora; no se loguea. */
@@ -511,12 +513,15 @@ static void nav_init(void)
         { objects.sys_info, SCREEN_ID_SYS_INFO }, { objects.wifi, SCREEN_ID_WIFI },
         { objects.config, SCREEN_ID_CONFIG }, { objects.general, SCREEN_ID_GENERAL },
         { objects.lines, SCREEN_ID_LINES },
+        { objects.inputs, SCREEN_ID_INPUTS }, { objects.rob_zones, SCREEN_ID_ROB_ZONES },
+        { objects.outputs, SCREEN_ID_OUTPUTS },
     };
     for (size_t i = 0; i < sizeof(s) / sizeof(s[0]); i++)
         if (s[i].scr)
             lv_obj_add_event_cb(s[i].scr, screen_loaded_cb, LV_EVENT_SCREEN_LOADED, (void *)(intptr_t)s[i].id);
 
-    lv_obj_t *backs[] = { objects.logs_back, objects.sys_back, objects.wifi_back, objects.cfg_back, objects.gen_back, objects.ln_back };
+    lv_obj_t *backs[] = { objects.logs_back, objects.sys_back, objects.wifi_back, objects.cfg_back, objects.gen_back, objects.ln_back,
+                          objects.in_back, objects.rz_back, objects.ot_back };
     for (size_t i = 0; i < sizeof(backs) / sizeof(backs[0]); i++)
         if (backs[i]) lv_obj_add_event_cb(backs[i], back_cb, LV_EVENT_CLICKED, NULL);
 }
@@ -606,6 +611,10 @@ void app_main(void)
         lv_obj_add_event_cb(objects.cfg_logs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_LOGS);
         panel_cfg_general_init(uart_send_json);
         panel_cfg_lines_init(uart_send_json);
+        panel_cfg_list_init(uart_send_json);
+        lv_obj_add_event_cb(objects.cfg_inputs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_INPUTS);
+        lv_obj_add_event_cb(objects.cfg_zones, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_ROB_ZONES);
+        lv_obj_add_event_cb(objects.cfg_outputs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_OUTPUTS);
         lv_obj_add_event_cb(objects.cfg_lines, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_LINES);
         lv_obj_add_event_cb(objects.cfg_general, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_GENERAL);
         nav_init();

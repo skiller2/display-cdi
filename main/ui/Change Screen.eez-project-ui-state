@@ -1,6 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/6",
+    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/9",
     "subnavigationSelectedItems": {
       "variables-tab/sub-navigation/selected-item": "Actions"
     }
@@ -204,10 +204,10 @@
                 {
                   "type": "tab",
                   "id": "#070fca68-2cc2-4768-a8d4-54d0882a8172",
-                  "name": "Lines",
+                  "name": "Outputs",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[Change Screen.eez-project]:/userPages/6",
+                    "objectPath": "[Change Screen.eez-project]:/userPages/9",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -1282,6 +1282,40 @@
       }
     },
     "[Change Screen.eez-project]:/userPages/6[flow-state]": {
+      "selectionFront": {},
+      "selectionBack": {},
+      "transform": {
+        "translate": {
+          "x": -400,
+          "y": -240
+        },
+        "scale": 0.9
+      },
+      "timeline": {
+        "isEditorActive": false,
+        "position": 0,
+        "secondToPx": 200,
+        "scrollLeft": 0
+      }
+    },
+    "[Change Screen.eez-project]:/userPages/8[flow-state]": {
+      "selectionFront": {},
+      "selectionBack": {},
+      "transform": {
+        "translate": {
+          "x": -400,
+          "y": -240
+        },
+        "scale": 0.9
+      },
+      "timeline": {
+        "isEditorActive": false,
+        "position": 0,
+        "secondToPx": 200,
+        "scrollLeft": 0
+      }
+    },
+    "[Change Screen.eez-project]:/userPages/9[flow-state]": {
       "selectionFront": {},
       "selectionBack": {},
       "transform": {

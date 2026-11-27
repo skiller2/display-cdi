@@ -45,6 +45,8 @@ SSI_URL = {
 # Se consultan solos: la API no avisa cambios como lo hace la central por serie
 POLL = ("SSI_BARRAESTADOS", "SSI_ESTADOLINEAS")
 COMMANDS = ("cmdACK", "cmdReset", "cmdTest")
+# Guardado desde las pantallas de configuracion
+CONFIG_KEYS = ("cfgGeneral", "cfgLines", "cfgInputs", "cfgZonesRobo", "cfgOutputs")
 # Sin cambios se reenvia igual cada RESEND_S (por si el display se reinicio)
 RESEND_S = 30
 
@@ -95,7 +97,7 @@ class Bridge:
             rta = self.http("/api/cmd", json.dumps(obj).encode())
             print("-- /api/cmd:", rta)
             self.last.clear()  # reenviar estado en la próxima consulta
-        elif "cfgGeneral" in obj or "cfgLines" in obj:
+        elif any(k in obj for k in CONFIG_KEYS):
             rta = self.http("/api/cfg", json.dumps(obj).encode())
             print("-- /api/cfg:", rta)
             self.ser.write(build_frame(rta))  # {"RESULT":...} para el display

@@ -13,6 +13,7 @@ idf_component_register(
         "panel_keypad.c"
         "panel_cfg_general.c"
         "panel_cfg_lines.c"
+        "panel_cfg_list.c"
         "display_config.c"
         "../components/waveshare_rgb_lcd_port.c"
         ${EEZ_UI_SRCS}
