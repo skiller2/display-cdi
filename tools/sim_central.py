@@ -110,6 +110,14 @@ state = {
         {"id": 2, "username": "Tecnico", "levelAccess": 2, "code": "2222"},
     ],
 }
+# Mismas claves que createJsonCfgGral de la central (solo las que usa el display y fijas)
+cfg_general = {
+    "NAME": "Central simulada", "MANUAL": "https://drive.google.com",
+    "EXTINGUISHER": "https://docs.google.com", "LOCATION": "Bauness 2625 - CABA",
+    "SISTEMA": 8, "IDIOMA": "ES", "NOTES": "Notas de prueba",
+    "TOTALMEM": 124, "FREEMEM": 121, "URLCLOUD": "", "VERSION": "V.SIM",
+    "FILTER-ANLINES": False, "RELES-CORTE": False,
+}
 LINE_STATES = [0, 2, 3, 4, 6, 7, 8, 19, 21, 22, 23, 24, 25, 26]
 INPUT_STATES = [0, 1, 4, 5, 8, 9, 12]
 
@@ -129,6 +137,27 @@ def msg_time(offset: int = 0):
     tz = timezone(timedelta(hours=-3))
     return {"TIEMPO": datetime.fromtimestamp(now, tz).isoformat(timespec="seconds"),
             "MAC": MAC, "TIMESTAMP": now}
+
+
+def msg_cfg_general():
+    return {"MAC": MAC, "cfgGeneral": dict(cfg_general, TIEMPO=msg_time()["TIEMPO"])}
+
+
+def msg_lye():
+    return {"MAC": MAC, "getCantLi": {"numLines": len(state["LINEAS"]),
+                                      "numInputs": len(state["ENTRADAS"])}}
+
+
+# {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
+GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye}
+
+
+def save_cfg_general(new):
+    """Guardado desde la pantalla General: solo vienen los campos que cambiaron."""
+    if not isinstance(new, dict):
+        return {"RESULT": "ERROR"}
+    cfg_general.update({k: v for k, v in new.items() if k in cfg_general})
+    return {"RESULT": "OK"}
 
 
 def msg_users():
@@ -200,7 +229,16 @@ class Link:
                 print(f"\n<< {'OK ' if ok else 'CRC MAL '}{txt}")
                 if not isinstance(obj, dict):
                     continue
-                if obj.get("cmd") == "getStatus":
+                ssi = obj.get("cmdGetData")
+                if ssi is not None:
+                    if ssi in GET_DATA and not self.paused:
+                        self.send(GET_DATA[ssi](), ssi)
+                    else:
+                        print("   -> sin respuesta", "(pausado)" if self.paused else "(SSI no simulado)")
+                elif "cfgGeneral" in obj:
+                    if not self.paused:
+                        self.send(save_cfg_general(obj["cfgGeneral"]), "RESULT cfgGeneral")
+                elif obj.get("cmd") == "getStatus":
                     print("   -> respondiendo getStatus")
                     self.send_all()
                     self.send(msg_users(), "USR")

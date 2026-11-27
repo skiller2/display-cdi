@@ -16,7 +16,8 @@ enum ScreensEnum {
     SCREEN_ID_SYS_INFO = 3,
     SCREEN_ID_WIFI = 4,
     SCREEN_ID_CONFIG = 5,
-    _SCREEN_ID_LAST = 5
+    SCREEN_ID_GENERAL = 6,
+    _SCREEN_ID_LAST = 6
 };
 
 typedef struct _objects_t {
@@ -25,6 +26,7 @@ typedef struct _objects_t {
     lv_obj_t *sys_info;
     lv_obj_t *wifi;
     lv_obj_t *config;
+    lv_obj_t *general;
     lv_obj_t *main_header;
     lv_obj_t *main_title;
     lv_obj_t *main_clock;
@@ -106,6 +108,34 @@ typedef struct _objects_t {
     lv_obj_t *obj27;
     lv_obj_t *cfg_back;
     lv_obj_t *obj28;
+    lv_obj_t *cfg_general;
+    lv_obj_t *obj29;
+    lv_obj_t *obj30;
+    lv_obj_t *gen_status;
+    lv_obj_t *gen_save;
+    lv_obj_t *obj31;
+    lv_obj_t *gen_back;
+    lv_obj_t *obj32;
+    lv_obj_t *gen_form;
+    lv_obj_t *obj33;
+    lv_obj_t *gen_name;
+    lv_obj_t *obj34;
+    lv_obj_t *gen_manual;
+    lv_obj_t *obj35;
+    lv_obj_t *gen_extinguisher;
+    lv_obj_t *obj36;
+    lv_obj_t *gen_location;
+    lv_obj_t *obj37;
+    lv_obj_t *gen_urlcloud;
+    lv_obj_t *gen_filter;
+    lv_obj_t *gen_reles;
+    lv_obj_t *gen_time;
+    lv_obj_t *obj38;
+    lv_obj_t *gen_lye;
+    lv_obj_t *obj39;
+    lv_obj_t *gen_notes;
+    lv_obj_t *gen_info;
+    lv_obj_t *gen_kb;
 } objects_t;
 
 extern objects_t objects;
@@ -124,6 +154,9 @@ void tick_screen_wifi();
 
 void create_screen_config();
 void tick_screen_config();
+
+void create_screen_general();
+void tick_screen_general();
 
 void tick_screen_by_id(enum ScreensEnum screenId);
 void tick_screen(int screen_index);

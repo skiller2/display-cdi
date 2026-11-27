@@ -1,6 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/0",
+    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/4",
     "subnavigationSelectedItems": {
       "variables-tab/sub-navigation/selected-item": "Actions"
     }
@@ -204,10 +204,10 @@
                 {
                   "type": "tab",
                   "id": "#070fca68-2cc2-4768-a8d4-54d0882a8172",
-                  "name": "Main",
+                  "name": "Config",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[Change Screen.eez-project]:/userPages/0",
+                    "objectPath": "[Change Screen.eez-project]:/userPages/4",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -1066,9 +1066,7 @@
       "selectionFront": {},
       "selectionBack": {
         "0": {
-          "0": {
-            "$selected": true
-          },
+          "0": {},
           "1": {}
         }
       },
@@ -1178,15 +1176,13 @@
       "selectionFront": {},
       "selectionBack": {
         "0": {
-          "0": {
-            "$selected": true
-          }
+          "0": {}
         }
       },
       "transform": {
         "translate": {
           "x": -416.31511111111104,
-          "y": -126.6133333333334
+          "y": -226.6133333333334
         },
         "scale": 1
       },
@@ -1201,15 +1197,13 @@
       "selectionFront": {},
       "selectionBack": {
         "0": {
-          "0": {
-            "$selected": true
-          }
+          "0": {}
         }
       },
       "transform": {
         "translate": {
-          "x": -511.6250000000001,
-          "y": -348.92857142857133
+          "x": -411.6250000000001,
+          "y": -248.92857142857133
         },
         "scale": 1
       },
@@ -1224,9 +1218,7 @@
       "selectionFront": {},
       "selectionBack": {
         "0": {
-          "0": {
-            "$selected": true
-          },
+          "0": {},
           "4": {},
           "6": {},
           "7": {},
@@ -1240,7 +1232,7 @@
           "x": -400,
           "y": -240
         },
-        "scale": 0.8
+        "scale": 1
       },
       "timeline": {
         "isEditorActive": false,

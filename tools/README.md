@@ -1,5 +1,21 @@
 # tools
 
+## serial_api.py — Puente serie ↔ API
+
+Conecta el display (UART) con una central real por HTTP.
+
+```
+python tools/serial_api.py COM5 http://192.168.1.50
+python tools/serial_api.py COM5 http://192.168.1.50 --password CLAVE --poll 2 -v
+```
+
+- `{"cmdGetData":"SSI_xxx"}` → `GET /api/...` → respuesta por serie.
+- `cmdACK` / `cmdReset` / `cmdTest` → `POST /api/cmd`.
+- `cfgGeneral` (Guardar en pantalla General) → `POST /api/cfg`; devuelve `RESULT`.
+- Estado y líneas: consulta cada `--poll` s, envía solo si cambian.
+- `SSI_GETINFOSYS` no tiene URL en la central.
+- Máximo 2048 B por trama.
+
 ## sim_central.py — Simulador de la central CDI
 
 Simula desde la PC los mensajes JSON que la central CDI manda al display por UART. Sirve para probar la pantalla Main (spec `specs/001-main-panel`) sin el panel real.
@@ -95,6 +111,9 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cmdTest":{}}` | `barstatus` con `TEST=true` |
 | `{"cmdReset":{}}` | Todo a normal y envío completo |
 | `{"cmdACK":{}}` | Solo lo muestra |
+| `{"cmdGetData":"SSI_CONFIGRAL"}` | `cfgGeneral` |
+| `{"cmdGetData":"SSI_CANTLI"}` | `getCantLi` |
+| `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |
 | `{"cmdGetData":"SSI_TIEMPO"}` | `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}` (sin log; con `v` muestra pedido y respuesta, 1 por segundo; ver `k`) |
 
 ### Formato de trama
