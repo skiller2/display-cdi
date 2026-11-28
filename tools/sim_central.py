@@ -218,12 +218,23 @@ def save_cfg_users(new):
     return {"RESULT": "OK"}
 
 
+cfg_telegram = {"enable": False, "token": "123456:TOKEN-DE-PRUEBA", "chatID": "1000000000"}
+
+
+def save_cfg_telegram(new):
+    if not isinstance(new, dict):
+        return {"RESULT": "ERROR"}
+    cfg_telegram.update({k: v for k, v in new.items() if k in cfg_telegram})
+    return {"RESULT": "OK"}
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
 GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_CONFIGLINEAS": msg_cfg_lines,
             "SSI_CONFIGENTRADAS": msg_cfg_inputs, "SSI_RZONES": msg_cfg_zones,
             "SSI_TOUTPUTS": msg_cfg_outputs,
-            "SSI_GETUSUARIOS": lambda: msg_users()}
+            "SSI_GETUSUARIOS": lambda: msg_users(),
+            "SSI_GETTELEGRAM": lambda: {"MAC": MAC, "cfgTelegram": cfg_telegram}}
 
 
 def save_cfg_general(new):
@@ -323,6 +334,9 @@ class Link:
                     key = next(k for k in CFG_LISTS if k in obj)
                     if not self.paused:
                         self.send(save_cfg_list(key, obj[key]), f"RESULT {key}")
+                elif "cfgTelegram" in obj:
+                    if not self.paused:
+                        self.send(save_cfg_telegram(obj["cfgTelegram"]), "RESULT cfgTelegram")
                 elif "cfgUsers" in obj:
                     if not self.paused:
                         self.send(save_cfg_users(obj["cfgUsers"]), "RESULT cfgUsers")
