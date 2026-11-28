@@ -260,6 +260,24 @@ def save_cfg_factory(new):
     return {"RESULT": "OK"}
 
 
+# Reportes de prueba, del mas nuevo al mas viejo (de a 15, como la central)
+_NOW_US = int(time.time()) * 1000000
+_REPORT_KINDS = [(0, 253, 13), (1, 3, 1), (2, 1, 2), (4, 2, 19), (0, 254, 11), (0, 255, 1), (1, 9, 5)]
+reports = [dict(zip(("type", "number", "status"), _REPORT_KINDS[i % len(_REPORT_KINDS)]),
+                date=str(_NOW_US - i * 3600 * 1000000)) for i in range(40)]
+report_pos = [0]
+
+
+def msg_reports(restart: bool):
+    if restart or report_pos[0] >= len(reports):
+        report_pos[0] = 0
+    start = report_pos[0]
+    page = reports[start:start + 15]
+    report_pos[0] = start + len(page)
+    return {"MAC": MAC, "totalLogs": len(reports),
+            "logsSentPart": -1 if start == 0 else len(reports) - start, "REPORTES": page}
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
 GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_CONFIGLINEAS": msg_cfg_lines,
@@ -362,7 +380,9 @@ class Link:
                 if isinstance(obj.get("cmdSetData"), dict):
                     obj = obj["cmdSetData"]     # guardado: {"cmdSetData":{seccion:...}}
                 ssi = obj.get("cmdGetData")
-                if ssi is not None:
+                if ssi == "SSI_GETREPORTES" and not self.paused:
+                    self.send(msg_reports(bool(obj.get("restart"))), "REPORTES")
+                elif ssi is not None:
                     if ssi in GET_DATA and not self.paused:
                         self.send(GET_DATA[ssi](), ssi)
                     else:

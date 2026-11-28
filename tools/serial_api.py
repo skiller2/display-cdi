@@ -48,6 +48,10 @@ SSI_URL = {
 # SSI_GETUSUARIOS: el teclado PIN del display usa los usuarios de la central
 POLL = ("SSI_BARRAESTADOS", "SSI_ESTADOLINEAS", "SSI_GETUSUARIOS")
 COMMANDS = ("cmdACK", "cmdReset", "cmdTest")
+# Reportes: la API devuelve todo junto (~100 KB); por serie van de a REPORT_PAGE
+REPORT_PAGE = 15
+REPORT_TIMEOUT_S = 20
+REPORT_KEYS = ("date", "type", "number", "status", "gps")
 # Sin cambios se reenvia igual cada RESEND_S (por si el display se reinicio)
 RESEND_S = 30
 
@@ -69,13 +73,44 @@ class Bridge:
             self.headers["Authorization"] = "Basic " + token
         self.ser = serial.Serial(a.port, a.baud, timeout=0.1)
         self.last = {}
+        self.lock = threading.Lock()  # escritura serie desde dos hilos
+        self.reports = []             # lista completa, del mas nuevo al mas viejo
+        self.report_pos = 0
+        self.report_busy = False
 
-    def http(self, path, body=None):
+    def send_frame(self, obj):
+        frame = build_frame(obj)  # ValueError si supera 2048 B
+        with self.lock:
+            self.ser.write(frame)
+
+    def report_page(self, restart):
+        """En otro hilo: bajar la lista tarda y no debe frenar el keepalive."""
+        try:
+            if restart or not self.reports:
+                data = self.http(SSI_URL["SSI_GETREPORTES"], timeout=REPORT_TIMEOUT_S)
+                self.reports = sorted(data["REPORTES"], key=lambda r: int(r["date"]), reverse=True)
+                self.report_mac = data.get("MAC", "")
+                self.report_pos = 0
+            start = self.report_pos
+            page = [{k: r[k] for k in REPORT_KEYS if k in r}
+                    for r in self.reports[start:start + REPORT_PAGE]]
+            self.report_pos = start + len(page)
+            # logsSentPart como la central: -1 en la primera pagina
+            part = -1 if start == 0 else len(self.reports) - start
+            self.send_frame({"MAC": self.report_mac, "totalLogs": len(self.reports),
+                             "logsSentPart": part, "REPORTES": page})
+            print(f">> reportes {start + 1}-{self.report_pos} de {len(self.reports)}")
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            print("!! reportes:", e)
+        finally:
+            self.report_busy = False
+
+    def http(self, path, body=None, timeout=None):
         headers = dict(self.headers)
         if body is not None:
             headers["Content-Type"] = "application/json"
         req = urllib.request.Request(self.base + path, data=body, headers=headers)
-        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+        with urllib.request.urlopen(req, timeout=timeout or self.timeout) as r:
             return json.loads(r.read().decode("utf-8", errors="replace"))
 
     def forward(self, ssi, only_changes=False):
@@ -86,7 +121,7 @@ class Bridge:
         old, sent = self.last.get(ssi, (None, 0.0))
         if only_changes and old == data and time.monotonic() - sent < RESEND_S:
             return
-        self.ser.write(build_frame(obj))  # ValueError si supera 2048 B
+        self.send_frame(obj)
         self.last[ssi] = (data, time.monotonic())
         if self.verbose or (ssi != "SSI_TIEMPO"):
             print(f">> {ssi}" + (f" {hide_users(json.dumps(obj))}" if self.verbose else ""))
@@ -94,7 +129,12 @@ class Bridge:
     def handle(self, obj):
         """Mensaje recibido del display."""
         ssi = obj.get("cmdGetData")
-        if ssi is not None:
+        if ssi == "SSI_GETREPORTES":
+            if not self.report_busy:
+                self.report_busy = True
+                threading.Thread(target=self.report_page, args=(bool(obj.get("restart")),),
+                                 daemon=True).start()
+        elif ssi is not None:
             if ssi in SSI_URL:
                 self.forward(ssi)
             else:
@@ -106,7 +146,7 @@ class Bridge:
         elif "cmdSetData" in obj:  # guardado desde las pantallas de configuracion
             rta = self.http("/api/cmd", json.dumps(obj).encode())
             print("-- /api/cmd (cmdSetData):", rta)
-            self.ser.write(build_frame(rta))  # {"RESULT":...} para el display
+            self.send_frame(rta)  # {"RESULT":...} para el display
         elif obj.get("cmd") == "getStatus":
             for s in POLL:
                 self.forward(s)

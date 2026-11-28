@@ -13,6 +13,7 @@ python tools/serial_api.py COM5 http://192.168.1.50 --password CLAVE --poll 2 -v
 - `cmdACK` / `cmdReset` / `cmdTest` → `POST /api/cmd`.
 - `{"cmdSetData":{…}}` (Guardar en pantallas de configuración) → `POST /api/cmd`; devuelve `RESULT`. Requiere firmware de central con `cmdSetData`.
 - Estado, líneas y usuarios: consulta cada `--poll` s, envía si cambian (o cada 30 s).
+- Reportes: la API devuelve todo junto; el puente envía de a 15 por pedido, del más nuevo al más viejo.
 - `localhost` se usa como `127.0.0.1` (evita ~2 s extra por pedido en Windows).
 - `SSI_GETINFOSYS` no tiene URL en la central.
 - Máximo 2048 B por trama.
@@ -121,6 +122,7 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cmdGetData":"SSI_GETTELEGRAM"}` / `{"cfgTelegram":{…}}` | `cfgTelegram` / aplica en memoria y responde `RESULT` |
 | `{"cmdGetData":"SSI_CONFIGWIFI"}` / `{"cfgWifi":{…}}` | `cfgWifi` / aplica en memoria y responde `RESULT` |
 | `{"cmdGetData":"SSI_BARRAESTADOS"}` / `SSI_ESTADOLINEAS` (el display los pide al arrancar y al reconectar) | `barstatus` / `LINEAS` + `ENTRADAS` |
+| `{"cmdGetData":"SSI_GETREPORTES"}` (`"restart":true` vuelve al más nuevo) | 15 `REPORTES` de prueba por pedido (40 en total) |
 | `{"cfgFactory":{"MODE":"FULL"}}` | Vuelve los datos del simulador a los iniciales, responde `RESULT` y simula un reinicio (8 s sin responder) |
 | `{"cfgInputs"\|"cfgZonesRobo"\|"cfgOutputs":[…]}` | Aplica en memoria y responde `{"RESULT":"OK"}` |
 | `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |

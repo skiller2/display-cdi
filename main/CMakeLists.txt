@@ -19,6 +19,7 @@ idf_component_register(
         "panel_cfg_network.c"
         "panel_cfg_factory.c"
         "panel_splash.c"
+        "panel_cfg_reports.c"
         "display_config.c"
         "../components/waveshare_rgb_lcd_port.c"
         ${EEZ_UI_SRCS}
