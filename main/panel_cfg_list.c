@@ -461,6 +461,20 @@ static void zone_title(const cJSON *rec)
     lv_label_set_text_fmt(objects.rz_title, "Zona %d", jnum(rec, "number"));
 }
 
+/* ---- Zonas inalambricas (mismos campos que las de robo) --------------------- */
+
+static const field_t WZONE_FIELDS[] = {
+    { &objects.wz_enable,  F_FLAG, "Activacion",    NULL, NULL, 0 },
+    { &objects.wz_alias,   F_TEXT, "Name",          NULL, NULL, 0 },
+    { &objects.wz_devices, F_LIST, "DeclaraAlarma", NULL, DEVICES, COUNT_OF(DEVICES) },
+    { &objects.wz_url,     F_TEXT, "camUrl",        NULL, NULL, 0 },
+};
+
+static void wzone_title(const cJSON *rec)
+{
+    lv_label_set_text_fmt(objects.wz_title, "Zona %d", jnum(rec, "number"));
+}
+
 /* ---- Timers de salidas ---------------------------------------------------- */
 
 static const field_t OUTPUT_FIELDS[] = {
@@ -514,6 +528,10 @@ static const list_screen_t SCREENS[] = {
       &objects.rob_zones, &objects.rz_status, &objects.rz_save, &objects.rz_form,
       &objects.rz_title, &objects.rz_prev, &objects.rz_next, &objects.rz_kb,
       zone_title, NULL, NULL },
+    { "SSI_IZONES", "cfgZones", WZONE_FIELDS, COUNT_OF(WZONE_FIELDS),
+      &objects.wireless_zones, &objects.wz_status, &objects.wz_save, &objects.wz_form,
+      &objects.wz_title, &objects.wz_prev, &objects.wz_next, &objects.wz_kb,
+      wzone_title, NULL, NULL },
     { "SSI_TOUTPUTS", "OUTPUTS", OUTPUT_FIELDS, COUNT_OF(OUTPUT_FIELDS),
       &objects.outputs, &objects.ot_status, &objects.ot_save, &objects.ot_form,
       &objects.ot_title, &objects.ot_prev, &objects.ot_next, &objects.ot_kb,

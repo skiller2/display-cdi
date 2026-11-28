@@ -39,6 +39,7 @@
 #include "panel_cfg_factory.h"
 #include "panel_splash.h"
 #include "panel_cfg_reports.h"
+#include "panel_cfg_devices.h"
 #include "screens.h"
 
 /* ---- Configuración ---- */
@@ -320,6 +321,7 @@ static void on_frame_payload(const char *json, size_t len)
     panel_cfg_network_feed(json, len);
     panel_cfg_factory_feed(json, len);
     panel_cfg_reports_feed(json, len);
+    panel_cfg_devices_feed(json, len);
 
     /* Reportes: tramas largas, no van a la pantalla Logs */
     if (strstr(json, "\"REPORTES\"")) {
@@ -557,6 +559,7 @@ static void nav_init(void)
         { objects.telegram, SCREEN_ID_TELEGRAM },
         { objects.network, SCREEN_ID_NETWORK },
         { objects.reports, SCREEN_ID_REPORTS },
+        { objects.wireless_zones, SCREEN_ID_WIRELESS_ZONES }, { objects.devices, SCREEN_ID_DEVICES },
     };
     for (size_t i = 0; i < sizeof(s) / sizeof(s[0]); i++)
         if (s[i].scr)
@@ -564,7 +567,8 @@ static void nav_init(void)
 
     lv_obj_t *backs[] = { objects.logs_back, objects.sys_back, objects.wifi_back, objects.cfg_back, objects.gen_back, objects.ln_back,
                           objects.in_back, objects.rz_back, objects.ot_back,
-                          objects.us_back, objects.tg_back, objects.nw_back, objects.rp_back };
+                          objects.us_back, objects.tg_back, objects.nw_back, objects.rp_back,
+                          objects.wz_back, objects.wd_back };
     for (size_t i = 0; i < sizeof(backs) / sizeof(backs[0]); i++)
         if (backs[i]) lv_obj_add_event_cb(backs[i], back_cb, LV_EVENT_CLICKED, NULL);
 }
@@ -662,6 +666,9 @@ void app_main(void)
         panel_cfg_network_init(uart_send_json);
         panel_cfg_factory_init(uart_send_json, factory_done);
         panel_cfg_reports_init(uart_send_json);
+        panel_cfg_devices_init(uart_send_json);
+        lv_obj_add_event_cb(objects.cfg_wzones, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_WIRELESS_ZONES);
+        lv_obj_add_event_cb(objects.cfg_devices, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_DEVICES);
         lv_obj_add_event_cb(objects.cfg_reports, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_REPORTS);
         lv_obj_add_event_cb(objects.cfg_network, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_NETWORK);
         lv_obj_add_event_cb(objects.cfg_telegram, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_TELEGRAM);

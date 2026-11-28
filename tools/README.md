@@ -123,6 +123,9 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cmdGetData":"SSI_CONFIGWIFI"}` / `{"cfgWifi":{…}}` | `cfgWifi` / aplica en memoria y responde `RESULT` |
 | `{"cmdGetData":"SSI_BARRAESTADOS"}` / `SSI_ESTADOLINEAS` (el display los pide al arrancar y al reconectar) | `barstatus` / `LINEAS` + `ENTRADAS` |
 | `{"cmdGetData":"SSI_GETREPORTES"}` (`"restart":true` vuelve al más nuevo) | 15 `REPORTES` de prueba por pedido (40 en total) |
+| `{"cmdGetData":"SSI_IZONES"}` / `SSI_IDEVICES` | `cfgZones` / `cfgInalambricos` |
+| `{"cfgZones"\|"cfgInalambricos":[…]}` | Aplica en memoria y responde `RESULT` |
+| `{"cmdPair":{}}` | Agrega un dispositivo sin registrar |
 | `{"cfgFactory":{"MODE":"FULL"}}` | Vuelve los datos del simulador a los iniciales, responde `RESULT` y simula un reinicio (8 s sin responder) |
 | `{"cfgInputs"\|"cfgZonesRobo"\|"cfgOutputs":[…]}` | Aplica en memoria y responde `{"RESULT":"OK"}` |
 | `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |

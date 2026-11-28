@@ -1,0 +1,13 @@
+#ifndef PANEL_CFG_DEVICES_H
+#define PANEL_CFG_DEVICES_H
+
+#include <stddef.h>
+#include "panel_cfg_general.h"   /* panel_cfg_send_t */
+
+/* Conecta los widgets de la pantalla Devices (EEZ). Llamar tras ui_init(), con el lock de LVGL. */
+void panel_cfg_devices_init(panel_cfg_send_t send);
+
+/* Pasar cada trama recibida; solo actúa si la pantalla está abierta. */
+void panel_cfg_devices_feed(const char *json, size_t len);
+
+#endif

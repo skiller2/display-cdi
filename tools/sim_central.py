@@ -242,9 +242,42 @@ def save_cfg_wifi(new):
     return {"RESULT": "OK"}
 
 
+# Zonas y dispositivos inalambricos
+cfg_wzones = [{"number": n, "Activacion": 1 if n == 1 else 0, "DeclaraAlarma": 1,
+               "Name": f"ZonaInal_{n}", "camUrl": ""} for n in range(1, 9)]
+cfg_devices = [
+    {"number": 1, "Instalado": 1, "Desactivado": 0, "Mac": "8C4F0046F5DF", "Name": "P1",
+     "Tipo": 0, "Zona": 1, "tkeep": 3600},
+    {"Instalado": 0, "Mac": "AABBCCDDEE01", "Tipo": 1},
+]
+CFG_LISTS["cfgZones"] = cfg_wzones
+
+
+def save_cfg_devices(new):
+    """Como la central: sin "number" es un alta (queda habilitado); Instalado 0 es baja."""
+    if not isinstance(new, list):
+        return {"RESULT": "ERROR"}
+    for item in new:
+        number = item.get("number")
+        if number is None:
+            used = {d.get("number") for d in cfg_devices}
+            free = next(n for n in range(1, 161) if n not in used)
+            cfg_devices[:] = [d for d in cfg_devices
+                              if d["Instalado"] or d["Mac"].upper() != item.get("Mac", "").upper()]
+            cfg_devices.append(dict(item, number=free, Desactivado=0, tkeep=0))
+        elif item.get("Instalado") == 0:
+            cfg_devices[:] = [d for d in cfg_devices if d.get("number") != number]
+        else:
+            for d in cfg_devices:
+                if d.get("number") == number:
+                    d.update(item)
+    return {"RESULT": "OK"}
+
+
 # Copia de los valores iniciales para "restablecer a fabrica"
 _FACTORY = [(obj, copy.deepcopy(obj)) for obj in
-            (state, cfg_general, cfg_inputs, cfg_zones, cfg_outputs, cfg_telegram, cfg_wifi)]
+            (state, cfg_general, cfg_inputs, cfg_zones, cfg_outputs, cfg_telegram, cfg_wifi,
+             cfg_wzones, cfg_devices)]
 
 
 def save_cfg_factory(new):
@@ -286,6 +319,8 @@ GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_GETUSUARIOS": lambda: msg_users(),
             "SSI_GETTELEGRAM": lambda: {"MAC": MAC, "cfgTelegram": cfg_telegram},
             "SSI_CONFIGWIFI": lambda: {"MAC": MAC, "cfgWifi": cfg_wifi},
+            "SSI_IZONES": lambda: {"MAC": MAC, "cfgZones": cfg_wzones},
+            "SSI_IDEVICES": lambda: {"MAC": MAC, "cfgInalambricos": cfg_devices},
             "SSI_BARRAESTADOS": lambda: msg_barstatus(),
             "SSI_ESTADOLINEAS": lambda: msg_bars()}
 
@@ -409,6 +444,13 @@ class Link:
                     if not self.paused:
                         self.send(save_cfg_factory(obj["cfgFactory"]), "RESULT cfgFactory")
                         self.simulate_restart()
+                elif "cfgInalambricos" in obj:
+                    if not self.paused:
+                        self.send(save_cfg_devices(obj["cfgInalambricos"]), "RESULT cfgInalambricos")
+                elif "cmdPair" in obj:
+                    print("   -> emparejamiento: aparece un dispositivo nuevo")
+                    mac = f"AABBCCDD{random.randint(0, 0xFFFF):04X}"
+                    cfg_devices.append({"Instalado": 0, "Mac": mac, "Tipo": random.randint(0, 1)})
                 elif "cfgUsers" in obj:
                     if not self.paused:
                         self.send(save_cfg_users(obj["cfgUsers"]), "RESULT cfgUsers")

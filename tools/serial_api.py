@@ -47,7 +47,7 @@ SSI_URL = {
 # Se consultan solos: la API no avisa cambios como lo hace la central por serie
 # SSI_GETUSUARIOS: el teclado PIN del display usa los usuarios de la central
 POLL = ("SSI_BARRAESTADOS", "SSI_ESTADOLINEAS", "SSI_GETUSUARIOS")
-COMMANDS = ("cmdACK", "cmdReset", "cmdTest")
+COMMANDS = ("cmdACK", "cmdReset", "cmdTest", "cmdPair")
 # Reportes: la API devuelve todo junto (~100 KB); por serie van de a REPORT_PAGE
 REPORT_PAGE = 15
 REPORT_TIMEOUT_S = 20
