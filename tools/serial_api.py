@@ -54,7 +54,7 @@ RESEND_S = 30
 
 def hide_users(text):
     """No mostrar en consola usuarios (base64 de nombres y codigos) ni datos de Telegram."""
-    return re.sub(r'("(?:USR|token|chatID)"\s*:\s*")[^"]*', r"\g<1>***", text)
+    return re.sub(r'("(?:USR|token|chatID|PASS_STA|PASS_AP)"\s*:\s*")[^"]*', r"\g<1>***", text)
 
 
 class Bridge:

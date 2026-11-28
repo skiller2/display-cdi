@@ -228,13 +228,27 @@ def save_cfg_telegram(new):
     return {"RESULT": "OK"}
 
 
+cfg_wifi = {"SSID_STA": "RedDePrueba", "PASS_STA": "clave-de-prueba", "ENABLE_AP": True,
+            "SSID_AP": "CDI-SIM-C84658", "PASS_AP": "clave-ap-prueba", "AUTH_AP": 3}
+
+
+def save_cfg_wifi(new):
+    if not isinstance(new, dict):
+        return {"RESULT": "ERROR"}
+    cfg_wifi.update({k: v for k, v in new.items() if k in cfg_wifi})
+    if "SSID_AP" in new and "-C84658" not in cfg_wifi["SSID_AP"]:
+        cfg_wifi["SSID_AP"] += "-C84658"     # la central agrega el sufijo de su MAC
+    return {"RESULT": "OK"}
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
 GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_CONFIGLINEAS": msg_cfg_lines,
             "SSI_CONFIGENTRADAS": msg_cfg_inputs, "SSI_RZONES": msg_cfg_zones,
             "SSI_TOUTPUTS": msg_cfg_outputs,
             "SSI_GETUSUARIOS": lambda: msg_users(),
-            "SSI_GETTELEGRAM": lambda: {"MAC": MAC, "cfgTelegram": cfg_telegram}}
+            "SSI_GETTELEGRAM": lambda: {"MAC": MAC, "cfgTelegram": cfg_telegram},
+            "SSI_CONFIGWIFI": lambda: {"MAC": MAC, "cfgWifi": cfg_wifi}}
 
 
 def save_cfg_general(new):
@@ -337,6 +351,9 @@ class Link:
                 elif "cfgTelegram" in obj:
                     if not self.paused:
                         self.send(save_cfg_telegram(obj["cfgTelegram"]), "RESULT cfgTelegram")
+                elif "cfgWifi" in obj:
+                    if not self.paused:
+                        self.send(save_cfg_wifi(obj["cfgWifi"]), "RESULT cfgWifi")
                 elif "cfgUsers" in obj:
                     if not self.paused:
                         self.send(save_cfg_users(obj["cfgUsers"]), "RESULT cfgUsers")

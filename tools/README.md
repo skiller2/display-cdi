@@ -119,6 +119,7 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cmdGetData":"SSI_CONFIGENTRADAS"}` / `SSI_RZONES` / `SSI_TOUTPUTS` | `cfgInputs` / `cfgZonesRobo` / `OUTPUTS` |
 | `{"cmdGetData":"SSI_GETUSUARIOS"}` / `{"cfgUsers":{"USR":…}}` | `USR` / aplica en memoria y responde `RESULT` |
 | `{"cmdGetData":"SSI_GETTELEGRAM"}` / `{"cfgTelegram":{…}}` | `cfgTelegram` / aplica en memoria y responde `RESULT` |
+| `{"cmdGetData":"SSI_CONFIGWIFI"}` / `{"cfgWifi":{…}}` | `cfgWifi` / aplica en memoria y responde `RESULT` |
 | `{"cfgInputs"\|"cfgZonesRobo"\|"cfgOutputs":[…]}` | Aplica en memoria y responde `{"RESULT":"OK"}` |
 | `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |
 | `{"cmdGetData":"SSI_TIEMPO"}` | `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}` (sin log; con `v` muestra pedido y respuesta, 1 por segundo; ver `k`) |

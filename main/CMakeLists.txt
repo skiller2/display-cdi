@@ -16,6 +16,7 @@ idf_component_register(
         "panel_cfg_list.c"
         "panel_cfg_users.c"
         "panel_cfg_telegram.c"
+        "panel_cfg_network.c"
         "display_config.c"
         "../components/waveshare_rgb_lcd_port.c"
         ${EEZ_UI_SRCS}

@@ -35,6 +35,7 @@
 #include "panel_cfg_list.h"
 #include "panel_cfg_users.h"
 #include "panel_cfg_telegram.h"
+#include "panel_cfg_network.h"
 #include "screens.h"
 
 /* ---- Configuración ---- */
@@ -312,6 +313,14 @@ static void on_frame_payload(const char *json, size_t len)
     panel_cfg_list_feed(json, len);
     panel_cfg_users_feed(json, len);
     panel_cfg_telegram_feed(json, len);
+    panel_cfg_network_feed(json, len);
+
+    /* Red de la central: trae claves WiFi, la trama no se loguea */
+    if (strstr(json, "\"cfgWifi\"")) {
+        panel_model_feed(json, len, lv_tick_get());
+        ESP_LOGI("RX", "configuracion de red recibida");
+        return;
+    }
 
     /* Telegram: el token es secreto, la trama no se loguea */
     if (strstr(json, "\"cfgTelegram\"")) {
@@ -534,6 +543,7 @@ static void nav_init(void)
         { objects.inputs, SCREEN_ID_INPUTS }, { objects.rob_zones, SCREEN_ID_ROB_ZONES },
         { objects.outputs, SCREEN_ID_OUTPUTS }, { objects.users, SCREEN_ID_USERS },
         { objects.telegram, SCREEN_ID_TELEGRAM },
+        { objects.network, SCREEN_ID_NETWORK },
     };
     for (size_t i = 0; i < sizeof(s) / sizeof(s[0]); i++)
         if (s[i].scr)
@@ -541,7 +551,7 @@ static void nav_init(void)
 
     lv_obj_t *backs[] = { objects.logs_back, objects.sys_back, objects.wifi_back, objects.cfg_back, objects.gen_back, objects.ln_back,
                           objects.in_back, objects.rz_back, objects.ot_back,
-                          objects.us_back, objects.tg_back };
+                          objects.us_back, objects.tg_back, objects.nw_back };
     for (size_t i = 0; i < sizeof(backs) / sizeof(backs[0]); i++)
         if (backs[i]) lv_obj_add_event_cb(backs[i], back_cb, LV_EVENT_CLICKED, NULL);
 }
@@ -634,6 +644,8 @@ void app_main(void)
         panel_cfg_list_init(uart_send_json);
         panel_cfg_users_init(uart_send_json);
         panel_cfg_telegram_init(uart_send_json);
+        panel_cfg_network_init(uart_send_json);
+        lv_obj_add_event_cb(objects.cfg_network, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_NETWORK);
         lv_obj_add_event_cb(objects.cfg_telegram, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_TELEGRAM);
         lv_obj_add_event_cb(objects.cfg_users, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_USERS);
         lv_obj_add_event_cb(objects.cfg_inputs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_INPUTS);
