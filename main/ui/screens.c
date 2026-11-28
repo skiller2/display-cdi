@@ -13,7 +13,7 @@
 objects_t objects;
 
 static const char *screen_names[] = { "Main", "Logs", "SysInfo", "Wifi", "Config", "General", "Lines", "Inputs", "RobZones", "Outputs", "Users", "Telegram", "Network", "Splash", "Reports" };
-static const char *object_names[] = { "main", "logs", "sys_info", "wifi", "config", "general", "lines", "inputs", "rob_zones", "outputs", "users", "telegram", "network", "splash", "reports", "main_header", "main_title", "main_clock", "st_autman_box", "st_autman", "btn_ack", "obj0", "btn_reset", "obj1", "btn_test", "obj2", "btn_config", "obj3", "bars_list", "fault_conn", "obj4", "obj5", "fault_time", "fault_time_icon", "fault_time_txt", "obj6", "logs_back", "obj7", "lista_logs", "obj8", "sys_card", "sys_chip", "sys_fw", "sys_uptime", "sys_reset", "sys_heap", "sys_mem", "sys_lvgl", "sys_flash", "sys_cpu", "sys_temp", "sys_net", "sys_time", "obj9", "obj10", "obj11", "obj12", "sys_sep5", "sys_sep6", "sys_sep7", "sys_sep8", "sys_sep9", "sys_sep10", "sys_sep11", "sys_back", "obj13", "obj14", "obj15", "wifi_ssid", "obj16", "wifi_pass", "wifi_connect", "obj17", "wifi_scan", "obj18", "wifi_scan_spinner", "wifi_scan_lbl", "wifi_status", "wifi_list", "wifi_back", "obj19", "wifi_kb", "wifi_show", "obj20", "obj21", "cfg_wifi", "obj22", "obj23", "cfg_sysinfo", "obj24", "obj25", "cfg_logs", "obj26", "obj27", "cfg_back", "obj28", "cfg_general", "obj29", "cfg_lines", "obj30", "cfg_inputs", "obj31", "cfg_zones", "obj32", "cfg_outputs", "obj33", "cfg_users", "obj34", "cfg_telegram", "obj35", "cfg_network", "obj36", "cfg_factory", "obj37", "fa_panel", "fa_q1", "fa_q2", "fa_q3", "fa_status", "fa_no", "obj38", "fa_yes", "obj39", "fa_spinner", "fa_tick", "cfg_reports", "obj40", "obj41", "gen_status", "gen_save", "obj42", "gen_back", "obj43", "gen_form", "obj44", "gen_name", "obj45", "gen_manual", "obj46", "gen_extinguisher", "obj47", "gen_location", "obj48", "gen_urlcloud", "gen_filter", "gen_reles", "gen_time", "obj49", "gen_lye", "obj50", "gen_notes", "gen_info", "gen_kb", "obj51", "ln_status", "ln_save", "obj52", "ln_back", "obj53", "ln_form", "ln_filter", "obj54", "ln_prev", "obj55", "ln_title", "ln_next", "obj56", "ln_enable", "ln_mode", "obj57", "ln_alias", "obj58", "ln_url", "ln_kb", "obj59", "in_status", "in_save", "obj60", "in_back", "obj61", "in_form", "in_prev", "obj62", "in_title", "in_next", "obj63", "in_enable", "obj64", "in_alias", "obj65", "in_type", "in_zone_label", "in_zone", "obj66", "in_url", "in_kb", "obj67", "rz_status", "rz_save", "obj68", "rz_back", "obj69", "rz_form", "rz_prev", "obj70", "rz_title", "rz_next", "obj71", "rz_enable", "obj72", "rz_alias", "obj73", "rz_devices", "obj74", "rz_url", "rz_kb", "obj75", "ot_status", "ot_save", "obj76", "ot_back", "obj77", "ot_form", "ot_prev", "obj78", "ot_title", "ot_next", "obj79", "ot_enable", "obj80", "ot_alias", "obj81", "ot_ton", "obj82", "ot_toff", "ot_seq", "obj83", "ot_seq_ton", "obj84", "ot_seq_toff", "obj85", "ot_seq_reps", "ot_kb", "obj86", "us_status", "us_save", "obj87", "us_back", "obj88", "us_form", "us_prev", "obj89", "us_title", "us_next", "obj90", "obj91", "us_name", "obj92", "us_level", "obj93", "us_code", "us_show", "us_add", "obj94", "us_del", "obj95", "us_kb", "obj96", "tg_status", "tg_save", "obj97", "tg_back", "obj98", "tg_form", "tg_enable", "tg_show", "obj99", "tg_token", "obj100", "tg_chat", "tg_kb", "obj101", "nw_status", "nw_save", "obj102", "nw_back", "obj103", "nw_form", "obj104", "nw_show", "obj105", "nw_sta_ssid", "obj106", "nw_sta_pass", "obj107", "nw_ap_enable", "obj108", "nw_ap_ssid", "obj109", "nw_ap_pass", "obj110", "nw_ap_auth", "nw_kb", "sp_logo", "obj111", "sp_bar", "sp_bar_fill", "sp_status", "obj112", "rp_status", "rp_newer", "obj113", "rp_older", "obj114", "rp_refresh", "obj115", "rp_back", "obj116", "obj117", "rp_date", "obj118", "rp_origin", "obj119", "rp_state" };
+static const char *object_names[] = { "main", "logs", "sys_info", "wifi", "config", "general", "lines", "inputs", "rob_zones", "outputs", "users", "telegram", "network", "splash", "reports", "main_header", "main_title", "main_clock", "st_autman_box", "st_autman", "btn_ack", "obj0", "btn_reset", "obj1", "btn_test", "obj2", "btn_config", "obj3", "bars_list", "fault_conn", "obj4", "obj5", "fault_time", "fault_time_icon", "fault_time_txt", "obj6", "logs_back", "obj7", "lista_logs", "obj8", "sys_card", "sys_chip", "sys_fw", "sys_uptime", "sys_reset", "sys_heap", "sys_mem", "sys_lvgl", "sys_flash", "sys_cpu", "sys_temp", "sys_net", "sys_time", "obj9", "obj10", "obj11", "obj12", "sys_sep5", "sys_sep6", "sys_sep7", "sys_sep8", "sys_sep9", "sys_sep10", "sys_sep11", "sys_back", "obj13", "obj14", "obj15", "wifi_ssid", "obj16", "wifi_pass", "wifi_connect", "obj17", "wifi_scan", "obj18", "wifi_scan_spinner", "wifi_scan_lbl", "wifi_status", "wifi_list", "wifi_back", "obj19", "wifi_kb", "wifi_show", "obj20", "obj21", "cfg_wifi", "obj22", "obj23", "cfg_sysinfo", "obj24", "obj25", "cfg_logs", "obj26", "obj27", "cfg_back", "obj28", "cfg_general", "obj29", "cfg_lines", "obj30", "cfg_inputs", "obj31", "cfg_zones", "obj32", "cfg_outputs", "obj33", "cfg_users", "obj34", "cfg_telegram", "obj35", "cfg_network", "obj36", "cfg_factory", "obj37", "fa_panel", "fa_q1", "fa_q2", "fa_q3", "fa_status", "fa_no", "obj38", "fa_yes", "obj39", "fa_spinner", "fa_tick", "cfg_reports", "obj40", "obj41", "gen_status", "gen_save", "obj42", "gen_back", "obj43", "gen_form", "obj44", "gen_name", "obj45", "gen_manual", "obj46", "gen_extinguisher", "obj47", "gen_location", "obj48", "gen_urlcloud", "gen_filter", "gen_reles", "gen_time", "obj49", "gen_lye", "obj50", "gen_notes", "gen_info", "gen_kb", "obj51", "ln_status", "ln_save", "obj52", "ln_back", "obj53", "ln_form", "ln_filter", "obj54", "ln_prev", "obj55", "ln_title", "ln_next", "obj56", "ln_enable", "ln_mode", "obj57", "ln_alias", "obj58", "ln_url", "ln_kb", "obj59", "in_status", "in_save", "obj60", "in_back", "obj61", "in_form", "in_prev", "obj62", "in_title", "in_next", "obj63", "in_enable", "obj64", "in_alias", "obj65", "in_type", "in_zone_label", "in_zone", "obj66", "in_url", "in_kb", "obj67", "rz_status", "rz_save", "obj68", "rz_back", "obj69", "rz_form", "rz_prev", "obj70", "rz_title", "rz_next", "obj71", "rz_enable", "obj72", "rz_alias", "obj73", "rz_devices", "obj74", "rz_url", "rz_kb", "obj75", "ot_status", "ot_save", "obj76", "ot_back", "obj77", "ot_form", "ot_prev", "obj78", "ot_title", "ot_next", "obj79", "ot_enable", "obj80", "ot_alias", "obj81", "ot_ton", "obj82", "ot_toff", "ot_seq", "obj83", "ot_seq_ton", "obj84", "ot_seq_toff", "obj85", "ot_seq_reps", "ot_kb", "obj86", "us_status", "us_save", "obj87", "us_back", "obj88", "us_form", "us_prev", "obj89", "us_title", "us_next", "obj90", "obj91", "us_name", "obj92", "us_level", "obj93", "us_code", "us_show", "us_add", "obj94", "us_del", "obj95", "us_kb", "obj96", "tg_status", "tg_save", "obj97", "tg_back", "obj98", "tg_form", "tg_enable", "tg_show", "obj99", "tg_token", "obj100", "tg_chat", "tg_kb", "obj101", "nw_status", "nw_save", "obj102", "nw_back", "obj103", "nw_form", "obj104", "nw_show", "obj105", "nw_sta_ssid", "obj106", "nw_sta_pass", "obj107", "nw_ap_enable", "obj108", "nw_ap_ssid", "obj109", "nw_ap_pass", "obj110", "nw_ap_auth", "nw_kb", "sp_logo", "obj111", "sp_bar", "sp_bar_fill", "sp_status", "obj112", "rp_status", "rp_newer", "obj113", "rp_older", "obj114", "rp_refresh", "obj115", "rp_back", "obj116", "rp_header", "obj117", "obj118", "obj119", "rp_table" };
 
 //
 // Event handlers
@@ -4434,73 +4434,79 @@ void create_screen_reports() {
             }
         }
         {
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.obj117 = obj;
-            lv_obj_set_pos(obj, 16, 70);
-            lv_obj_set_size(obj, 190, LV_SIZE_CONTENT);
-            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Fecha y Hora");
+            // rp_header
+            lv_obj_t *obj = lv_obj_create(parent_obj);
+            objects.rp_header = obj;
+            lv_obj_set_pos(obj, 8, 64);
+            lv_obj_set_size(obj, 784, 36);
+            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICKABLE|LV_OBJ_FLAG_SCROLLABLE);
+            lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_radius(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0x212121), LV_PART_MAIN | LV_STATE_DEFAULT);
+            {
+                lv_obj_t *parent_obj = obj;
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    objects.obj117 = obj;
+                    lv_obj_set_pos(obj, 8, 7);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "Fecha y Hora");
+                }
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    objects.obj118 = obj;
+                    lv_obj_set_pos(obj, 208, 7);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "Origen");
+                }
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    objects.obj119 = obj;
+                    lv_obj_set_pos(obj, 468, 7);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "Estado");
+                }
+            }
         }
         {
-            // rp_date
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.rp_date = obj;
-            lv_obj_set_pos(obj, 16, 102);
-            lv_obj_set_size(obj, 190, 368);
-            lv_label_set_long_mode(obj, LV_LABEL_LONG_CLIP);
-            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_16, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_line_space(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text(obj, "");
-        }
-        {
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.obj118 = obj;
-            lv_obj_set_pos(obj, 216, 70);
-            lv_obj_set_size(obj, 250, LV_SIZE_CONTENT);
-            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Origen");
-        }
-        {
-            // rp_origin
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.rp_origin = obj;
-            lv_obj_set_pos(obj, 216, 102);
-            lv_obj_set_size(obj, 250, 368);
-            lv_label_set_long_mode(obj, LV_LABEL_LONG_CLIP);
-            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_16, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_line_space(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text(obj, "");
-        }
-        {
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.obj119 = obj;
-            lv_obj_set_pos(obj, 476, 70);
-            lv_obj_set_size(obj, 316, LV_SIZE_CONTENT);
-            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Estado");
-        }
-        {
-            // rp_state
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.rp_state = obj;
-            lv_obj_set_pos(obj, 476, 102);
-            lv_obj_set_size(obj, 316, 368);
-            lv_label_set_long_mode(obj, LV_LABEL_LONG_CLIP);
-            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_16, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_line_space(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text(obj, "");
+            // rp_table
+            lv_obj_t *obj = lv_table_create(parent_obj);
+            objects.rp_table = obj;
+            lv_obj_set_pos(obj, 8, 100);
+            lv_obj_set_size(obj, 784, 372);
+            lv_obj_set_scroll_dir(obj, LV_DIR_VER);
+            lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_radius(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_color(obj, lv_color_hex(0x000000), LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_font(obj, &lv_font_montserrat_16, LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0xffffff), LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_opa(obj, 255, LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_color(obj, lv_color_hex(0x9e9e9e), LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_width(obj, 1, LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_top(obj, 8, LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_bottom(obj, 8, LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_left(obj, 8, LV_PART_ITEMS | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_right(obj, 4, LV_PART_ITEMS | LV_STATE_DEFAULT);
         }
     }
     

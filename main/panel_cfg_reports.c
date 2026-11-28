@@ -5,6 +5,7 @@
  * empezar de nuevo (lo entiende el puente; la central lo ignora). Las paginas
  * recibidas se guardan para volver hacia los mas nuevos sin pedirlas otra vez.
  * No hay reintento automatico: repetir el pedido saltearia una pagina.
+ * Tabla: widget Table de EEZ (rp_table); filas, columnas y colores se cargan aca.
  * Textos sin acentos: las fuentes Montserrat de LVGL no los incluyen. */
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,7 +18,17 @@
 #define PAGE_ROWS         15     /* filas que entran en la pantalla */
 #define MAX_PAGES         20     /* paginas guardadas en memoria */
 #define WAIT_TIMEOUT_MS   25000  /* el puente baja toda la lista: tarda */
-#define COLUMN_CHARS      1024   /* texto de una columna */
+
+/* Anchos de columna: coinciden con los titulos de rp_header en EEZ */
+#define COL_DATE_W        200
+#define COL_ORIGIN_W      260
+#define COL_STATE_W       324    /* 784 en total, el ancho de rp_table */
+
+/* Colores de fila */
+#define COLOR_ROW         0xffffff
+#define COLOR_ROW_ALT     0xeeeeee
+#define COLOR_ALARM       0xffcdd2
+#define COLOR_WARNING     0xfff59d
 
 /* Codigos de "number" y "type" de la central */
 #define NUM_LOCAL         253
@@ -53,6 +64,9 @@ static struct {
 } p;
 
 static panel_cfg_send_t s_send;
+
+typedef enum { ROW_NORMAL, ROW_ALARM, ROW_WARNING } row_kind_t;
+static uint8_t s_kind[PAGE_ROWS];   /* tipo de cada fila visible */
 
 static void set_enabled(lv_obj_t *obj, bool on)
 {
@@ -126,41 +140,71 @@ static void format_row(const cJSON *rec, char *origin, size_t o_size, char *stat
         snprintf(state, s_size, "%d", status);
 }
 
-static void append(char *column, const char *text)
+/* Resalta segun el codigo de estado (en bootloader el codigo es otra cosa) */
+static row_kind_t row_kind(const cJSON *rec)
 {
-    size_t len = strlen(column);
-    snprintf(column + len, COLUMN_CHARS - len, "%s%s", len ? "\n" : "", text);
+    if (jnum(rec, "type") == TYPE_BOOTLOADER || jnum(rec, "number") == NUM_BOOTLOADER)
+        return ROW_NORMAL;
+    switch (jnum(rec, "status")) {
+    case 1: case 2:             /* alarma */
+    case 12:                    /* aborto */
+    case 26:                    /* evacuacion */
+        return ROW_ALARM;
+    case 5:                     /* falla */
+    case 6: case 7:             /* linea abierta / en corto */
+    case 17:                    /* falla de alimentacion */
+        return ROW_WARNING;
+    default:
+        return ROW_NORMAL;
+    }
+}
+
+/* Color de fondo de cada celda al dibujarse */
+static void draw_cb(lv_event_t *e)
+{
+    lv_draw_task_t *task = lv_event_get_draw_task(e);
+    lv_draw_dsc_base_t *base = lv_draw_task_get_draw_dsc(task);
+    if (base->part != LV_PART_ITEMS) return;
+    lv_draw_fill_dsc_t *fill = lv_draw_task_get_fill_dsc(task);
+    uint32_t row = base->id1;
+    if (!fill || row >= PAGE_ROWS) return;
+
+    uint32_t color = s_kind[row] == ROW_ALARM   ? COLOR_ALARM
+                   : s_kind[row] == ROW_WARNING ? COLOR_WARNING
+                   : row % 2                    ? COLOR_ROW_ALT : COLOR_ROW;
+    fill->color = lv_color_hex(color);
 }
 
 static void clear_table(void)
 {
-    lv_label_set_text(objects.rp_date, "");
-    lv_label_set_text(objects.rp_origin, "");
-    lv_label_set_text(objects.rp_state, "");
+    memset(s_kind, 0, sizeof(s_kind));
+    lv_table_set_row_count(objects.rp_table, 0);
+    lv_obj_scroll_to_y(objects.rp_table, 0, LV_ANIM_OFF);
 }
 
 static void show_page(void)
 {
-    /* static: fuera del stack de la tarea de LVGL */
-    static char dates[COLUMN_CHARS], origins[COLUMN_CHARS], states[COLUMN_CHARS];
-    dates[0] = origins[0] = states[0] = '\0';
-
     const cJSON *page = p.pages[p.idx], *rec;
-    int rows = 0;
+    int count = cJSON_GetArraySize(page);
+    if (count > PAGE_ROWS) count = PAGE_ROWS;
+
+    clear_table();
+    lv_table_set_row_count(objects.rp_table, count);
+    int row = 0;
     cJSON_ArrayForEach(rec, page) {
-        if (rows++ >= PAGE_ROWS) break;
+        if (row >= count) break;
         char date[24], origin[32], state[48];
         format_date(rec, date, sizeof(date));
         format_row(rec, origin, sizeof(origin), state, sizeof(state));
-        append(dates, date);
-        append(origins, origin);
-        append(states, state);
+        s_kind[row] = row_kind(rec);
+        lv_table_set_cell_value(objects.rp_table, row, 0, date);
+        lv_table_set_cell_value(objects.rp_table, row, 1, origin);
+        lv_table_set_cell_value(objects.rp_table, row, 2, state);
+        row++;
     }
-    lv_label_set_text(objects.rp_date, dates);
-    lv_label_set_text(objects.rp_origin, origins);
-    lv_label_set_text(objects.rp_state, states);
+    lv_obj_invalidate(objects.rp_table);
 
-    if (!cJSON_GetArraySize(page))
+    if (!count)
         lv_label_set_text(objects.rp_status, "Sin registros");
     else
         lv_label_set_text_fmt(objects.rp_status, "%d a %d de %d", rows_before(p.idx) + 1,
@@ -277,6 +321,15 @@ void panel_cfg_reports_feed(const char *json, size_t len)
 void panel_cfg_reports_init(panel_cfg_send_t send)
 {
     s_send = send;
+
+    lv_table_set_column_count(objects.rp_table, 3);
+    lv_table_set_column_width(objects.rp_table, 0, COL_DATE_W);
+    lv_table_set_column_width(objects.rp_table, 1, COL_ORIGIN_W);
+    lv_table_set_column_width(objects.rp_table, 2, COL_STATE_W);
+    lv_table_set_row_count(objects.rp_table, 0);
+    lv_obj_set_scroll_dir(objects.rp_table, LV_DIR_VER);
+    lv_obj_add_flag(objects.rp_table, LV_OBJ_FLAG_SEND_DRAW_TASK_EVENTS);
+    lv_obj_add_event_cb(objects.rp_table, draw_cb, LV_EVENT_DRAW_TASK_ADDED, NULL);
     lv_obj_add_event_cb(objects.rp_newer, newer_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_event_cb(objects.rp_older, older_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_event_cb(objects.rp_refresh, refresh_cb, LV_EVENT_CLICKED, NULL);

@@ -348,12 +348,11 @@ typedef struct _objects_t {
     lv_obj_t *obj115;
     lv_obj_t *rp_back;
     lv_obj_t *obj116;
+    lv_obj_t *rp_header;
     lv_obj_t *obj117;
-    lv_obj_t *rp_date;
     lv_obj_t *obj118;
-    lv_obj_t *rp_origin;
     lv_obj_t *obj119;
-    lv_obj_t *rp_state;
+    lv_obj_t *rp_table;
 } objects_t;
 
 extern objects_t objects;
