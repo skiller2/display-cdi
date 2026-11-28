@@ -132,11 +132,12 @@ static void move_cb(lv_event_t *e)
     show_line();
 }
 
-/* {"cfgLines":[...]} con las lineas y campos cambiados; NULL si no hay cambios */
+/* {"cmdSetData":{"cfgLines":[...]}} con las lineas y campos cambiados; NULL si no hay cambios */
 static char *build_lines_msg(void)
 {
     cJSON *msg = cJSON_CreateObject();
-    cJSON *arr = cJSON_AddArrayToObject(msg, "cfgLines");
+    cJSON *set = cJSON_AddObjectToObject(msg, "cmdSetData");
+    cJSON *arr = cJSON_AddArrayToObject(set, "cfgLines");
     for (int i = 0; i < cJSON_GetArraySize(p.edit); i++) {
         const cJSON *old = cJSON_GetArrayItem(p.loaded, i);
         const cJSON *now = cJSON_GetArrayItem(p.edit, i);
@@ -198,8 +199,8 @@ static void save_cb(lv_event_t *e)
         if (filter_changed) {       /* primero el filtro (cfgGeneral), como la web */
             p.next_msg = lines;
             lines = NULL;
-            send_save(filter ? "{\"cfgGeneral\":{\"FILTER-ANLINES\":true}}"
-                             : "{\"cfgGeneral\":{\"FILTER-ANLINES\":false}}");
+            send_save(filter ? "{\"cmdSetData\":{\"cfgGeneral\":{\"FILTER-ANLINES\":true}}}"
+                             : "{\"cmdSetData\":{\"cfgGeneral\":{\"FILTER-ANLINES\":false}}}");
         } else {
             send_save(lines);
         }

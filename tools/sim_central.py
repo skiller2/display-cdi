@@ -303,6 +303,8 @@ class Link:
                 print(f"\n<< {'OK ' if ok else 'CRC MAL '}{txt}")
                 if not isinstance(obj, dict):
                     continue
+                if isinstance(obj.get("cmdSetData"), dict):
+                    obj = obj["cmdSetData"]     # guardado: {"cmdSetData":{seccion:...}}
                 ssi = obj.get("cmdGetData")
                 if ssi is not None:
                     if ssi in GET_DATA and not self.paused:

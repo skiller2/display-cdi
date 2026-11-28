@@ -282,7 +282,8 @@ static void clean_strings(cJSON *item)
 static char *build_msg(bool *has_changes)
 {
     cJSON *msg = cJSON_CreateObject();
-    cJSON *arr = cJSON_AddArrayToObject(msg, post_name(p.s->array));
+    cJSON *set = cJSON_AddObjectToObject(msg, "cmdSetData");
+    cJSON *arr = cJSON_AddArrayToObject(set, post_name(p.s->array));
     for (int i = 0; i < cJSON_GetArraySize(p.edit); i++) {
         const cJSON *now = cJSON_GetArrayItem(p.edit, i);
         if (cJSON_Compare(cJSON_GetArrayItem(p.loaded, i), now, true)) continue;

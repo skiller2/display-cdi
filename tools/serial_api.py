@@ -6,6 +6,7 @@ El display habla por serie con la PC; la PC consulta la central real por HTTP.
 
   display {"cmdGetData":"SSI_xxx"}          -> GET  /api/...  -> trama serie
   display {"cmdACK"|"cmdReset"|"cmdTest"}   -> POST /api/cmd
+  display {"cmdSetData":{...}}              -> POST /api/cmd, devuelve RESULT
   PC consulta estado y lineas cada --poll s -> trama serie solo si cambió
 
 Uso:
@@ -47,8 +48,6 @@ SSI_URL = {
 # SSI_GETUSUARIOS: el teclado PIN del display usa los usuarios de la central
 POLL = ("SSI_BARRAESTADOS", "SSI_ESTADOLINEAS", "SSI_GETUSUARIOS")
 COMMANDS = ("cmdACK", "cmdReset", "cmdTest")
-# Guardado desde las pantallas de configuracion
-CONFIG_KEYS = ("cfgGeneral", "cfgLines", "cfgInputs", "cfgZonesRobo", "cfgOutputs", "cfgUsers")
 # Sin cambios se reenvia igual cada RESEND_S (por si el display se reinicio)
 RESEND_S = 30
 
@@ -104,9 +103,9 @@ class Bridge:
             rta = self.http("/api/cmd", json.dumps(obj).encode())
             print("-- /api/cmd:", rta)
             self.last.clear()  # reenviar estado en la próxima consulta
-        elif any(k in obj for k in CONFIG_KEYS):
-            rta = self.http("/api/cfg", json.dumps(obj).encode())
-            print("-- /api/cfg:", rta)
+        elif "cmdSetData" in obj:  # guardado desde las pantallas de configuracion
+            rta = self.http("/api/cmd", json.dumps(obj).encode())
+            print("-- /api/cmd (cmdSetData):", rta)
             self.ser.write(build_frame(rta))  # {"RESULT":...} para el display
         elif obj.get("cmd") == "getStatus":
             for s in POLL:

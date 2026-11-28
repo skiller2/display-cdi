@@ -127,7 +127,8 @@ static void save_cb(lv_event_t *e)
     hide_keyboard();
 
     cJSON *msg = cJSON_CreateObject();
-    cJSON *cfg = cJSON_AddObjectToObject(msg, "cfgGeneral");
+    cJSON *set = cJSON_AddObjectToObject(msg, "cmdSetData");
+    cJSON *cfg = cJSON_AddObjectToObject(set, "cfgGeneral");
     for (int i = 0; i < F_COUNT; i++) {
         const cJSON *old = cJSON_GetObjectItemCaseSensitive(p.loaded, FIELDS[i]);
         const char *now = lv_textarea_get_text(s_ta[i]);

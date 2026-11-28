@@ -286,7 +286,7 @@ static void save_failed(const char *why)
     set_status(why);
 }
 
-/* {"cfgUsers":{"USR":"<base64>"}}; false si no entra en la central */
+/* {"cmdSetData":{"cfgUsers":{"USR":"<base64>"}}}; false si no entra en la central */
 static bool build_msg(char *msg, size_t size)
 {
     char *json = cJSON_PrintUnformatted(p.edit);
@@ -296,7 +296,7 @@ static bool build_msg(char *msg, size_t size)
     if (fits) {
         char b64[USR_B64_MAX + 1];
         b64_encode((const unsigned char *)json, len, b64);
-        snprintf(msg, size, "{\"cfgUsers\":{\"USR\":\"%s\"}}", b64);
+        snprintf(msg, size, "{\"cmdSetData\":{\"cfgUsers\":{\"USR\":\"%s\"}}}", b64);
     }
     cJSON_free(json);
     return fits;
@@ -319,7 +319,7 @@ static void save_cb(lv_event_t *e)
         set_status(error);
         return;
     }
-    char msg[USR_B64_MAX + 40];
+    char msg[USR_B64_MAX + 64];
     if (!build_msg(msg, sizeof(msg))) {
         set_status("Lista muy larga: acortar o eliminar");
     } else if (!p.confirm) {

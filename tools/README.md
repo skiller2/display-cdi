@@ -11,7 +11,7 @@ python tools/serial_api.py COM5 http://192.168.1.50 --password CLAVE --poll 2 -v
 
 - `{"cmdGetData":"SSI_xxx"}` → `GET /api/...` → respuesta por serie.
 - `cmdACK` / `cmdReset` / `cmdTest` → `POST /api/cmd`.
-- `cfgGeneral` / `cfgLines` / `cfgInputs` / `cfgZonesRobo` / `cfgOutputs` / `cfgUsers` (Guardar en pantallas de configuración) → `POST /api/cfg`; devuelve `RESULT`.
+- `{"cmdSetData":{…}}` (Guardar en pantallas de configuración) → `POST /api/cmd`; devuelve `RESULT`. Requiere firmware de central con `cmdSetData`.
 - Estado, líneas y usuarios: consulta cada `--poll` s, envía si cambian (o cada 30 s).
 - `localhost` se usa como `127.0.0.1` (evita ~2 s extra por pedido en Windows).
 - `SSI_GETINFOSYS` no tiene URL en la central.
@@ -121,6 +121,8 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cfgInputs"\|"cfgZonesRobo"\|"cfgOutputs":[…]}` | Aplica en memoria y responde `{"RESULT":"OK"}` |
 | `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |
 | `{"cmdGetData":"SSI_TIEMPO"}` | `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}` (sin log; con `v` muestra pedido y respuesta, 1 por segundo; ver `k`) |
+
+Los guardados llegan envueltos: `{"cmdSetData":{"cfgGeneral":{…}}}` (igual para las demás secciones).
 
 ### Formato de trama
 
