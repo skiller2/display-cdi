@@ -36,6 +36,8 @@
 #include "panel_cfg_users.h"
 #include "panel_cfg_telegram.h"
 #include "panel_cfg_network.h"
+#include "panel_cfg_factory.h"
+#include "panel_splash.h"
 #include "screens.h"
 
 /* ---- Configuración ---- */
@@ -309,11 +311,13 @@ static void on_frame_payload(const char *json, size_t len)
 {
     /* Antes del keepalive: cfgGeneral también trae "TIEMPO" */
     panel_cfg_general_feed(json, len);
+    panel_splash_feed(json);
     panel_cfg_lines_feed(json, len);
     panel_cfg_list_feed(json, len);
     panel_cfg_users_feed(json, len);
     panel_cfg_telegram_feed(json, len);
     panel_cfg_network_feed(json, len);
+    panel_cfg_factory_feed(json, len);
 
     /* Red de la central: trae claves WiFi, la trama no se loguea */
     if (strstr(json, "\"cfgWifi\"")) {
@@ -561,6 +565,8 @@ static void btn_reset_cb(lv_event_t *e)  { (void)e; panel_keypad_open(1, do_rese
 static void btn_test_cb(lv_event_t *e)   { (void)e; panel_keypad_open(1, do_test, NULL); }
 static void btn_config_cb(lv_event_t *e) { (void)e; panel_keypad_open(2, do_config, NULL); }
 
+static void factory_done(void) { go_screen(SCREEN_ID_MAIN); }
+
 /* Pantalla Config: el destino va en user_data */
 static void cfg_nav_cb(lv_event_t *e)
 {
@@ -645,6 +651,7 @@ void app_main(void)
         panel_cfg_users_init(uart_send_json);
         panel_cfg_telegram_init(uart_send_json);
         panel_cfg_network_init(uart_send_json);
+        panel_cfg_factory_init(uart_send_json, factory_done);
         lv_obj_add_event_cb(objects.cfg_network, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_NETWORK);
         lv_obj_add_event_cb(objects.cfg_telegram, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_TELEGRAM);
         lv_obj_add_event_cb(objects.cfg_users, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_USERS);
@@ -655,6 +662,7 @@ void app_main(void)
         lv_obj_add_event_cb(objects.cfg_general, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_GENERAL);
         nav_init();
         panel_ui_start();
+        panel_splash_start(uart_send_json);
 
         last_activity = lv_tick_get();
         lv_timer_create(inactivity_timer_cb, 1000, NULL);

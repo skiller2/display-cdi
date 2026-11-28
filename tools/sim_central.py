@@ -21,6 +21,7 @@ desfasa el TIMESTAMP para probar la falla de hora del display (> 5 s).
 """
 import argparse
 import base64
+import copy
 import json
 import random
 import struct
@@ -241,6 +242,24 @@ def save_cfg_wifi(new):
     return {"RESULT": "OK"}
 
 
+# Copia de los valores iniciales para "restablecer a fabrica"
+_FACTORY = [(obj, copy.deepcopy(obj)) for obj in
+            (state, cfg_general, cfg_inputs, cfg_zones, cfg_outputs, cfg_telegram, cfg_wifi)]
+
+
+def save_cfg_factory(new):
+    if not isinstance(new, dict) or "FULL" not in str(new.get("MODE", "")):
+        return {"RESULT": "ERROR"}
+    for obj, initial in _FACTORY:
+        fresh = copy.deepcopy(initial)      # en el mismo objeto: hay referencias a el
+        if isinstance(obj, list):
+            obj[:] = fresh
+        else:
+            obj.clear()
+            obj.update(fresh)
+    return {"RESULT": "OK"}
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
 GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_CONFIGLINEAS": msg_cfg_lines,
@@ -248,7 +267,9 @@ GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_TOUTPUTS": msg_cfg_outputs,
             "SSI_GETUSUARIOS": lambda: msg_users(),
             "SSI_GETTELEGRAM": lambda: {"MAC": MAC, "cfgTelegram": cfg_telegram},
-            "SSI_CONFIGWIFI": lambda: {"MAC": MAC, "cfgWifi": cfg_wifi}}
+            "SSI_CONFIGWIFI": lambda: {"MAC": MAC, "cfgWifi": cfg_wifi},
+            "SSI_BARRAESTADOS": lambda: msg_barstatus(),
+            "SSI_ESTADOLINEAS": lambda: msg_bars()}
 
 
 def save_cfg_general(new):
@@ -293,6 +314,16 @@ class Link:
         self.send(msg_barstatus(), "barstatus")
         time.sleep(0.15)
         self.send(msg_bars(), "LINEAS+ENTRADAS")
+
+    def simulate_restart(self, seconds=8):
+        """Deja de responder como una central reiniciando y vuelve."""
+        self.paused = True
+        print(f"   -> reinicio simulado ({seconds} s sin responder)")
+
+        def back():
+            self.paused = False
+            self.send_all()
+        threading.Timer(seconds, back).start()
 
     def _rx_loop(self):
         while True:
@@ -354,6 +385,10 @@ class Link:
                 elif "cfgWifi" in obj:
                     if not self.paused:
                         self.send(save_cfg_wifi(obj["cfgWifi"]), "RESULT cfgWifi")
+                elif "cfgFactory" in obj:
+                    if not self.paused:
+                        self.send(save_cfg_factory(obj["cfgFactory"]), "RESULT cfgFactory")
+                        self.simulate_restart()
                 elif "cfgUsers" in obj:
                     if not self.paused:
                         self.send(save_cfg_users(obj["cfgUsers"]), "RESULT cfgUsers")

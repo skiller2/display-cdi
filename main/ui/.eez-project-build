@@ -14,6 +14,7 @@
     "ui.c",
     "ui.h",
     "ui_font_fnt.c",
+    "ui_image_logo_efaisa.c",
     "vars.h"
   ]
 }
