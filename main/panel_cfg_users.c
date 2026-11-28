@@ -29,7 +29,6 @@ static struct {
     lv_timer_t *timer;       /* != NULL: pantalla abierta */
     cJSON *loaded, *edit;    /* lista recibida y copia editada */
     int idx, ticks, save_ticks;
-    bool confirm;            /* falta el segundo toque de Guardar */
     bool showing;            /* cargando widgets: ignorar sus eventos */
 } p;
 
@@ -162,14 +161,6 @@ static void show_user(void)
     update_enabled();
 }
 
-static void cancel_confirm(void)
-{
-    if (p.confirm) {
-        p.confirm = false;
-        set_status("");
-    }
-}
-
 static void field_cb(lv_event_t *e)
 {
     cJSON *u = current();
@@ -184,7 +175,6 @@ static void field_cb(lv_event_t *e)
     else if (w == objects.us_level)
         cJSON_ReplaceItemInObjectCaseSensitive(u, "levelAccess",
             cJSON_CreateNumber(lv_dropdown_get_selected(w) + 1));
-    cancel_confirm();
 }
 
 static void show_code_cb(lv_event_t *e)
@@ -236,7 +226,6 @@ static void add_cb(lv_event_t *e)
         if (jnum(u, "id") > id) id = jnum(u, "id");
     cJSON_AddItemToArray(p.edit, new_user(id + 1, "", 1, ""));
     p.idx = cJSON_GetArraySize(p.edit) - 1;
-    cancel_confirm();
     set_status("Completar nombre y codigo");
     hide_keyboard();
     show_user();
@@ -249,7 +238,6 @@ static void del_cb(lv_event_t *e)
     if (!p.loaded || p.save_ticks || count <= 1) return;
     cJSON_DeleteItemFromArray(p.edit, p.idx);
     if (p.idx >= count - 1) p.idx = count - 2;
-    cancel_confirm();
     set_status("Eliminado (falta Guardar)");
     hide_keyboard();
     show_user();
@@ -314,7 +302,6 @@ static void save_cb(lv_event_t *e)
     }
     const char *error = validate();
     if (error) {
-        p.confirm = false;
         show_user();
         set_status(error);
         return;
@@ -322,18 +309,12 @@ static void save_cb(lv_event_t *e)
     char msg[USR_B64_MAX + 64];
     if (!build_msg(msg, sizeof(msg))) {
         set_status("Lista muy larga: acortar o eliminar");
-    } else if (!p.confirm) {
-        p.confirm = true;           /* guardar reinicia la central */
-        set_status("Reinicia la central: tocar Guardar otra vez");
+    } else if (s_send(msg)) {
+        p.save_ticks = SAVE_TIMEOUT;
+        update_enabled();
+        set_status("Guardando...");
     } else {
-        p.confirm = false;
-        if (s_send(msg)) {
-            p.save_ticks = SAVE_TIMEOUT;
-            update_enabled();
-            set_status("Guardando...");
-        } else {
-            set_status("Error al enviar");
-        }
+        set_status("Error al enviar");
     }
 }
 

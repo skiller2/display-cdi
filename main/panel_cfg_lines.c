@@ -21,7 +21,6 @@ static struct {
     int idx;
     int ticks, save_ticks;   /* save_ticks > 0: esperando RESULT */
     char *next_msg;          /* cfgLines pendiente: va despues del filtro */
-    bool confirm;            /* falta el segundo toque de Guardar */
 } p;
 
 static panel_cfg_send_t s_send;
@@ -189,11 +188,7 @@ static void save_cb(lv_event_t *e)
         set_status("Sin cambios");
     } else if (lines && strlen(lines) > MAX_PAYLOAD) {
         set_status("Demasiados cambios: guardar por partes");
-    } else if (lines && !p.confirm) {
-        p.confirm = true;           /* guardar lineas reinicia la central */
-        set_status("Reinicia la central: tocar Guardar otra vez");
     } else {
-        p.confirm = false;
         set_editable(false);
         set_status("Guardando...");
         if (filter_changed) {       /* primero el filtro (cfgGeneral), como la web */
@@ -206,16 +201,6 @@ static void save_cb(lv_event_t *e)
         }
     }
     cJSON_free(lines);
-}
-
-/* Cualquier cambio anula la confirmacion pendiente */
-static void edited_cb(lv_event_t *e)
-{
-    (void)e;
-    if (p.confirm) {
-        p.confirm = false;
-        set_status("");
-    }
 }
 
 static void ta_cb(lv_event_t *e)
@@ -329,11 +314,7 @@ void panel_cfg_lines_init(panel_cfg_send_t send)
     lv_obj_t *const ta[] = { objects.ln_alias, objects.ln_url };
     for (int i = 0; i < 2; i++) {
         lv_obj_add_event_cb(ta[i], ta_cb, LV_EVENT_CLICKED, NULL);
-        lv_obj_add_event_cb(ta[i], edited_cb, LV_EVENT_CLICKED, NULL);
     }
-    lv_obj_t *const checks[] = { objects.ln_filter, objects.ln_enable, objects.ln_mode };
-    for (int i = 0; i < 3; i++)
-        lv_obj_add_event_cb(checks[i], edited_cb, LV_EVENT_VALUE_CHANGED, NULL);
 
     lv_obj_add_event_cb(objects.ln_prev, move_cb, LV_EVENT_CLICKED, (void *)(intptr_t)-1);
     lv_obj_add_event_cb(objects.ln_next, move_cb, LV_EVENT_CLICKED, (void *)(intptr_t)1);

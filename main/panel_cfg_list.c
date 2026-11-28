@@ -53,7 +53,6 @@ static struct {
     lv_timer_t *timer;
     cJSON *loaded, *edit;
     int idx, ticks, save_ticks;
-    bool confirm;               /* falta el segundo toque de Guardar */
     bool showing;               /* cargando widgets: ignorar sus eventos */
 } p;
 
@@ -186,14 +185,6 @@ static void show_record(void)
     unlock_form();
 }
 
-static void cancel_confirm(void)
-{
-    if (p.confirm) {
-        p.confirm = false;
-        set_status("");
-    }
-}
-
 /* Cada cambio en un widget pasa directo a la copia editada */
 static void field_cb(lv_event_t *e)
 {
@@ -221,7 +212,6 @@ static void field_cb(lv_event_t *e)
         break;
     }
     }
-    cancel_confirm();
     if (p.s->changed) p.s->changed(rec, f);
     if (f->type == F_FLAG || f->type == F_BOOL || f->type == F_LIST) show_record();
 }
@@ -321,11 +311,7 @@ static void save_cb(lv_event_t *e)
         set_status("Sin cambios");
     } else if (!msg || strlen(msg) > MAX_PAYLOAD) {
         set_status("Demasiados cambios: guardar por partes");
-    } else if (!p.confirm) {
-        p.confirm = true;           /* guardar reinicia la central */
-        set_status("Reinicia la central: tocar Guardar otra vez");
     } else {
-        p.confirm = false;
         lock_form();
         set_status("Guardando...");
         if (s_send(msg)) p.save_ticks = SAVE_TIMEOUT;
