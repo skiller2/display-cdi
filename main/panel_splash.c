@@ -31,7 +31,7 @@ static const struct {
     const char *ssi, *key, *text;   /* pedido, clave de la respuesta, texto */
 } STEPS[] = {
     { "SSI_BARRAESTADOS", "\"barstatus\"", "Cargando estado..." },
-    { "SSI_ESTADOLINEAS", "\"LINEAS\"",    "Cargando lineas y entradas..." },
+    { "SSI_ESTADOLINEAS", "\"LINEAS\"",    "Cargando líneas y entradas..." },
     { "SSI_GETUSUARIOS",  "\"USR\"",       "Cargando usuarios..." },
 };
 #define ALL_STEPS ((1u << COUNT_OF(STEPS)) - 1)

@@ -3,7 +3,7 @@
  *
  * Se envia UN dispositivo por guardado. La central, al dar de baja uno, corta el
  * recorrido de la lista, y mandar solo el cambiado evita pisar el resto.
- * Textos sin acentos: las fuentes Montserrat de LVGL no los incluyen. */
+ */
 #include <stdio.h>
 #include <string.h>
 #include "cJSON.h"

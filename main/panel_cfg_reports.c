@@ -6,7 +6,7 @@
  * recibidas se guardan para volver hacia los mas nuevos sin pedirlas otra vez.
  * No hay reintento automatico: repetir el pedido saltearia una pagina.
  * Tabla: widget Table de EEZ (rp_table); filas, columnas y colores se cargan aca.
- * Textos sin acentos: las fuentes Montserrat de LVGL no los incluyen. */
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -39,21 +39,21 @@
 #define COUNT_OF(a) (sizeof(a) / sizeof((a)[0]))
 
 static const char *const STATES[] = {   /* statusLyE de la web */
-    "Normal", "Alarma", "Alarma", "Pre alarma", "Alarma Tecnica", "Falla",
-    "Linea abierta", "Linea en corto", "Excluida", "Pulsador de Descarga Manual PDM",
-    "Aceptacion", "Reset", "Aborto", "Sistema inicializado", "Silenciar sirena",
-    "Bateria baja", "Bateria completa", "Falla alimentacion", "Alimentacion OK", "Robo",
+    "Normal", "Alarma", "Alarma", "Pre alarma", "Alarma Técnica", "Falla",
+    "Línea abierta", "Línea en corto", "Excluida", "Pulsador de Descarga Manual PDM",
+    "Aceptación", "Reset", "Aborto", "Sistema inicializado", "Silenciar sirena",
+    "Batería baja", "Batería completa", "Falla alimentación", "Alimentación OK", "Robo",
     "Keep Alive", "Puerta Abierta", "Presencia", "Temperatura",
-    "Baja Presion Cilindro / Red", "Corte de Suministro", "Evacuacion", "Modo Manual",
-    "Test", "Modo Automatico", "Test Desactivado", "Test Activado",
+    "Baja Presión Cilindro / Red", "Corte de Suministro", "Evacuación", "Modo Manual",
+    "Test", "Modo Automático", "Test Desactivado", "Test Activado",
 };
 static const char *const RESET_REASONS[] = {   /* "Reset de ESP: ..." */
-    "Desconocido", "Encendido", "Pin externo", "Reinicio por software", "Panico/excepcion",
-    "Watchdog de interrupcion", "Watchdog de tarea", "Otro watchdog",
+    "Desconocido", "Encendido", "Pin externo", "Reinicio por software", "Pánico/excepción",
+    "Watchdog de interrupción", "Watchdog de tarea", "Otro watchdog",
     "Reinicio tras deep sleep", "Brownout", "Reinicio por SDIO", "Reinicio por USB",
-    "Reinicio por JTAG", "Error de efuse", "Glitch de alimentacion", "Bloqueo de CPU",
+    "Reinicio por JTAG", "Error de efuse", "Glitch de alimentación", "Bloqueo de CPU",
 };
-static const char *const TYPES[] = { "Sistema", "Entrada", "Linea", "Inalambrico", "Robo" };
+static const char *const TYPES[] = { "Sistema", "Entrada", "Línea", "Inalámbrico", "Robo" };
 
 static struct {
     bool open;
@@ -312,7 +312,7 @@ void panel_cfg_reports_feed(const char *json, size_t len)
         p.idx = p.n_pages++;
         show_page();
         if (not_newest)
-            lv_label_set_text(objects.rp_status, "No empieza en el mas nuevo");
+            lv_label_set_text(objects.rp_status, "No empieza en el más nuevo");
         update_buttons();
     }
     cJSON_Delete(root);

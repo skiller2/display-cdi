@@ -113,7 +113,7 @@ static void store_line(void)
 static void show_line(void)
 {
     const cJSON *line = cJSON_GetArrayItem(p.edit, p.idx);
-    lv_label_set_text_fmt(objects.ln_title, "Linea %d  (%d de %d)",
+    lv_label_set_text_fmt(objects.ln_title, "Línea %d  (%d de %d)",
                           jnum(line, "number"), p.idx + 1, cJSON_GetArraySize(p.edit));
     set_checked(objects.ln_enable, jnum(line, "enable") == 1);
     set_checked(objects.ln_mode, jnum(line, "modo") == 1);
@@ -256,7 +256,7 @@ static void open_cb(lv_event_t *e)
     set_checked(objects.ln_mode, false);
     lv_textarea_set_text(objects.ln_alias, "");
     lv_textarea_set_text(objects.ln_url, "");
-    lv_label_set_text(objects.ln_title, "Linea -");
+    lv_label_set_text(objects.ln_title, "Línea -");
     set_editable(false);
     hide_keyboard();
     lv_obj_scroll_to_y(objects.ln_form, 0, LV_ANIM_OFF);

@@ -3,6 +3,9 @@ file(GLOB_RECURSE EEZ_UI_SRCS
     "${CMAKE_CURRENT_SOURCE_DIR}/ui/*.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/ui/*.cpp")
 
+# Fuentes con acentos (tools/gen_fonts.py): reemplazan a las Montserrat integradas de LVGL
+file(GLOB FONT_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/fonts/*.c")
+
 idf_component_register(
     SRCS
         "main.c"
@@ -19,17 +22,20 @@ idf_component_register(
         "panel_cfg_network.c"
         "panel_cfg_factory.c"
         "panel_splash.c"
+        "keyboard_es.c"
         "panel_cfg_reports.c"
         "panel_cfg_devices.c"
         "display_config.c"
         "../components/waveshare_rgb_lcd_port.c"
         ${EEZ_UI_SRCS}
+        ${FONT_SRCS}
     INCLUDE_DIRS
         "."
         "ui"
         "../components")
 
-target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-unused-variable -Wno-unused-function)
+target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-unused-variable -Wno-unused-function
+    "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/fonts/lv_fonts_decl.h")
 # El motor de EEZ Flow (eez-flow.cpp) genera warnings que ESP-IDF trata como error
 set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/ui/eez-flow.cpp"
     PROPERTIES COMPILE_OPTIONS "-Wno-error;-w")

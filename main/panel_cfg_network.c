@@ -144,12 +144,12 @@ static const char *validate(bool security_changed)
     }
     if ((changed(F_STA_SSID) && !now_text(F_STA_SSID)[0]) ||
         (changed(F_AP_SSID) && !now_text(F_AP_SSID)[0]))
-        return "El SSID no puede quedar vacio";
+        return "El SSID no puede quedar vacío";
     if (changed(F_AP_SSID) && ap_ssid_final_len(now_text(F_AP_SSID)) > SSID_MAX_LEN)
-        return "SSID del AP muy largo (max 25 + sufijo)";
+        return "SSID del AP muy largo (máx. 25 + sufijo)";
     if (security_changed && lv_dropdown_get_selected(objects.nw_ap_auth) == 1 &&
         strlen(now_text(F_AP_PASS)) < WPA2_MIN_LEN)
-        return "WPA2: clave del AP de 9 o mas";
+        return "WPA2: clave del AP de 9 o más";
     return NULL;
 }
 

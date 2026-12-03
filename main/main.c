@@ -38,6 +38,8 @@
 #include "panel_cfg_network.h"
 #include "panel_cfg_factory.h"
 #include "panel_splash.h"
+#include "keyboard_es.h"
+#include "src/display/lv_display_private.h"   /* lista de pantallas (screens, screen_cnt) */
 #include "panel_cfg_reports.h"
 #include "panel_cfg_devices.h"
 #include "screens.h"
@@ -143,6 +145,31 @@ static void register_touch_activity(void)
     }
 
     ESP_LOGW("TOUCH", "No pointer input device found");
+}
+
+/* La fuente por defecto de LVGL es Montserrat 14 integrada, sin acentos: un texto que no declare
+ * fuente (alias de las barras, Logs, teclado, listas).
+ * Se la reemplaza en todas las pantallas y capas por la 16 de main/fonts, que si los tiene. */
+#define DEFAULT_FONT (&lv_font_montserrat_16)
+
+static void use_accent_font_everywhere(void)
+{
+    lv_display_t *disp = lv_display_get_default();
+    for (uint32_t i = 0; disp && i < disp->screen_cnt; i++)
+        lv_obj_set_style_text_font(disp->screens[i], DEFAULT_FONT, 0);
+    lv_obj_set_style_text_font(lv_layer_top(), DEFAULT_FONT, 0);
+    lv_obj_set_style_text_font(lv_layer_sys(), DEFAULT_FONT, 0);
+}
+
+/* Teclados de texto con letras acentuadas (es/pt/it/en). El numerico no cambia. */
+static void use_accent_keyboards(void)
+{
+    lv_obj_t *const keyboards[] = {
+        objects.wifi_kb, objects.gen_kb, objects.ln_kb, objects.in_kb, objects.rz_kb, objects.ot_kb,
+        objects.us_kb, objects.tg_kb, objects.nw_kb, objects.wz_kb, objects.wd_kb,
+    };
+    for (size_t i = 0; i < sizeof(keyboards) / sizeof(keyboards[0]); i++)
+        keyboard_es_apply(keyboards[i]);
 }
 
 static void log_line_to_display(const char *text)
@@ -652,6 +679,8 @@ void app_main(void)
     if (esp_lv_adapter_lock(-1) == ESP_OK)
     {
         ui_init();
+        use_accent_font_everywhere();
+        use_accent_keyboards();
         lv_timer_create(eez_ui_tick_cb, 33, NULL);
         wifi_config_bind_eez();
 

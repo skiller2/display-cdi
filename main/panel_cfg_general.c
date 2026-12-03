@@ -193,7 +193,7 @@ static void load_general(const cJSON *g)
             lv_obj_remove_state(s_cb[i], LV_STATE_CHECKED);
     }
     show_time(jtext(g, "TIEMPO"));
-    lv_label_set_text_fmt(objects.gen_info, "Memoria total: %d\nMemoria disponible: %d\nVersion: %s",
+    lv_label_set_text_fmt(objects.gen_info, "Memoria total: %d\nMemoria disponible: %d\nVersión: %s",
                           jnum(g, "TOTALMEM"), jnum(g, "FREEMEM"), jtext(g, "VERSION"));
 }
 
@@ -215,7 +215,7 @@ void panel_cfg_general_feed(const char *json, size_t len)
     const cJSON *lye = cJSON_GetObjectItemCaseSensitive(root, "getCantLi");
     if (cJSON_IsObject(lye)) {
         p.has_lye = true;
-        lv_label_set_text_fmt(objects.gen_lye, "%d lineas\n%d entradas",
+        lv_label_set_text_fmt(objects.gen_lye, "%d líneas\n%d entradas",
                               jnum(lye, "numLines"), jnum(lye, "numInputs"));
     }
 

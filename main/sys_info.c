@@ -216,8 +216,8 @@ void sys_info_feed(const char *json, size_t len)
 
     const cJSON *install = jobj(root, "install");
     NEW_LINE();
-    if (jstr(install, "name")) put(&l, "Instalacion: %s", jstr(install, "name"));
-    show(objects.ci_install, &l, "Instalacion: -");
+    if (jstr(install, "name")) put(&l, "Instalación: %s", jstr(install, "name"));
+    show(objects.ci_install, &l, "Instalación: -");
 
     const cJSON *chip = jobj(root, "chip");
     NEW_LINE();
@@ -290,9 +290,9 @@ void sys_info_feed(const char *json, size_t len)
 
     const cJSON *st = jobj(root, "status");
     NEW_LINE();
-    if (jhas(st, "battery")) put(&l, "Bateria %d%%", (int)jval(st, "battery"));
+    if (jhas(st, "battery")) put(&l, "Batería %d%%", (int)jval(st, "battery"));
     if (cJSON_IsBool(jobj(st, "power")))
-        put(&l, "%sAlimentacion %s", l.used ? "  " : "", cJSON_IsTrue(jobj(st, "power")) ? "OK" : "FALLA");
+        put(&l, "%sAlimentación %s", l.used ? "  " : "", cJSON_IsTrue(jobj(st, "power")) ? "OK" : "FALLA");
     if (cJSON_IsBool(jobj(st, "network")))
         put(&l, "%sRed %s", l.used ? "  " : "", cJSON_IsTrue(jobj(st, "network")) ? "OK" : "FALLA");
     if (jhas(st, "cfg_version")) put(&l, "%sCfg %d", l.used ? "  " : "", (int)jval(st, "cfg_version"));
@@ -301,9 +301,9 @@ void sys_info_feed(const char *json, size_t len)
     const cJSON *mods = jobj(st, "modules");
     NEW_LINE();
     if (mods)
-        put(&l, "Modulos: I1 %s  I2 %s  O1 %s  O2 %s", module_text(mods, "I1"), module_text(mods, "I2"),
+        put(&l, "Módulos: I1 %s  I2 %s  O1 %s  O2 %s", module_text(mods, "I1"), module_text(mods, "I2"),
             module_text(mods, "O1"), module_text(mods, "O2"));
-    show(objects.ci_modules, &l, "Modulos: -");
+    show(objects.ci_modules, &l, "Módulos: -");
 
     NEW_LINE();
     if (jhas(root, "logs")) put(&l, "Reportes guardados: %d", (int)jval(root, "logs"));

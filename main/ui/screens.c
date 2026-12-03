@@ -325,7 +325,7 @@ void create_screen_main() {
                             lv_obj_set_style_align(obj, LV_ALIGN_LEFT_MID, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_text_color(obj, lv_color_hex(0x856404), LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_label_set_text_static(obj, "Sin conexion con la central");
+                            lv_label_set_text_static(obj, "Sin conexión con la central");
                         }
                     }
                 }
@@ -1506,7 +1506,7 @@ void create_screen_config() {
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Configuracion");
+            lv_label_set_text_static(obj, "Configuración");
         }
         {
             // cfg_back
@@ -1622,7 +1622,7 @@ void create_screen_config() {
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Lineas de\ndetec.");
+                    lv_label_set_text_static(obj, "Líneas de\ndetec.");
                 }
             }
         }
@@ -1754,7 +1754,7 @@ void create_screen_config() {
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Codigos de\nacceso");
+                    lv_label_set_text_static(obj, "Códigos de\nacceso");
                 }
             }
         }
@@ -1952,7 +1952,7 @@ void create_screen_config() {
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Valores de\nfabrica");
+                    lv_label_set_text_static(obj, "Valores de\nfábrica");
                 }
             }
         }
@@ -2083,7 +2083,7 @@ void create_screen_config() {
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Estas seguro?");
+                    lv_label_set_text_static(obj, "¿Estás seguro?");
                 }
                 {
                     // fa_q2
@@ -2095,7 +2095,7 @@ void create_screen_config() {
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Se volveran a los valores de fabrica");
+                    lv_label_set_text_static(obj, "Se volverán a los valores de fábrica");
                 }
                 {
                     // fa_q3
@@ -2107,7 +2107,7 @@ void create_screen_config() {
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_16, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Borra toda la configuracion de la central: usuarios, WiFi y Telegram");
+                    lv_label_set_text_static(obj, "Borra toda la configuración de la central: usuarios, WiFi y Telegram");
                 }
                 {
                     // fa_status
@@ -2179,7 +2179,7 @@ void create_screen_config() {
                             lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_label_set_text_static(obj, "Si");
+                            lv_label_set_text_static(obj, "Sí");
                         }
                     }
                 }
@@ -2340,7 +2340,7 @@ void create_screen_general() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Nombre de Instalacion");
+                    lv_label_set_text_static(obj, "Nombre de Instalación");
                 }
                 {
                     // gen_name
@@ -2349,7 +2349,7 @@ void create_screen_general() {
                     lv_obj_set_pos(obj, 16, 38);
                     lv_obj_set_size(obj, 752, 44);
                     lv_textarea_set_max_length(obj, 1000);
-                    lv_textarea_set_placeholder_text(obj, "Nombre de Instalacion");
+                    lv_textarea_set_placeholder_text(obj, "Nombre de Instalación");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -2412,7 +2412,7 @@ void create_screen_general() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Ubicacion de Equipo");
+                    lv_label_set_text_static(obj, "Ubicación de Equipo");
                 }
                 {
                     // gen_location
@@ -2421,7 +2421,7 @@ void create_screen_general() {
                     lv_obj_set_pos(obj, 16, 302);
                     lv_obj_set_size(obj, 752, 44);
                     lv_textarea_set_max_length(obj, 1000);
-                    lv_textarea_set_placeholder_text(obj, "Ubicacion de Equipo");
+                    lv_textarea_set_placeholder_text(obj, "Ubicación de Equipo");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -2458,7 +2458,7 @@ void create_screen_general() {
                     objects.gen_filter = obj;
                     lv_obj_set_pos(obj, 16, 448);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                    lv_checkbox_set_text_static(obj, "Filtrar lineas");
+                    lv_checkbox_set_text_static(obj, "Filtrar líneas");
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
                 }
@@ -2468,7 +2468,7 @@ void create_screen_general() {
                     objects.gen_reles = obj;
                     lv_obj_set_pos(obj, 16, 492);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                    lv_checkbox_set_text_static(obj, "Rele de corte");
+                    lv_checkbox_set_text_static(obj, "Relé de corte");
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
                 }
@@ -2491,7 +2491,7 @@ void create_screen_general() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Tipo de sistema / lineas y entradas disponibles");
+                    lv_label_set_text_static(obj, "Tipo de sistema / líneas y entradas disponibles");
                 }
                 {
                     // gen_lye
@@ -2581,7 +2581,7 @@ void create_screen_lines() {
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Lineas de deteccion");
+            lv_label_set_text_static(obj, "Líneas de detección");
         }
         {
             // ln_status
@@ -2679,7 +2679,7 @@ void create_screen_lines() {
                     objects.ln_filter = obj;
                     lv_obj_set_pos(obj, 16, 8);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                    lv_checkbox_set_text_static(obj, "Habilitar filtro de deteccion");
+                    lv_checkbox_set_text_static(obj, "Habilitar filtro de detección");
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
                 }
@@ -2691,7 +2691,7 @@ void create_screen_lines() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_16, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Aplica a todas las lineas. Una alarma o falla se confirma solo si dura 5 segundos.");
+                    lv_label_set_text_static(obj, "Aplica a todas las líneas. Una alarma o falla se confirma solo si dura 5 segundos.");
                 }
                 {
                     // ln_prev
@@ -2734,7 +2734,7 @@ void create_screen_lines() {
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text(obj, "Linea -");
+                    lv_label_set_text(obj, "Línea -");
                 }
                 {
                     // ln_next
@@ -2795,7 +2795,7 @@ void create_screen_lines() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Nombre de linea");
+                    lv_label_set_text_static(obj, "Nombre de línea");
                 }
                 {
                     // ln_alias
@@ -2804,7 +2804,7 @@ void create_screen_lines() {
                     lv_obj_set_pos(obj, 16, 280);
                     lv_obj_set_size(obj, 752, 44);
                     lv_textarea_set_max_length(obj, 1000);
-                    lv_textarea_set_placeholder_text(obj, "Nombre de linea");
+                    lv_textarea_set_placeholder_text(obj, "Nombre de línea");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -2819,7 +2819,7 @@ void create_screen_lines() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "URL de camara");
+                    lv_label_set_text_static(obj, "URL de cámara");
                 }
                 {
                     // ln_url
@@ -2828,7 +2828,7 @@ void create_screen_lines() {
                     lv_obj_set_pos(obj, 16, 368);
                     lv_obj_set_size(obj, 752, 44);
                     lv_textarea_set_max_length(obj, 1000);
-                    lv_textarea_set_placeholder_text(obj, "URL de camara");
+                    lv_textarea_set_placeholder_text(obj, "URL de cámara");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -3093,7 +3093,7 @@ void create_screen_inputs() {
                     objects.in_type = obj;
                     lv_obj_set_pos(obj, 16, 222);
                     lv_obj_set_size(obj, 480, 44);
-                    lv_dropdown_set_options(obj, "Alarma\nAlarma Tecnica\nFalla\nPulsador de Descarga Manual PDM\nAceptacion\nReset\nAborto\nRobo\nPuerta Abierta\nPresencia\nTemperatura\nBaja Presion Cilindro / Red\nCorte de Suministro\nEvacuacion\nModo Manual");
+                    lv_dropdown_set_options(obj, "Alarma\nAlarma Técnica\nFalla\nPulsador de Descarga Manual PDM\nAceptación\nReset\nAborto\nRobo\nPuerta Abierta\nPresencia\nTemperatura\nBaja Presión Cilindro / Red\nCorte de Suministro\nEvacuación\nModo Manual");
                     lv_dropdown_set_selected(obj, 0);
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -3128,7 +3128,7 @@ void create_screen_inputs() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "URL de camara");
+                    lv_label_set_text_static(obj, "URL de cámara");
                 }
                 {
                     // in_url
@@ -3137,7 +3137,7 @@ void create_screen_inputs() {
                     lv_obj_set_pos(obj, 16, 308);
                     lv_obj_set_size(obj, 752, 44);
                     lv_textarea_set_max_length(obj, 1000);
-                    lv_textarea_set_placeholder_text(obj, "URL de camara");
+                    lv_textarea_set_placeholder_text(obj, "URL de cámara");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -3415,7 +3415,7 @@ void create_screen_rob_zones() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "URL de camara");
+                    lv_label_set_text_static(obj, "URL de cámara");
                 }
                 {
                     // rz_url
@@ -3424,7 +3424,7 @@ void create_screen_rob_zones() {
                     lv_obj_set_pos(obj, 16, 308);
                     lv_obj_set_size(obj, 752, 44);
                     lv_textarea_set_max_length(obj, 1000);
-                    lv_textarea_set_placeholder_text(obj, "URL de camara");
+                    lv_textarea_set_placeholder_text(obj, "URL de cámara");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -3845,7 +3845,7 @@ void create_screen_users() {
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Codigos de acceso");
+            lv_label_set_text_static(obj, "Códigos de acceso");
         }
         {
             // us_status
@@ -4064,7 +4064,7 @@ void create_screen_users() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "Codigo de Acceso");
+                    lv_label_set_text_static(obj, "Código de Acceso");
                 }
                 {
                     // us_code
@@ -4073,7 +4073,7 @@ void create_screen_users() {
                     lv_obj_set_pos(obj, 280, 184);
                     lv_obj_set_size(obj, 300, 44);
                     lv_textarea_set_max_length(obj, 11);
-                    lv_textarea_set_placeholder_text(obj, "Codigo de Acceso");
+                    lv_textarea_set_placeholder_text(obj, "Código de Acceso");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -5018,7 +5018,7 @@ void create_screen_wireless_zones() {
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Zonas inalambricas");
+            lv_label_set_text_static(obj, "Zonas inalámbricas");
         }
         {
             // wz_status
@@ -5247,7 +5247,7 @@ void create_screen_wireless_zones() {
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "URL de camara");
+                    lv_label_set_text_static(obj, "URL de cámara");
                 }
                 {
                     // wz_url
@@ -5256,7 +5256,7 @@ void create_screen_wireless_zones() {
                     lv_obj_set_pos(obj, 16, 308);
                     lv_obj_set_size(obj, 752, 44);
                     lv_textarea_set_max_length(obj, 1000);
-                    lv_textarea_set_placeholder_text(obj, "URL de camara");
+                    lv_textarea_set_placeholder_text(obj, "URL de cámara");
                     lv_textarea_set_one_line(obj, true);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_add_flag(obj, LV_OBJ_FLAG_SCROLL_WITH_ARROW);
@@ -5305,7 +5305,7 @@ void create_screen_devices() {
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Dispositivos inalambricos");
+            lv_label_set_text_static(obj, "Dispositivos inalámbricos");
         }
         {
             // wd_status

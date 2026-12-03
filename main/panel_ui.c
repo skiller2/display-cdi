@@ -283,6 +283,7 @@ static void bar_create_text(lv_obj_t *parent, const bar_look_t *lk, const char *
 
     if (sub && sub[0]) {
         lv_obj_t *a = lv_label_create(col);
+        lv_obj_set_style_text_font(a, &lv_font_montserrat_16, 0);   /* alias: puede llevar acentos */
         lv_label_set_text(a, sub);
     }
 }

@@ -230,6 +230,10 @@ class Bridge:
         elif "cmdSetData" in obj:  # guardado desde las pantallas de configuracion
             rta = self.http("/api/cmd", json.dumps(obj).encode())
             print("-- /api/cmd (cmdSetData):", rta)
+            if isinstance(rta, dict) and rta.get("RESULT") != "OK" and isinstance(obj["cmdSetData"], dict):
+                # Firmware anterior a cmdSetData: responde ERROR. Mismo contenido por /api/cfg
+                rta = self.http("/api/cfg", json.dumps(obj["cmdSetData"]).encode())
+                print("-- /api/cfg (central sin cmdSetData):", rta)
             self.send_frame(rta)  # {"RESULT":...} para el display
         elif obj.get("cmd") == "getStatus":
             for s in POLL:

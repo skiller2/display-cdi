@@ -1,6 +1,6 @@
 /* "Restablecer a valores de fabrica" de la CENTRAL (como la web).
  * Boton, confirmacion y animacion (fa_*, sobre Config) disenados en EEZ Studio.
- * Solo se envia al tocar "Si"; no se reintenta solo.
+ * Solo se envía al tocar "Sí"; no se reintenta solo.
  * Etapas: enviar -> esperar que la central se calle (reinicio) -> esperar que
  * vuelva -> tilde -> Main. La central no informa avance: no hay porcentaje. */
 #include <string.h>
@@ -107,7 +107,7 @@ static void timer_cb(lv_timer_t *t)
             enter(ST_WAIT_RETURN);
             set_status("Central reiniciando...");
         } else if (elapsed >= RESTART_TIMEOUT_MS) {
-            fail("OK recibido, pero no se detecto el reinicio");
+            fail("OK recibido, pero no se detectó el reinicio");
         }
         break;
     case ST_WAIT_RETURN:
@@ -116,7 +116,7 @@ static void timer_cb(lv_timer_t *t)
             show_view(false, false, true);
             set_status("Central conectada");
         } else if (elapsed >= RETURN_TIMEOUT_MS) {
-            fail("La central no volvio: verificar");
+            fail("La central no volvió: verificar");
         }
         break;
     case ST_DONE:

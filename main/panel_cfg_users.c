@@ -217,7 +217,7 @@ static void add_cb(lv_event_t *e)
     (void)e;
     if (!p.loaded || p.save_ticks) return;
     if (cJSON_GetArraySize(p.edit) >= PANEL_MAX_USERS) {
-        set_status("No entran mas usuarios");
+        set_status("No entran más usuarios");
         return;
     }
     int id = 0;
@@ -226,7 +226,7 @@ static void add_cb(lv_event_t *e)
         if (jnum(u, "id") > id) id = jnum(u, "id");
     cJSON_AddItemToArray(p.edit, new_user(id + 1, "", 1, ""));
     p.idx = cJSON_GetArraySize(p.edit) - 1;
-    set_status("Completar nombre y codigo");
+    set_status("Completar nombre y código");
     hide_keyboard();
     show_user();
 }
@@ -253,11 +253,11 @@ static const char *validate(void)
         const cJSON *u = cJSON_GetArrayItem(p.edit, i);
         const char *name = jtext(u, "username"), *code = jtext(u, "code");
         const char *error = NULL;
-        if (!name[0] || !code[0])               error = "Falta nombre o codigo";
+        if (!name[0] || !code[0])               error = "Falta nombre o código";
         else if (strlen(name) > NAME_MAX_LEN)   error = "Nombre demasiado largo";
         else if (strlen(code) > CODE_MAX_LEN ||
                  strspn(code, "0123456789") != strlen(code))
-            error = "Codigo: solo numeros, hasta 11";
+            error = "Código: solo números, hasta 11";
         if (error) {
             p.idx = i;
             return error;
@@ -379,7 +379,7 @@ void panel_cfg_users_feed(const char *json, size_t len)
             show_user();
             set_status("");
         } else {
-            set_status("Lista de usuarios invalida");
+            set_status("Lista de usuarios inválida");
         }
     }
 

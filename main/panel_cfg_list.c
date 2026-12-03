@@ -489,7 +489,7 @@ static const field_t OUTPUT_FIELDS[] = {
 };
 
 static const char *const RELAY_NAMES[] = {
-    "Rele alarma Riesgo 1", "Rele alarma Riesgo 2", "Rele alarma Riesgo 3", "Rele Robo",
+    "Relé alarma Riesgo 1", "Relé alarma Riesgo 2", "Relé alarma Riesgo 3", "Relé Robo",
 };
 
 static int output_module(const cJSON *rec)
@@ -503,7 +503,7 @@ static void output_title(const cJSON *rec)
     if (n >= 1 && n <= (int)COUNT_OF(RELAY_NAMES))
         lv_label_set_text_fmt(objects.ot_title, "M_O%d - %s", output_module(rec), RELAY_NAMES[n - 1]);
     else
-        lv_label_set_text_fmt(objects.ot_title, "M_O%d - Rele %d", output_module(rec), n);
+        lv_label_set_text_fmt(objects.ot_title, "M_O%d - Relé %d", output_module(rec), n);
 }
 
 static void output_refresh(const cJSON *rec)

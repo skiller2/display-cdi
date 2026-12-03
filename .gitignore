@@ -75,3 +75,6 @@ Desktop.ini
 *.workspace # General workspace files, can be from various tools
 *.suo       # Visual Studio Solution User Options
 *.sln.docstates # Visual Studio
+
+# Herramienta de fuentes (tools/gen_fonts.py): node_modules y copias de TTF
+tools/.fontgen/
