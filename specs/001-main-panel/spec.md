@@ -119,4 +119,4 @@ Textos exactos: copiar de `cdi/web/src/dictionary` (`main.bar.*`, `main.serverCo
 - [x] Muestra real de JSON de la central (ver "Formato de mensajes").
 - [x] MAC del pedido `getStatus`: la de la central (la última recibida en `MAC`).
 - [x] Usuarios: llegan en un JSON con `USR` (ver FR-9).
-- [ ] Destino de Config: ¿Wifi + SysInfo o pantalla nueva?
+- [x] Destino de Config: pantalla nueva `Config` (resuelto en T803)

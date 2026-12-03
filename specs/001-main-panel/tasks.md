@@ -56,5 +56,5 @@ Formato: `- [ ] T### descripción (archivo)`. Cada etapa cierra con su verificac
 - ✔ Las acciones se ejecutan con aviso
 
 ## Etapa 9 — Arranque
-- [ ] T901 Enviar `{"MAC":"…","cmd":"getStatus"}` por UART al iniciar y al recuperar la conexión
+- [x] T901 Pedir el estado por UART al iniciar y al recuperar la conexión (hecho en `panel_splash.c` con `SSI_BARRAESTADOS`, `SSI_ESTADOLINEAS` y `SSI_GETUSUARIOS`)
 - ✔ La pantalla Main se llena sola al prender
