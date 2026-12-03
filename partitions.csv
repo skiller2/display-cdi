@@ -1,0 +1,13 @@
+# Tabla de particiones del display (flash de 8 MB).
+#
+# nvs, otadata y phy_init conservan direccion y tamano de la tabla anterior
+# (two_ota_large): al reflashear, la configuracion guardada (WiFi, hora) no se pierde.
+# Las dos particiones de aplicacion pasaron de 1700K a 3M.
+# El resto de la flash (desde 0x620000, unos 1,9 MB) queda libre.
+#
+# Name,    Type, SubType, Offset,   Size, Flags
+nvs,       data, nvs,     0x9000,   24K,
+otadata,   data, ota,     0xf000,   8K,
+phy_init,  data, phy,     0x11000,  4K,
+ota_0,     app,  ota_0,   0x20000,  3M,
+ota_1,     app,  ota_1,   0x320000, 3M,
