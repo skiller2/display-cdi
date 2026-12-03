@@ -9,6 +9,7 @@
 #include "cJSON.h"
 #include "panel_cfg_devices.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS      400
 #define LOAD_TIMEOUT   8      /* periodos sin datos -> reintentar */
@@ -106,9 +107,9 @@ static void show_table(void)
         if (installed) snprintf(zone, sizeof(zone), "%d", jnum(d, "Zona"));
         const char *cells[COLS] = {
             jtext(d, "Mac"),
-            !installed ? "Sin registrar" : jnum(d, "Desactivado") ? "No" : "Si",
+            !installed ? T("Sin registrar") : jnum(d, "Desactivado") ? T("No") : T("Sí"),
             installed ? jtext(d, "Name") : "-",
-            type >= 0 && type < (int)COUNT_OF(TYPES) ? TYPES[type] : "?",
+            type >= 0 && type < (int)COUNT_OF(TYPES) ? T(TYPES[type]) : "?",
             zone,
         };
         for (int c = 0; c < COLS; c++)
@@ -157,7 +158,7 @@ static void open_form(int row)
     p.confirm_delete = false;
 
     lv_label_set_text(objects.wd_panel_title,
-                      installed ? "Editar dispositivo" : "Registrar dispositivo");
+                      installed ? T("Editar dispositivo") : T("Registrar dispositivo"));
     /* Al dar de alta la central siempre lo deja habilitado */
     if (!installed || !jnum(d, "Desactivado")) lv_obj_add_state(objects.wd_enable, LV_STATE_CHECKED);
     else lv_obj_remove_state(objects.wd_enable, LV_STATE_CHECKED);
@@ -173,7 +174,7 @@ static void open_form(int row)
     lv_dropdown_set_selected(objects.wd_zone, p.zone_sel);
 
     set_hidden(objects.wd_delete, !installed);
-    set_button_text(objects.wd_delete, "Eliminar");
+    set_button_text(objects.wd_delete, T("Eliminar"));
     set_hidden(objects.wd_panel, false);
     lv_obj_move_foreground(objects.wd_panel);
     lv_obj_move_foreground(objects.wd_kb);
@@ -225,10 +226,10 @@ static void send_device(cJSON *device)
     char *txt = cJSON_PrintUnformatted(msg);
     if (txt && s_send(txt)) {
         p.save_ticks = SAVE_TIMEOUT;
-        set_status("Guardando...");
+        set_status(T("Guardando..."));
         update_enabled();
     } else {
-        set_status("Error al enviar");
+        set_status(T("Error al enviar"));
     }
     cJSON_free(txt);
     cJSON_Delete(msg);
@@ -240,7 +241,7 @@ static const char *validate(const char *name)
 {
     for (const char *c = name; *c; c++)
         if (*c == '"' || *c == '\\' || *c == '%' || (unsigned char)*c < 0x20)
-            return "Nombre: no usar comillas, \\ ni %";
+            return T("Nombre: no usar comillas, \\ ni %");
     return NULL;
 }
 
@@ -284,8 +285,8 @@ static void delete_cb(lv_event_t *e)
     hide_keyboard();
     if (!p.confirm_delete) {            /* borrar no se puede deshacer */
         p.confirm_delete = true;
-        set_button_text(objects.wd_delete, "Confirmar");
-        set_status("Tocar Confirmar para eliminar");
+        set_button_text(objects.wd_delete, T("Confirmar"));
+        set_status(T("Tocar Confirmar para eliminar"));
         return;
     }
     cJSON *d = cJSON_CreateObject();
@@ -302,7 +303,7 @@ static void reload(void)
     cJSON_Delete(p.list);
     p.list = NULL;
     lv_table_set_row_count(objects.wd_table, 0);
-    set_status("Cargando...");
+    set_status(T("Cargando..."));
     p.ticks = 0;
     update_enabled();
     request();
@@ -321,9 +322,9 @@ static void pair_cb(lv_event_t *e)
     if (!p.list || p.save_ticks || p.pair_ticks) return;
     if (s_send("{\"cmdPair\":{}}")) {
         p.pair_ticks = PAIR_PERIODS;
-        set_status("Emparejando 20 s...");
+        set_status(T("Emparejando 20 s..."));
     } else {
-        set_status("Error al enviar");
+        set_status(T("Error al enviar"));
     }
     update_enabled();
 }
@@ -332,7 +333,7 @@ static void timer_cb(lv_timer_t *t)
 {
     (void)t;
     if (p.save_ticks && --p.save_ticks == 0) {
-        set_status("Sin respuesta al guardar");
+        set_status(T("Sin respuesta al guardar"));
         update_enabled();
     }
     if (p.pair_ticks && --p.pair_ticks == 0) {
@@ -340,7 +341,7 @@ static void timer_cb(lv_timer_t *t)
         if (lv_obj_has_flag(objects.wd_panel, LV_OBJ_FLAG_HIDDEN)) reload();
     }
     if (++p.ticks % LOAD_TIMEOUT == 0 && !p.list) {
-        set_status("Sin datos de la central, reintentando...");
+        set_status(T("Sin datos de la central, reintentando..."));
         request();
     }
 }
@@ -374,16 +375,16 @@ void panel_cfg_devices_feed(const char *json, size_t len)
         p.list = cJSON_DetachItemViaPointer(root, list);
         show_table();
         update_enabled();
-        if (p.pair_ticks)                    set_status("Emparejando...");
-        else if (!cJSON_GetArraySize(p.list)) set_status("Sin dispositivos");
-        else                                 set_status("Tocar una fila para editar");
+        if (p.pair_ticks)                    set_status(T("Emparejando..."));
+        else if (!cJSON_GetArraySize(p.list)) set_status(T("Sin dispositivos"));
+        else                                 set_status(T("Tocar una fila para editar"));
     }
 
     const cJSON *res = cJSON_GetObjectItemCaseSensitive(root, "RESULT");
     if (cJSON_IsString(res) && p.save_ticks) {
         p.save_ticks = 0;
         if (strcmp(res->valuestring, "OK") != 0) {
-            set_status("Error al guardar");
+            set_status(T("Error al guardar"));
             update_enabled();
         } else {
             reload();               /* releer lo que quedo en la central */

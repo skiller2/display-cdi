@@ -12,6 +12,7 @@
 #include "screens.h"
 #include "ui.h"
 #include "lvgl.h"
+#include "i18n.h"
 
 #define PERIOD_MS        50
 #define MIN_MS           2000   /* para que no parpadee */
@@ -87,11 +88,11 @@ static void show_progress(bool connected)
     const char *text = NULL;
     for (size_t i = 0; i < COUNT_OF(STEPS); i++) {
         if (s_got & (1u << i)) done++;
-        else if (!text) text = STEPS[i].text;
+        else if (!text) text = T(STEPS[i].text);
     }
     set_bar(BAR_WIDTH * done / (int)(COUNT_OF(STEPS) + 1));
     if (!connected) return;         /* queda el texto de EEZ */
-    if (!text) text = "Listo";
+    if (!text) text = T("Listo");
     if (strcmp(lv_label_get_text(objects.sp_status), text) != 0)
         lv_label_set_text(objects.sp_status, text);
 }

@@ -39,10 +39,12 @@
 #include "panel_cfg_factory.h"
 #include "panel_splash.h"
 #include "keyboard_es.h"
+#include "panel_lang.h"
 #include "src/display/lv_display_private.h"   /* lista de pantallas (screens, screen_cnt) */
 #include "panel_cfg_reports.h"
 #include "panel_cfg_devices.h"
 #include "screens.h"
+#include "i18n.h"
 
 /* ---- Configuración ---- */
 #define INACTIVITY_TIMEOUT_MS DISPLAY_DEFAULT_INACTIVITY_TIMEOUT_MS
@@ -475,7 +477,7 @@ static void uart_poll_timer_cb(lv_timer_t *timer)
         s_rx.state = RX_WAIT_MAGIC_LO;
         inited = true;
         ESP_LOGI("UART", "UART initialized on port %d, RX=%d, TX=%d", (int)UART_PORT, UART_RX_GPIO, UART_TX_GPIO);
-        log_line_to_display("UART: esperando tramas");
+        log_line_to_display(T("UART: esperando tramas"));
     }
 
     /* Trama cortada (se perdieron bytes): volver a buscar el inicio */
@@ -642,6 +644,7 @@ void app_main(void)
     /* Wi-Fi primero: necesita RAM interna contigua que el LCD/LVGL consumen después */
     ESP_ERROR_CHECK(nvs_flash_init());
     time_restore_from_nvs();
+    i18n_init();               /* antes de ui_init: EEZ traduce al crear las pantallas */
     ESP_ERROR_CHECK(esp_netif_init());
     ESP_ERROR_CHECK(esp_event_loop_create_default());
     wifi_init();
@@ -681,6 +684,7 @@ void app_main(void)
         ui_init();
         use_accent_font_everywhere();
         use_accent_keyboards();
+        i18n_translate_placeholders();
         lv_timer_create(eez_ui_tick_cb, 33, NULL);
         wifi_config_bind_eez();
 
@@ -721,6 +725,7 @@ void app_main(void)
         lv_obj_add_event_cb(objects.cfg_outputs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_OUTPUTS);
         lv_obj_add_event_cb(objects.cfg_lines, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_LINES);
         lv_obj_add_event_cb(objects.cfg_general, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_GENERAL);
+        panel_lang_init();
         nav_init();
         panel_ui_start();
         panel_splash_start(uart_send_json);

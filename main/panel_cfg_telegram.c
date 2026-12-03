@@ -5,6 +5,7 @@
 #include "cJSON.h"
 #include "panel_cfg_telegram.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS     400
 #define LOAD_TIMEOUT  8      /* periodos sin datos -> reintentar */
@@ -113,15 +114,15 @@ static void save_cb(lv_event_t *e)
     add_if_changed(cfg, "chatID", objects.tg_chat);
 
     if (!cfg->child) {
-        set_status("Sin cambios");
+        set_status(T("Sin cambios"));
     } else {
         char *txt = cJSON_PrintUnformatted(msg);
         if (txt && s_send(txt)) {
             p.save_ticks = SAVE_TIMEOUT;
             set_editable(false);
-            set_status("Guardando...");
+            set_status(T("Guardando..."));
         } else {
-            set_status("Error al enviar");
+            set_status(T("Error al enviar"));
         }
         cJSON_free(txt);
     }
@@ -133,10 +134,10 @@ static void timer_cb(lv_timer_t *t)
     (void)t;
     if (p.save_ticks && --p.save_ticks == 0) {
         set_editable(true);
-        set_status("Sin respuesta al guardar");
+        set_status(T("Sin respuesta al guardar"));
     }
     if (++p.ticks % LOAD_TIMEOUT == 0 && !p.loaded) {
-        set_status("Sin datos de la central, reintentando...");
+        set_status(T("Sin datos de la central, reintentando..."));
         request();
     }
 }
@@ -168,7 +169,7 @@ static void open_cb(lv_event_t *e)
     set_editable(false);
     hide_keyboard();
     lv_obj_scroll_to_y(objects.tg_form, 0, LV_ANIM_OFF);
-    set_status("Cargando...");
+    set_status(T("Cargando..."));
     p.timer = lv_timer_create(timer_cb, PERIOD_MS, NULL);
     request();
 }
@@ -195,9 +196,9 @@ void panel_cfg_telegram_feed(const char *json, size_t len)
         p.save_ticks = 0;
         if (strcmp(res->valuestring, "OK") != 0) {
             set_editable(true);
-            set_status("Error al guardar");
+            set_status(T("Error al guardar"));
         } else {
-            set_status("Guardado");
+            set_status(T("Guardado"));
             cJSON_Delete(p.loaded);             /* releer lo que quedo en la central */
             p.loaded = NULL;
             clear_widgets();

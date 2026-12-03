@@ -7,6 +7,7 @@
 #include "cJSON.h"
 #include "panel_cfg_list.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS      400
 #define LOAD_TIMEOUT   8      /* periodos sin datos -> reintentar */
@@ -308,14 +309,14 @@ static void save_cb(lv_event_t *e)
     bool has_changes;
     char *msg = build_msg(&has_changes);
     if (!has_changes) {
-        set_status("Sin cambios");
+        set_status(T("Sin cambios"));
     } else if (!msg || strlen(msg) > MAX_PAYLOAD) {
-        set_status("Demasiados cambios: guardar por partes");
+        set_status(T("Demasiados cambios: guardar por partes"));
     } else {
         lock_form();
-        set_status("Guardando...");
+        set_status(T("Guardando..."));
         if (s_send(msg)) p.save_ticks = SAVE_TIMEOUT;
-        else save_failed("Error al enviar");
+        else save_failed(T("Error al enviar"));
     }
     cJSON_free(msg);
 }
@@ -332,9 +333,9 @@ static void drop_data(void)
 static void timer_cb(lv_timer_t *t)
 {
     (void)t;
-    if (p.save_ticks && --p.save_ticks == 0) save_failed("Sin respuesta al guardar");
+    if (p.save_ticks && --p.save_ticks == 0) save_failed(T("Sin respuesta al guardar"));
     if (++p.ticks % LOAD_TIMEOUT == 0 && !p.loaded) {
-        set_status("Sin datos de la central, reintentando...");
+        set_status(T("Sin datos de la central, reintentando..."));
         request();
     }
 }
@@ -370,7 +371,7 @@ static void open_cb(lv_event_t *e)
     lock_form();
     hide_keyboard();
     lv_obj_scroll_to_y(*p.s->form, 0, LV_ANIM_OFF);
-    set_status("Cargando...");
+    set_status(T("Cargando..."));
     p.timer = lv_timer_create(timer_cb, PERIOD_MS, NULL);
     request();
 }
@@ -393,10 +394,10 @@ void panel_cfg_list_feed(const char *json, size_t len)
     const cJSON *res = cJSON_GetObjectItemCaseSensitive(root, "RESULT");
     if (cJSON_IsString(res) && p.save_ticks) {
         if (strcmp(res->valuestring, "OK") != 0) {
-            save_failed("Error al guardar");
+            save_failed(T("Error al guardar"));
         } else {
             p.save_ticks = 0;
-            set_status("Guardado");
+            set_status(T("Guardado"));
             drop_data();            /* releer lo que quedo en la central */
             lock_form();
             p.ticks = 0;
@@ -458,7 +459,7 @@ static const field_t ZONE_FIELDS[] = {
 
 static void zone_title(const cJSON *rec)
 {
-    lv_label_set_text_fmt(objects.rz_title, "Zona %d", jnum(rec, "number"));
+    lv_label_set_text_fmt(objects.rz_title, T("Zona %d"), jnum(rec, "number"));
 }
 
 /* ---- Zonas inalambricas (mismos campos que las de robo) --------------------- */
@@ -472,7 +473,7 @@ static const field_t WZONE_FIELDS[] = {
 
 static void wzone_title(const cJSON *rec)
 {
-    lv_label_set_text_fmt(objects.wz_title, "Zona %d", jnum(rec, "number"));
+    lv_label_set_text_fmt(objects.wz_title, T("Zona %d"), jnum(rec, "number"));
 }
 
 /* ---- Timers de salidas ---------------------------------------------------- */
@@ -501,9 +502,9 @@ static void output_title(const cJSON *rec)
 {
     int n = jnum(rec, "number");
     if (n >= 1 && n <= (int)COUNT_OF(RELAY_NAMES))
-        lv_label_set_text_fmt(objects.ot_title, "M_O%d - %s", output_module(rec), RELAY_NAMES[n - 1]);
+        lv_label_set_text_fmt(objects.ot_title, "M_O%d - %s", output_module(rec), T(RELAY_NAMES[n - 1]));
     else
-        lv_label_set_text_fmt(objects.ot_title, "M_O%d - Relé %d", output_module(rec), n);
+        lv_label_set_text_fmt(objects.ot_title, T("M_O%d - Relé %d"), output_module(rec), n);
 }
 
 static void output_refresh(const cJSON *rec)

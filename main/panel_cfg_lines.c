@@ -6,6 +6,7 @@
 #include "cJSON.h"
 #include "panel_cfg_lines.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS     400
 #define LOAD_TIMEOUT  8      /* periodos sin datos -> reintentar */
@@ -113,7 +114,7 @@ static void store_line(void)
 static void show_line(void)
 {
     const cJSON *line = cJSON_GetArrayItem(p.edit, p.idx);
-    lv_label_set_text_fmt(objects.ln_title, "Línea %d  (%d de %d)",
+    lv_label_set_text_fmt(objects.ln_title, T("Línea %d  (%d de %d)"),
                           jnum(line, "number"), p.idx + 1, cJSON_GetArraySize(p.edit));
     set_checked(objects.ln_enable, jnum(line, "enable") == 1);
     set_checked(objects.ln_mode, jnum(line, "modo") == 1);
@@ -170,7 +171,7 @@ static void save_failed(const char *why)
 static void send_save(const char *msg)
 {
     if (s_send(msg)) p.save_ticks = SAVE_TIMEOUT;
-    else save_failed("Error al enviar");
+    else save_failed(T("Error al enviar"));
 }
 
 static void save_cb(lv_event_t *e)
@@ -185,12 +186,12 @@ static void save_cb(lv_event_t *e)
     bool filter_changed = filter != p.filter_loaded;
 
     if (!lines && !filter_changed) {
-        set_status("Sin cambios");
+        set_status(T("Sin cambios"));
     } else if (lines && strlen(lines) > MAX_PAYLOAD) {
-        set_status("Demasiados cambios: guardar por partes");
+        set_status(T("Demasiados cambios: guardar por partes"));
     } else {
         set_editable(false);
-        set_status("Guardando...");
+        set_status(T("Guardando..."));
         if (filter_changed) {       /* primero el filtro (cfgGeneral), como la web */
             p.next_msg = lines;
             lines = NULL;
@@ -230,9 +231,9 @@ static void drop_data(void)
 static void timer_cb(lv_timer_t *t)
 {
     (void)t;
-    if (p.save_ticks && --p.save_ticks == 0) save_failed("Sin respuesta al guardar");
+    if (p.save_ticks && --p.save_ticks == 0) save_failed(T("Sin respuesta al guardar"));
     if (++p.ticks % LOAD_TIMEOUT == 0 && !p.loaded) {
-        set_status("Sin datos de la central, reintentando...");
+        set_status(T("Sin datos de la central, reintentando..."));
         request();
     }
 }
@@ -256,11 +257,11 @@ static void open_cb(lv_event_t *e)
     set_checked(objects.ln_mode, false);
     lv_textarea_set_text(objects.ln_alias, "");
     lv_textarea_set_text(objects.ln_url, "");
-    lv_label_set_text(objects.ln_title, "Línea -");
+    lv_label_set_text(objects.ln_title, T("Línea -"));
     set_editable(false);
     hide_keyboard();
     lv_obj_scroll_to_y(objects.ln_form, 0, LV_ANIM_OFF);
-    set_status("Cargando...");
+    set_status(T("Cargando..."));
     p.timer = lv_timer_create(timer_cb, PERIOD_MS, NULL);
     request();
 }
@@ -286,7 +287,7 @@ void panel_cfg_lines_feed(const char *json, size_t len)
     const cJSON *res = cJSON_GetObjectItemCaseSensitive(root, "RESULT");
     if (cJSON_IsString(res) && p.save_ticks) {
         if (strcmp(res->valuestring, "OK") != 0) {
-            save_failed("Error al guardar");
+            save_failed(T("Error al guardar"));
         } else if (p.next_msg) {
             char *msg = p.next_msg;
             p.next_msg = NULL;
@@ -294,7 +295,7 @@ void panel_cfg_lines_feed(const char *json, size_t len)
             cJSON_free(msg);
         } else {
             p.save_ticks = 0;
-            set_status("Guardado");
+            set_status(T("Guardado"));
             drop_data();            /* releer lo que quedo en la central */
             set_editable(false);
             p.ticks = 0;

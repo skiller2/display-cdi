@@ -7,6 +7,7 @@
 #include "panel_model.h"
 #include "panel_ui.h"
 #include "ui/screens.h"
+#include "i18n.h"
 
 #define REFRESH_MS      200
 #define CLOCK_MIN_YEAR  2024    /* hora del sistema anterior a este año = no seteada -> "--:--:--" */
@@ -245,7 +246,7 @@ static void add_item(bar_color_t c, const char *icon, const char *title, const c
 
 static const char *status_text(int st)
 {
-    return (st >= 0 && st < TXT_STATUS_N) ? TXT_STATUS[st] : TXT_ST_UNKNOWN;
+    return (st >= 0 && st < TXT_STATUS_N) ? T(TXT_STATUS[st]) : TXT_ST_UNKNOWN;
 }
 
 /* Crea una barra: ícono + título en negrita y, si hay, el texto debajo */

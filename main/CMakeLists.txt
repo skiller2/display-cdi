@@ -23,6 +23,10 @@ idf_component_register(
         "panel_cfg_factory.c"
         "panel_splash.c"
         "keyboard_es.c"
+        "i18n.c"
+        "i18n_table.c"
+        "i18n_eez.cpp"
+        "panel_lang.c"
         "panel_cfg_reports.c"
         "panel_cfg_devices.c"
         "display_config.c"
@@ -35,7 +39,8 @@ idf_component_register(
         "../components")
 
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-unused-variable -Wno-unused-function
-    "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/fonts/lv_fonts_decl.h")
+    "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/fonts/lv_fonts_decl.h"
+    "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/i18n.h")
 # El motor de EEZ Flow (eez-flow.cpp) genera warnings que ESP-IDF trata como error
 set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/ui/eez-flow.cpp"
     PROPERTIES COMPILE_OPTIONS "-Wno-error;-w")

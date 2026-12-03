@@ -14,6 +14,7 @@
 #include "cJSON.h"
 #include "panel_cfg_reports.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PAGE_ROWS         15     /* filas que entran en la pantalla */
 #define MAX_PAGES         20     /* paginas guardadas en memoria */
@@ -106,7 +107,7 @@ static void format_date(const cJSON *rec, char *out, size_t size)
                : cJSON_IsNumber(v) ? (int64_t)v->valuedouble : 0;
     time_t secs = (time_t)(us / 1000000);
     struct tm tm;
-    if (us <= 0 || !localtime_r(&secs, &tm) || !strftime(out, size, "%d/%m/%Y %H:%M:%S", &tm))
+    if (us <= 0 || !localtime_r(&secs, &tm) || !i18n_format_datetime(out, size, &tm))
         snprintf(out, size, "-");
 }
 
@@ -117,8 +118,8 @@ static void format_row(const cJSON *rec, char *origin, size_t o_size, char *stat
 
     char num[16];
     switch (number) {
-    case NUM_LOCAL:      snprintf(num, sizeof(num), "Local"); break;
-    case NUM_REMOTE:     snprintf(num, sizeof(num), "Remoto"); break;
+    case NUM_LOCAL:      snprintf(num, sizeof(num), T("Local")); break;
+    case NUM_REMOTE:     snprintf(num, sizeof(num), T("Remoto")); break;
     case NUM_BOOTLOADER: snprintf(num, sizeof(num), "Bootloader"); break;
     case 15:             snprintf(num, sizeof(num), "M7IN (1)"); break;
     case 16:             snprintf(num, sizeof(num), "M7IN (2)"); break;
@@ -128,14 +129,14 @@ static void format_row(const cJSON *rec, char *origin, size_t o_size, char *stat
     }
     if (boot && number == 0) snprintf(num, sizeof(num), "Bootloader");
 
-    if (boot)                                             snprintf(origin, o_size, "Sistema - %s", num);
-    else if (type >= 0 && type < (int)COUNT_OF(TYPES))    snprintf(origin, o_size, "%s - %s", TYPES[type], num);
+    if (boot)                                             snprintf(origin, o_size, T("Sistema - %s"), num);
+    else if (type >= 0 && type < (int)COUNT_OF(TYPES))    snprintf(origin, o_size, "%s - %s", T(TYPES[type]), num);
     else                                                  snprintf(origin, o_size, "%d - %s", type, num);
 
     if (boot && status >= 0 && status < (int)COUNT_OF(RESET_REASONS))
-        snprintf(state, s_size, "Reset: %s", RESET_REASONS[status]);
+        snprintf(state, s_size, T("Reset: %s"), T(RESET_REASONS[status]));
     else if (!boot && status >= 0 && status < (int)COUNT_OF(STATES))
-        snprintf(state, s_size, "%s", STATES[status]);
+        snprintf(state, s_size, "%s", T(STATES[status]));
     else
         snprintf(state, s_size, "%d", status);
 }
@@ -205,9 +206,9 @@ static void show_page(void)
     lv_obj_invalidate(objects.rp_table);
 
     if (!count)
-        lv_label_set_text(objects.rp_status, "Sin registros");
+        lv_label_set_text(objects.rp_status, T("Sin registros"));
     else
-        lv_label_set_text_fmt(objects.rp_status, "%d a %d de %d", rows_before(p.idx) + 1,
+        lv_label_set_text_fmt(objects.rp_status, T("%d a %d de %d"), rows_before(p.idx) + 1,
                               rows_before(p.idx + 1), p.total);
 }
 
@@ -221,7 +222,7 @@ static void timeout_cb(lv_timer_t *t)
 {
     (void)t;
     stop_waiting();
-    lv_label_set_text(objects.rp_status, "Sin respuesta: tocar Actualizar");
+    lv_label_set_text(objects.rp_status, T("Sin respuesta: tocar Actualizar"));
     update_buttons();
 }
 
@@ -229,12 +230,12 @@ static void request_page(bool restart)
 {
     stop_waiting();
     p.first = restart;
-    lv_label_set_text(objects.rp_status, "Cargando...");
+    lv_label_set_text(objects.rp_status, T("Cargando..."));
     if (s_send(restart ? "{\"cmdGetData\":\"SSI_GETREPORTES\",\"restart\":true}"
                        : "{\"cmdGetData\":\"SSI_GETREPORTES\"}"))
         p.wait = lv_timer_create(timeout_cb, WAIT_TIMEOUT_MS, NULL);
     else
-        lv_label_set_text(objects.rp_status, "Error al enviar");
+        lv_label_set_text(objects.rp_status, T("Error al enviar"));
     update_buttons();
 }
 
@@ -312,7 +313,7 @@ void panel_cfg_reports_feed(const char *json, size_t len)
         p.idx = p.n_pages++;
         show_page();
         if (not_newest)
-            lv_label_set_text(objects.rp_status, "No empieza en el más nuevo");
+            lv_label_set_text(objects.rp_status, T("No empieza en el más nuevo"));
         update_buttons();
     }
     cJSON_Delete(root);

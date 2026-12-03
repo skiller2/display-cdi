@@ -213,11 +213,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Alertas",
-                  "textType": "literal",
+                  "text": "alertas",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "caf434c4-bb2f-4a55-8af4-1bc0d6fe6cf2",
@@ -1001,11 +1001,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Sin conexión con la central",
-                      "textType": "literal",
+                      "text": "sin_conexion_con_la_central",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -1165,11 +1165,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Diferencia de hora con la central",
-                      "textType": "literal",
+                      "text": "diferencia_de_hora_con_la_central",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -1594,11 +1594,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Sistema",
-              "textType": "literal",
+              "text": "sistema",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "ec2256e3-c65d-4df0-8299-dc0083664ddc",
@@ -4882,11 +4882,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Conectar",
-                  "textType": "literal",
+                  "text": "conectar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -5102,11 +5102,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Escanear",
-                  "textType": "literal",
+                  "text": "escanear",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -5453,11 +5453,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Ver",
-                  "textType": "literal",
+                  "text": "ver",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -5594,11 +5594,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Configuración",
-              "textType": "literal",
+              "text": "configuracion",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "e62ed8ce-0038-4dd3-8cd8-f141f893d329",
@@ -6000,11 +6000,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Líneas de\ndetec.",
-                  "textType": "literal",
+                  "text": "lineas_de_detec",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6113,11 +6113,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Entradas",
-                  "textType": "literal",
+                  "text": "entradas",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6226,11 +6226,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Timers de\nsalidas",
-                  "textType": "literal",
+                  "text": "timers_de_salidas",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6339,11 +6339,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Zonas de\nrobo",
-                  "textType": "literal",
+                  "text": "zonas_de_robo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6452,11 +6452,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Códigos de\nacceso",
-                  "textType": "literal",
+                  "text": "codigos_de_acceso",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6565,11 +6565,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Zonas\ninalam.",
-                  "textType": "literal",
+                  "text": "zonas_inalam",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6678,11 +6678,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Dispos.\ninalam.",
-                  "textType": "literal",
+                  "text": "dispos_inalam",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6791,11 +6791,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Red\ncentral",
-                  "textType": "literal",
+                  "text": "red_central",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -7017,11 +7017,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Reportes",
-                  "textType": "literal",
+                  "text": "reportes",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -7130,11 +7130,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Valores de\nfábrica",
-                  "textType": "literal",
+                  "text": "valores_de_fabrica",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -7356,11 +7356,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Sistema",
-                  "textType": "literal",
+                  "text": "sistema",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -7512,6 +7512,119 @@
               "groupIndex": 0
             },
             {
+              "objID": "4cc5531b-df0c-4c35-bf6e-9f3b0f730b64",
+              "type": "LVGLButtonWidget",
+              "left": 404,
+              "top": 378,
+              "width": 123,
+              "height": 90,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "01be95e9-0ce2-4ee3-b61e-617f35ed01f4",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "cfg_lang",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "children": [
+                {
+                  "objID": "baf05023-9c79-4662-ad01-a72fb72bf37d",
+                  "type": "LVGLLabelWidget",
+                  "left": 0,
+                  "top": 0,
+                  "width": 117,
+                  "height": 0,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "ed00ab65-e599-4d3f-b11d-fd19c8fae9f0",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "content",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "6aa6e14b-8ec7-4fe5-b74b-f2e39ecdb6e5",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "text_color": "#ffffff",
+                          "text_font": "MONTSERRAT_20",
+                          "align": "CENTER",
+                          "text_align": "CENTER"
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "text": "idioma",
+                  "textType": "translated-literal",
+                  "longMode": "WRAP",
+                  "recolor": false,
+                  "useStaticText": false
+                }
+              ],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlag": true,
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "0835daec-0c66-4ef9-8bc5-e0223aafb87f",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#333333",
+                      "border_width": 1,
+                      "border_color": "#4d4d4d",
+                      "radius": 12,
+                      "shadow_width": 0,
+                      "pad_top": 0,
+                      "pad_bottom": 0,
+                      "pad_left": 0,
+                      "pad_right": 0
+                    },
+                    "PRESSED": {
+                      "bg_color": "#4a4a4a"
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0
+            },
+            {
               "objID": "18f465e9-6239-41bf-9245-2a70310f83c8",
               "type": "LVGLContainerWidget",
               "left": 0,
@@ -7581,11 +7694,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "¿Estás seguro?",
-                  "textType": "literal",
+                  "text": "estas_seguro",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "69155954-b1b7-4780-b636-86663ca95948",
@@ -7634,11 +7747,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Se volverán a los valores de fábrica",
-                  "textType": "literal",
+                  "text": "se_volveran_a_los_valores_de_fabrica",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "2426247b-1212-4d4c-9cb2-3d7f098e4592",
@@ -7687,11 +7800,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Borra toda la configuración de la central: usuarios, WiFi y Telegram",
-                  "textType": "literal",
+                  "text": "borra_toda_la_configuracion_de_la_centra",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "dbc2f520-0c6c-44e7-a888-a762f9f4732f",
@@ -7816,11 +7929,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "No",
-                      "textType": "literal",
+                      "text": "no",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -7925,11 +8038,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Sí",
-                      "textType": "literal",
+                      "text": "si",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -8085,6 +8198,713 @@
               "states": "",
               "localStyles": {
                 "objID": "96619f86-7ded-4caf-be41-78719bc67ec9",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#303030",
+                      "bg_opa": 255,
+                      "border_width": 0,
+                      "radius": 0,
+                      "pad_top": 0,
+                      "pad_bottom": 0,
+                      "pad_left": 0,
+                      "pad_right": 0
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0,
+              "clickableFlag": true,
+              "hiddenFlag": true
+            },
+            {
+              "objID": "81e94814-c144-45f5-af90-e84e53298f91",
+              "type": "LVGLContainerWidget",
+              "left": 0,
+              "top": 0,
+              "width": 800,
+              "height": 480,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "0da46a3d-8394-4d21-a4a6-6217d3885f25",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "lang_panel",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "children": [
+                {
+                  "objID": "ccf3d434-5c4b-469a-9aad-3a60b4c3f163",
+                  "type": "LVGLLabelWidget",
+                  "left": 40,
+                  "top": 80,
+                  "width": 720,
+                  "height": 0,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "7ec4c53b-0b8e-4a76-96b8-3ae33b7fef5f",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "content",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "57370a63-dda8-480b-a37f-fb08154359ab",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "text_color": "#ffffff",
+                          "text_font": "MONTSERRAT_24",
+                          "text_align": "CENTER"
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "text": "idioma",
+                  "textType": "translated-literal",
+                  "longMode": "WRAP",
+                  "recolor": false,
+                  "useStaticText": false
+                },
+                {
+                  "objID": "8ec5f9e7-68f2-4af9-bf79-5b2db9451500",
+                  "type": "LVGLLabelWidget",
+                  "left": 40,
+                  "top": 140,
+                  "width": 720,
+                  "height": 0,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "85399a15-f379-46c1-8272-d220335f6dc6",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "content",
+                  "children": [],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "91ba8248-f90f-4de0-8278-c929d18b7109",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "text_color": "#ffffff",
+                          "text_font": "MONTSERRAT_16",
+                          "text_align": "CENTER"
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0,
+                  "text": "el_display_se_reinicia_para_cambiar_el_i",
+                  "textType": "translated-literal",
+                  "longMode": "WRAP",
+                  "recolor": false,
+                  "useStaticText": false
+                },
+                {
+                  "objID": "0b242599-df01-4d74-8832-dde13663916b",
+                  "type": "LVGLButtonWidget",
+                  "left": 30,
+                  "top": 220,
+                  "width": 170,
+                  "height": 80,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "8c0da694-0267-4bbb-96c6-4d037cb6c5da",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "lang_es",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "px",
+                  "children": [
+                    {
+                      "objID": "8e7a117e-3d20-4221-9fd0-bc2124167458",
+                      "type": "LVGLLabelWidget",
+                      "left": 0,
+                      "top": 0,
+                      "width": 0,
+                      "height": 0,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "36e4d3f6-a091-4533-96f7-7367f3f88138",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "content",
+                      "heightUnit": "content",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "6b11eea7-78d9-4b43-b064-a447178a9324",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_color": "#000000",
+                              "text_font": "MONTSERRAT_24",
+                              "align": "CENTER"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "Español",
+                      "textType": "literal",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": true
+                    }
+                  ],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "950ad9a7-d813-42e1-b56e-73782ea220df",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "bg_color": "#f8f9fa",
+                          "border_width": 2,
+                          "border_color": "#000000",
+                          "radius": 8,
+                          "shadow_width": 0,
+                          "pad_top": 0,
+                          "pad_bottom": 0,
+                          "pad_left": 0,
+                          "pad_right": 0
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0
+                },
+                {
+                  "objID": "90790c53-31d7-41f6-b288-c8de1c0a74fb",
+                  "type": "LVGLButtonWidget",
+                  "left": 220,
+                  "top": 220,
+                  "width": 170,
+                  "height": 80,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "bcaf9357-644d-4fc3-8f50-2bd72eee9a86",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "lang_en",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "px",
+                  "children": [
+                    {
+                      "objID": "c5bda1e3-300b-4340-9d32-f729c88ae457",
+                      "type": "LVGLLabelWidget",
+                      "left": 0,
+                      "top": 0,
+                      "width": 0,
+                      "height": 0,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "e5e9db24-791c-4e1a-8041-8c8d30ef1b83",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "content",
+                      "heightUnit": "content",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "0cc6be85-3595-4e15-bdac-8ce379c64ca7",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_color": "#000000",
+                              "text_font": "MONTSERRAT_24",
+                              "align": "CENTER"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "English",
+                      "textType": "literal",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": true
+                    }
+                  ],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "7f12b677-080f-4b7e-a118-a42637be5508",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "bg_color": "#f8f9fa",
+                          "border_width": 2,
+                          "border_color": "#000000",
+                          "radius": 8,
+                          "shadow_width": 0,
+                          "pad_top": 0,
+                          "pad_bottom": 0,
+                          "pad_left": 0,
+                          "pad_right": 0
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0
+                },
+                {
+                  "objID": "6984f70b-0184-4d0f-9f62-472657152df0",
+                  "type": "LVGLButtonWidget",
+                  "left": 410,
+                  "top": 220,
+                  "width": 170,
+                  "height": 80,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "bfc25802-8f81-4711-83fb-563047d2a209",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "lang_pt",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "px",
+                  "children": [
+                    {
+                      "objID": "31cc307d-1bdb-416d-b64d-9d7af17bbf3b",
+                      "type": "LVGLLabelWidget",
+                      "left": 0,
+                      "top": 0,
+                      "width": 0,
+                      "height": 0,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "427c1b39-9c30-46f2-90c0-58db67821b80",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "content",
+                      "heightUnit": "content",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "8728e83d-c463-4847-ae2d-bdc4323f3db5",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_color": "#000000",
+                              "text_font": "MONTSERRAT_24",
+                              "align": "CENTER"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "Português",
+                      "textType": "literal",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": true
+                    }
+                  ],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "747f5e1a-2848-4c55-8c66-350d3390a920",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "bg_color": "#f8f9fa",
+                          "border_width": 2,
+                          "border_color": "#000000",
+                          "radius": 8,
+                          "shadow_width": 0,
+                          "pad_top": 0,
+                          "pad_bottom": 0,
+                          "pad_left": 0,
+                          "pad_right": 0
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0
+                },
+                {
+                  "objID": "61b5d75d-47d5-449f-b6ca-a719df4d11b2",
+                  "type": "LVGLButtonWidget",
+                  "left": 600,
+                  "top": 220,
+                  "width": 170,
+                  "height": 80,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "9f9cc768-8f74-4d8e-9b18-62d8743655a2",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "lang_it",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "px",
+                  "children": [
+                    {
+                      "objID": "c561444e-b321-4c30-9dd8-91c5990f7695",
+                      "type": "LVGLLabelWidget",
+                      "left": 0,
+                      "top": 0,
+                      "width": 0,
+                      "height": 0,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "88e0d66f-e9d9-4d32-af8d-e72e18f3316d",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "content",
+                      "heightUnit": "content",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "e3df5ab8-4eb6-47e2-9051-c6ebc1013fb9",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_color": "#000000",
+                              "text_font": "MONTSERRAT_24",
+                              "align": "CENTER"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "Italiano",
+                      "textType": "literal",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": true
+                    }
+                  ],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "0287af4e-6218-4b1a-8b6d-08f3b8e09d39",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "bg_color": "#f8f9fa",
+                          "border_width": 2,
+                          "border_color": "#000000",
+                          "radius": 8,
+                          "shadow_width": 0,
+                          "pad_top": 0,
+                          "pad_bottom": 0,
+                          "pad_left": 0,
+                          "pad_right": 0
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0
+                },
+                {
+                  "objID": "6ea34d1d-aa22-441f-90b0-c52e18ec26e6",
+                  "type": "LVGLButtonWidget",
+                  "left": 310,
+                  "top": 350,
+                  "width": 180,
+                  "height": 64,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "9c174c2d-0f7a-4f6e-b019-469a01499432",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "lang_cancel",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "px",
+                  "children": [
+                    {
+                      "objID": "ca5458c2-cd12-4962-9014-e8300d261f3f",
+                      "type": "LVGLLabelWidget",
+                      "left": 0,
+                      "top": 0,
+                      "width": 0,
+                      "height": 0,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "cd22a39c-0515-45fd-a2c9-acfcd624ca09",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "content",
+                      "heightUnit": "content",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "d66acf60-9e82-4aee-b50d-1358a5c4c2da",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_color": "#000000",
+                              "text_font": "MONTSERRAT_24",
+                              "align": "CENTER"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "cancelar",
+                      "textType": "translated-literal",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": false
+                    }
+                  ],
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "flagScrollbarMode": "",
+                  "flagScrollDirection": "",
+                  "scrollSnapX": "",
+                  "scrollSnapY": "",
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "5f4acac5-5845-4149-a8cf-1e8e42fa6cb1",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "bg_color": "#f8f9fa",
+                          "border_width": 2,
+                          "border_color": "#000000",
+                          "radius": 8,
+                          "shadow_width": 0,
+                          "pad_top": 0,
+                          "pad_bottom": 0,
+                          "pad_left": 0,
+                          "pad_right": 0
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0
+                }
+              ],
+              "widgetFlags": "CLICKABLE|CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "d6f85771-3f34-4d72-bc61-bb9408305497",
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
@@ -8267,8 +9087,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -8343,11 +9163,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -8452,11 +9272,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -8560,11 +9380,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre de Instalación",
-                  "textType": "literal",
+                  "text": "nombre_de_instalacion",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "71f8a336-78c7-4c2f-a92c-f0bbd046fb00",
@@ -8666,11 +9486,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Manuales de Sistema en URL",
-                  "textType": "literal",
+                  "text": "manuales_de_sistema_en_url",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "d03d37b3-562e-401f-8636-d0f5839719a6",
@@ -8772,11 +9592,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Planilla Extintores, Mangueras de Incendio y EFAISA",
-                  "textType": "literal",
+                  "text": "planilla_extintores_mangueras_de_incendi",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "e74900f8-824f-44ec-a826-af5d3b62ffa2",
@@ -8878,11 +9698,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Ubicación de Equipo",
-                  "textType": "literal",
+                  "text": "ubicacion_de_equipo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "bae405c7-63f9-4053-b44c-3d59f2a8b386",
@@ -9090,9 +9910,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Filtrar líneas",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "filtrar_lineas",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -9141,9 +9961,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Relé de corte",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "rele_de_corte",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -9192,8 +10012,8 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Fecha y Hora: -",
-                  "textType": "literal",
+                  "text": "fecha_y_hora",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
                   "useStaticText": false
@@ -9244,11 +10064,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Tipo de sistema / líneas y entradas disponibles",
-                  "textType": "literal",
+                  "text": "tipo_de_sistema_lineas_y_entradas_dispon",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "7c7a1d3c-b04a-4500-8042-9c423ee9efd2",
@@ -9348,11 +10168,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Notas",
-                  "textType": "literal",
+                  "text": "notas",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "2602c364-6c64-4137-9d0b-4ddb493567c3",
@@ -9650,11 +10470,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Líneas de detección",
-              "textType": "literal",
+              "text": "lineas_de_deteccion",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "314e748b-4b7e-4c40-b297-0170fb5424a2",
@@ -9702,8 +10522,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -9778,11 +10598,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -9887,11 +10707,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -9995,9 +10815,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitar filtro de detección",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitar_filtro_de_deteccion",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -10046,11 +10866,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Aplica a todas las líneas. Una alarma o falla se confirma solo si dura 5 segundos.",
-                  "textType": "literal",
+                  "text": "aplica_a_todas_las_lineas_una_alarma_o_f",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "02f33ec1-c620-425e-bce4-304974ac0470",
@@ -10208,8 +11028,8 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Línea -",
-                  "textType": "literal",
+                  "text": "linea",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
                   "useStaticText": false
@@ -10369,9 +11189,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -10420,9 +11240,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Doble sensado",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "doble_sensado",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -10471,11 +11291,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre de línea",
-                  "textType": "literal",
+                  "text": "nombre_de_linea",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "05efbb63-c185-4289-8157-b0f4b418abd1",
@@ -10577,11 +11397,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "URL de cámara",
-                  "textType": "literal",
+                  "text": "url_de_camara",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "4a0ee8be-603d-40b9-bfca-4515f7506074",
@@ -10828,11 +11648,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Entradas",
-              "textType": "literal",
+              "text": "entradas",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "6755a150-0abc-4f55-b07d-501907c41ade",
@@ -10880,8 +11700,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -10956,11 +11776,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -11065,11 +11885,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -11444,9 +12264,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -11495,11 +12315,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre de entrada",
-                  "textType": "literal",
+                  "text": "nombre_de_entrada",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "a38c3608-b18f-4a3b-b4a6-be15199f6776",
@@ -11601,11 +12421,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Tipo de entrada",
-                  "textType": "literal",
+                  "text": "tipo_de_entrada",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "979a3f78-529e-48bc-aa1d-a34830ca71ef",
@@ -11653,8 +12473,8 @@
                   "group": "",
                   "groupIndex": 0,
                   "clickableFlag": true,
-                  "options": "Alarma\nAlarma Técnica\nFalla\nPulsador de Descarga Manual PDM\nAceptación\nReset\nAborto\nRobo\nPuerta Abierta\nPresencia\nTemperatura\nBaja Presión Cilindro / Red\nCorte de Suministro\nEvacuación\nModo Manual",
-                  "optionsType": "literal",
+                  "options": "alarma_alarma_tecnica_falla_pulsador_de_",
+                  "optionsType": "translated-literal",
                   "selected": 0,
                   "selectedType": "literal",
                   "direction": "bottom",
@@ -11706,8 +12526,8 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Zona",
-                  "textType": "literal",
+                  "text": "zona",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
                   "useStaticText": false
@@ -11758,8 +12578,8 @@
                   "group": "",
                   "groupIndex": 0,
                   "clickableFlag": true,
-                  "options": "Zona 1\nZona 2\nZona 3\nZona 4",
-                  "optionsType": "literal",
+                  "options": "zona_1_zona_2_zona_3_zona_4",
+                  "optionsType": "translated-literal",
                   "selected": 0,
                   "selectedType": "literal",
                   "direction": "bottom",
@@ -11811,11 +12631,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "URL de cámara",
-                  "textType": "literal",
+                  "text": "url_de_camara",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "ee5d40da-f240-4b36-9541-b90e165629af",
@@ -12062,11 +12882,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Zonas de robo",
-              "textType": "literal",
+              "text": "zonas_de_robo_2",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "1b530005-6971-43b1-9e0a-174e66aa9d1b",
@@ -12114,8 +12934,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -12190,11 +13010,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -12299,11 +13119,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -12678,9 +13498,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -12729,11 +13549,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre de zona",
-                  "textType": "literal",
+                  "text": "nombre_de_zona",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "04fbe9f3-f075-44a4-8134-e74c0d95e807",
@@ -12835,11 +13655,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Dispositivos para activar",
-                  "textType": "literal",
+                  "text": "dispositivos_para_activar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "6f4c1055-7e28-456d-86bd-77a981fb3515",
@@ -12887,8 +13707,8 @@
                   "group": "",
                   "groupIndex": 0,
                   "clickableFlag": true,
-                  "options": "0 dispositivos\n1 dispositivos\n2 dispositivos\n3 dispositivos\n4 dispositivos\n5 dispositivos\n6 dispositivos\n7 dispositivos\n8 dispositivos\n9 dispositivos\n10 dispositivos",
-                  "optionsType": "literal",
+                  "options": "0_dispositivos_1_dispositivos_2_disposit",
+                  "optionsType": "translated-literal",
                   "selected": 0,
                   "selectedType": "literal",
                   "direction": "bottom",
@@ -12940,11 +13760,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "URL de cámara",
-                  "textType": "literal",
+                  "text": "url_de_camara",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "9100656a-3a20-47e0-889b-4f9c85046915",
@@ -13191,11 +14011,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Timers de salidas",
-              "textType": "literal",
+              "text": "timers_de_salidas_2",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "539daa36-e50c-464f-9836-848861dafed8",
@@ -13243,8 +14063,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -13319,11 +14139,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -13428,11 +14248,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -13807,9 +14627,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -13858,11 +14678,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre de salida",
-                  "textType": "literal",
+                  "text": "nombre_de_salida",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "7fe34768-750d-41e6-b5d8-db385e534ade",
@@ -13964,11 +14784,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Retardo",
-                  "textType": "literal",
+                  "text": "retardo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "c29e75fe-c0eb-41ea-b8bb-adefc2628d60",
@@ -14070,11 +14890,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Permanencia",
-                  "textType": "literal",
+                  "text": "permanencia",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "4f6b7f57-dfbb-46ef-9504-cfa2a4b6b0bf",
@@ -14176,9 +14996,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Secuencia habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "secuencia_habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -14227,11 +15047,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Sec. retardo",
-                  "textType": "literal",
+                  "text": "sec_retardo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "a7ca163d-130c-41d4-82cd-623fa90dad05",
@@ -14333,11 +15153,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Sec. permanencia",
-                  "textType": "literal",
+                  "text": "sec_permanencia",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "f20886d2-7a52-4308-a89d-078f0f692743",
@@ -14439,11 +15259,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Repeticiones",
-                  "textType": "literal",
+                  "text": "repeticiones",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "d93e110d-5ce6-43e1-8f94-c4bf2e89ebe2",
@@ -14690,11 +15510,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Códigos de acceso",
-              "textType": "literal",
+              "text": "codigos_de_acceso_2",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "347f96e0-5002-4c64-a68f-4a16b5df7bf4",
@@ -14742,8 +15562,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -14818,11 +15638,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -14927,11 +15747,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -15306,11 +16126,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre de Usuario",
-                  "textType": "literal",
+                  "text": "nombre_de_usuario",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "eab1bcf6-817e-4cb3-85e0-a7206b189786",
@@ -15412,11 +16232,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nivel de acceso",
-                  "textType": "literal",
+                  "text": "nivel_de_acceso",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "238968b0-3e7e-469a-a5b2-418e552bb247",
@@ -15464,8 +16284,8 @@
                   "group": "",
                   "groupIndex": 0,
                   "clickableFlag": true,
-                  "options": "Nivel 1\nNivel 2",
-                  "optionsType": "literal",
+                  "options": "nivel_1_nivel_2",
+                  "optionsType": "translated-literal",
                   "selected": 0,
                   "selectedType": "literal",
                   "direction": "bottom",
@@ -15517,11 +16337,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Código de Acceso",
-                  "textType": "literal",
+                  "text": "codigo_de_acceso",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "3924bd0a-6c2d-423f-b28b-0917a16f2788",
@@ -15623,9 +16443,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Mostrar",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "mostrar",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -15698,11 +16518,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Agregar usuario",
-                      "textType": "literal",
+                      "text": "agregar_usuario",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -15807,11 +16627,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Eliminar usuario",
-                      "textType": "literal",
+                      "text": "eliminar_usuario",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -16089,8 +16909,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -16165,11 +16985,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -16274,11 +17094,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -16382,9 +17202,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -16433,9 +17253,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Mostrar token",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "mostrar_token",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -16841,11 +17661,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Red central",
-              "textType": "literal",
+              "text": "red_central_2",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "fb4913ba-810a-478d-835b-b36102f941d8",
@@ -16893,8 +17713,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -16969,11 +17789,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -17078,11 +17898,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -17186,11 +18006,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Red WiFi",
-                  "textType": "literal",
+                  "text": "red_wifi",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "c09b5dda-8f5d-4325-aae2-115ac7b48766",
@@ -17238,9 +18058,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Mostrar claves",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "mostrar_claves",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -17395,11 +18215,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Clave",
-                  "textType": "literal",
+                  "text": "clave",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "7d7c0f29-7367-449b-87fe-36624074e16e",
@@ -17501,11 +18321,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "AP WiFi",
-                  "textType": "literal",
+                  "text": "ap_wifi",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "53abff31-dfdb-4dcd-8ab2-896540c67fb6",
@@ -17553,9 +18373,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -17710,11 +18530,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Clave",
-                  "textType": "literal",
+                  "text": "clave",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "e4cc0cd5-f1ed-4920-8138-1e5d2dbad5a4",
@@ -17816,11 +18636,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Seguridad",
-                  "textType": "literal",
+                  "text": "seguridad",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "cdf10771-8e2f-487e-83ce-78aa04ae3a1b",
@@ -18285,8 +19105,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Conectando con la central...",
-              "textType": "literal",
+              "text": "conectando_con_la_central",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -18401,11 +19221,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Reportes",
-              "textType": "literal",
+              "text": "reportes",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "3a487d9f-65b3-4aa3-9e8a-1053d3f0092b",
@@ -18453,8 +19273,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -18529,11 +19349,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "< Nuevos",
-                  "textType": "literal",
+                  "text": "nuevos",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -18638,11 +19458,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Viejos >",
-                  "textType": "literal",
+                  "text": "viejos",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -18747,11 +19567,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Actualizar",
-                  "textType": "literal",
+                  "text": "actualizar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -18856,11 +19676,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -18964,11 +19784,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Fecha y Hora",
-                  "textType": "literal",
+                  "text": "fecha_y_hora_2",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "14e6ccac-e512-4358-93aa-24e86fca7b13",
@@ -19016,11 +19836,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Origen",
-                  "textType": "literal",
+                  "text": "origen",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "7e947dcf-50f7-4a6b-902a-0742f88df481",
@@ -19068,11 +19888,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Estado",
-                  "textType": "literal",
+                  "text": "estado",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -19283,11 +20103,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Zonas inalámbricas",
-              "textType": "literal",
+              "text": "zonas_inalambricas",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "5f38aa4b-91aa-4a6e-933b-729115c36628",
@@ -19335,8 +20155,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -19411,11 +20231,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Guardar",
-                  "textType": "literal",
+                  "text": "guardar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -19520,11 +20340,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -19899,9 +20719,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitada",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitada",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -19950,11 +20770,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre de zona",
-                  "textType": "literal",
+                  "text": "nombre_de_zona",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "cac1d84e-d23f-471b-ad21-f8527f851d0c",
@@ -20056,11 +20876,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Dispositivos para activar",
-                  "textType": "literal",
+                  "text": "dispositivos_para_activar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "d61fb77d-bf55-43de-ace4-00b29b530d67",
@@ -20108,8 +20928,8 @@
                   "group": "",
                   "groupIndex": 0,
                   "clickableFlag": true,
-                  "options": "0 dispositivos\n1 dispositivos\n2 dispositivos\n3 dispositivos\n4 dispositivos\n5 dispositivos\n6 dispositivos\n7 dispositivos\n8 dispositivos\n9 dispositivos\n10 dispositivos",
-                  "optionsType": "literal",
+                  "options": "0_dispositivos_1_dispositivos_2_disposit",
+                  "optionsType": "translated-literal",
                   "selected": 0,
                   "selectedType": "literal",
                   "direction": "bottom",
@@ -20161,11 +20981,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "URL de cámara",
-                  "textType": "literal",
+                  "text": "url_de_camara",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "cc1743f0-34b9-4155-966f-37844c247ec7",
@@ -20412,11 +21232,11 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Dispositivos inalámbricos",
-              "textType": "literal",
+              "text": "dispositivos_inalambricos",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true
+              "useStaticText": false
             },
             {
               "objID": "d7dc244a-f460-4405-9632-08c83a8e92c1",
@@ -20464,8 +21284,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Cargando...",
-              "textType": "literal",
+              "text": "cargando",
+              "textType": "translated-literal",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
@@ -20540,11 +21360,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Emparejar",
-                  "textType": "literal",
+                  "text": "emparejar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -20649,11 +21469,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Actualizar",
-                  "textType": "literal",
+                  "text": "actualizar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -20758,11 +21578,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Cerrar",
-                  "textType": "literal",
+                  "text": "cerrar",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -20918,11 +21738,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitado",
-                  "textType": "literal",
+                  "text": "habilitado",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "8ab3c642-ec08-47fe-9a95-b049a7fd1f79",
@@ -20970,11 +21790,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre",
-                  "textType": "literal",
+                  "text": "nombre",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "e37939ab-205a-4e64-a01b-617731a3e23b",
@@ -21022,11 +21842,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Tipo",
-                  "textType": "literal",
+                  "text": "tipo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "e9d10422-2dd2-4d79-bb0a-a52e7e8991f0",
@@ -21074,11 +21894,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Zona",
-                  "textType": "literal",
+                  "text": "zona",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -21248,8 +22068,8 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Dispositivo",
-                  "textType": "literal",
+                  "text": "dispositivo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
                   "useStaticText": false
@@ -21300,9 +22120,9 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Habilitado",
-                  "textType": "literal",
-                  "useStaticText": true,
+                  "text": "habilitado",
+                  "textType": "translated-literal",
+                  "useStaticText": false,
                   "clickableFlag": true
                 },
                 {
@@ -21351,11 +22171,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Nombre del dispositivo",
-                  "textType": "literal",
+                  "text": "nombre_del_dispositivo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "6aa8423c-7f6c-419a-9290-963475755c9e",
@@ -21563,11 +22383,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Tipo",
-                  "textType": "literal",
+                  "text": "tipo",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "9c7bb93f-afd2-419a-a487-b3c9018faa9e",
@@ -21615,8 +22435,8 @@
                   "group": "",
                   "groupIndex": 0,
                   "clickableFlag": true,
-                  "options": "Pulsador\nDetector",
-                  "optionsType": "literal",
+                  "options": "pulsador_detector",
+                  "optionsType": "translated-literal",
                   "selected": 0,
                   "selectedType": "literal",
                   "direction": "bottom",
@@ -21668,11 +22488,11 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "Zona",
-                  "textType": "literal",
+                  "text": "zona",
+                  "textType": "translated-literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true
+                  "useStaticText": false
                 },
                 {
                   "objID": "48884a12-ec05-422b-9791-dca75cad7859",
@@ -21720,8 +22540,8 @@
                   "group": "",
                   "groupIndex": 0,
                   "clickableFlag": true,
-                  "options": "Zona 1\nZona 2\nZona 3\nZona 4",
-                  "optionsType": "literal",
+                  "options": "zona_1_zona_2_zona_3_zona_4",
+                  "optionsType": "translated-literal",
                   "selected": 0,
                   "selectedType": "literal",
                   "direction": "bottom",
@@ -21797,11 +22617,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Guardar",
-                      "textType": "literal",
+                      "text": "guardar",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -21906,11 +22726,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Eliminar",
-                      "textType": "literal",
+                      "text": "eliminar",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -22015,11 +22835,11 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "text": "Cancelar",
-                      "textType": "literal",
+                      "text": "cancelar",
+                      "textType": "translated-literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true
+                      "useStaticText": false
                     }
                   ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -22239,5 +23059,2498 @@
       "name": "Default",
       "colors": []
     }
-  ]
+  ],
+  "texts": {
+    "objID": "1acc9619-b272-4d65-8757-bbf0cb7f8150",
+    "languages": [
+      {
+        "objID": "292def66-b9a0-43d1-a2d3-fb2fc12a0b4b",
+        "languageID": "es"
+      },
+      {
+        "objID": "129cf0e2-60b9-41a5-8072-d2b1540c3fc6",
+        "languageID": "en"
+      },
+      {
+        "objID": "cd2a1956-fd21-48f0-9b75-0a00f9cca13b",
+        "languageID": "pt"
+      },
+      {
+        "objID": "f57da540-5fec-47a0-a818-967444d2c4f0",
+        "languageID": "it"
+      }
+    ],
+    "resources": [
+      {
+        "objID": "c1061f29-820c-4a59-8b02-6e2f3d896fff",
+        "resourceID": "0_dispositivos_1_dispositivos_2_disposit",
+        "translations": [
+          {
+            "objID": "65f9d2f2-b277-4147-a64f-b90e25987665",
+            "languageID": "es",
+            "text": "0 dispositivos\n1 dispositivos\n2 dispositivos\n3 dispositivos\n4 dispositivos\n5 dispositivos\n6 dispositivos\n7 dispositivos\n8 dispositivos\n9 dispositivos\n10 dispositivos"
+          },
+          {
+            "objID": "eed96867-d085-485f-8072-3e9fcba476a0",
+            "languageID": "en",
+            "text": "0 devices\n1 device\n2 devices\n3 devices\n4 devices\n5 devices\n6 devices\n7 devices\n8 devices\n9 devices\n10 devices"
+          },
+          {
+            "objID": "092e4ca1-2652-49ff-8bda-19d63941df9e",
+            "languageID": "pt",
+            "text": "0 dispositivos\n1 dispositivo\n2 dispositivos\n3 dispositivos\n4 dispositivos\n5 dispositivos\n6 dispositivos\n7 dispositivos\n8 dispositivos\n9 dispositivos\n10 dispositivos"
+          },
+          {
+            "objID": "3dff8886-ee2a-49c3-98f4-017378b6716f",
+            "languageID": "it",
+            "text": "0 dispositivi\n1 dispositivo\n2 dispositivi\n3 dispositivi\n4 dispositivi\n5 dispositivi\n6 dispositivi\n7 dispositivi\n8 dispositivi\n9 dispositivi\n10 dispositivi"
+          }
+        ]
+      },
+      {
+        "objID": "bcc942d5-38de-4365-8411-616177773ef9",
+        "resourceID": "actualizar",
+        "translations": [
+          {
+            "objID": "636e4ff1-a0d2-4bdb-addc-4d1627dd3c92",
+            "languageID": "es",
+            "text": "Actualizar"
+          },
+          {
+            "objID": "7bfa4be4-823d-4225-a337-61cc7f3b490e",
+            "languageID": "en",
+            "text": "Refresh"
+          },
+          {
+            "objID": "a0447826-df59-4f59-bb94-e56e7fab2b55",
+            "languageID": "pt",
+            "text": "Atualizar"
+          },
+          {
+            "objID": "de2a69eb-1ab8-4c03-a5d5-646dafe3be64",
+            "languageID": "it",
+            "text": "Aggiorna"
+          }
+        ]
+      },
+      {
+        "objID": "1ddeff7a-b8e0-4210-b857-244c2b082ee0",
+        "resourceID": "agregar_usuario",
+        "translations": [
+          {
+            "objID": "2081cbcc-1ea6-488f-9acf-8c095a90c310",
+            "languageID": "es",
+            "text": "Agregar usuario"
+          },
+          {
+            "objID": "eaa431a0-e170-4eef-9676-31631bb1469a",
+            "languageID": "en",
+            "text": "Add user"
+          },
+          {
+            "objID": "2a8c26cf-6984-4b3b-8e24-a772fd994621",
+            "languageID": "pt",
+            "text": "Adicionar usuário"
+          },
+          {
+            "objID": "d536b9a4-2ae6-4f0e-80d8-f6f958aafc90",
+            "languageID": "it",
+            "text": "Aggiungi utente"
+          }
+        ]
+      },
+      {
+        "objID": "c67721a5-e167-4a03-89bf-d25c2544ab8d",
+        "resourceID": "alarma_alarma_tecnica_falla_pulsador_de_",
+        "translations": [
+          {
+            "objID": "22922b52-4102-45a4-ba57-82482b33c4f2",
+            "languageID": "es",
+            "text": "Alarma\nAlarma Técnica\nFalla\nPulsador de Descarga Manual PDM\nAceptación\nReset\nAborto\nRobo\nPuerta Abierta\nPresencia\nTemperatura\nBaja Presión Cilindro / Red\nCorte de Suministro\nEvacuación\nModo Manual"
+          },
+          {
+            "objID": "3323aa45-c0d3-4773-8c50-eade689c885d",
+            "languageID": "en",
+            "text": "Alarm\nTechnical alarm\nFault\nManual discharge button (PDM)\nAcknowledge\nReset\nAbort\nIntrusion\nDoor open\nPresence\nTemperature\nLow cylinder / line pressure\nSupply cut\nEvacuation\nManual mode"
+          },
+          {
+            "objID": "9917608d-5877-49e3-8ac8-d5b98f82055f",
+            "languageID": "pt",
+            "text": "Alarme\nAlarme técnico\nFalha\nBotão de descarga manual (PDM)\nReconhecimento\nReset\nAborto\nIntrusão\nPorta aberta\nPresença\nTemperatura\nBaixa pressão cilindro / rede\nCorte de fornecimento\nEvacuação\nModo manual"
+          },
+          {
+            "objID": "9b19b5d0-920d-42de-a9db-9fbc56d2be9c",
+            "languageID": "it",
+            "text": "Allarme\nAllarme tecnico\nGuasto\nPulsante di scarica manuale (PDM)\nRiconoscimento\nReset\nInterruzione\nIntrusione\nPorta aperta\nPresenza\nTemperatura\nBassa pressione bombola / rete\nInterruzione fornitura\nEvacuazione\nModo manuale"
+          }
+        ]
+      },
+      {
+        "objID": "c4fb0daa-346d-4097-acfa-bc470e43f3f5",
+        "resourceID": "alertas",
+        "translations": [
+          {
+            "objID": "417ced11-de86-41ac-abc5-f1d65f7da5ab",
+            "languageID": "es",
+            "text": "Alertas"
+          },
+          {
+            "objID": "7e6723ec-ef30-4e45-80c5-894090346296",
+            "languageID": "en",
+            "text": "Alerts"
+          },
+          {
+            "objID": "96735020-7c82-4db9-a08c-65d490aa489e",
+            "languageID": "pt",
+            "text": "Alertas"
+          },
+          {
+            "objID": "2146e74a-9f66-49ca-8201-dd2b4928e6e9",
+            "languageID": "it",
+            "text": "Avvisi"
+          }
+        ]
+      },
+      {
+        "objID": "343a5205-9ffd-4cd7-9ce2-f7d99789c105",
+        "resourceID": "ap_wifi",
+        "translations": [
+          {
+            "objID": "01371c86-5258-4d7b-8ba5-c26008770898",
+            "languageID": "es",
+            "text": "AP WiFi"
+          },
+          {
+            "objID": "ba4bd926-be14-4575-aaf3-a40adbfac464",
+            "languageID": "en",
+            "text": "WiFi AP"
+          },
+          {
+            "objID": "ee15a5e6-762d-42da-a3bb-9d99f5f84ace",
+            "languageID": "pt",
+            "text": "AP WiFi"
+          },
+          {
+            "objID": "03e81b37-26ee-4a1c-89c2-4a45ba4ee00c",
+            "languageID": "it",
+            "text": "AP WiFi"
+          }
+        ]
+      },
+      {
+        "objID": "33e382a2-38cc-4559-9723-90822b5d4201",
+        "resourceID": "aplica_a_todas_las_lineas_una_alarma_o_f",
+        "translations": [
+          {
+            "objID": "714448c1-949a-40fe-a3cd-67067258127b",
+            "languageID": "es",
+            "text": "Aplica a todas las líneas. Una alarma o falla se confirma solo si dura 5 segundos."
+          },
+          {
+            "objID": "eed27f95-7474-4974-96d1-62de2b8b27e5",
+            "languageID": "en",
+            "text": "Applies to all lines. An alarm or fault is confirmed only if it lasts 5 seconds."
+          },
+          {
+            "objID": "1b1ef9d0-b72c-46fd-a673-94e017a4ee7d",
+            "languageID": "pt",
+            "text": "Aplica-se a todas as linhas. Um alarme ou falha só é confirmado se durar 5 segundos."
+          },
+          {
+            "objID": "4bd8a0b2-dcf3-4ed1-8db5-fcefd9f33e6d",
+            "languageID": "it",
+            "text": "Vale per tutte le linee. Un allarme o guasto è confermato solo se dura 5 secondi."
+          }
+        ]
+      },
+      {
+        "objID": "2bcfad4f-f291-4fed-8c79-5a93ad97ce85",
+        "resourceID": "borra_toda_la_configuracion_de_la_centra",
+        "translations": [
+          {
+            "objID": "d6dd714a-a157-4a80-b72d-c4c4b37869de",
+            "languageID": "es",
+            "text": "Borra toda la configuración de la central: usuarios, WiFi y Telegram"
+          },
+          {
+            "objID": "409cb238-4867-430a-a16c-e27a48ebbfa5",
+            "languageID": "en",
+            "text": "Erases all panel settings: users, WiFi and Telegram"
+          },
+          {
+            "objID": "d08c13b6-7ee1-4b5d-a6c0-2261bc3227e7",
+            "languageID": "pt",
+            "text": "Apaga toda a configuração da central: usuários, WiFi e Telegram"
+          },
+          {
+            "objID": "963f8ead-8e6e-4e2e-b3c9-87d203d0d77c",
+            "languageID": "it",
+            "text": "Cancella tutta la configurazione della centrale: utenti, WiFi e Telegram"
+          }
+        ]
+      },
+      {
+        "objID": "6815e017-801a-456f-b2f7-319b6146dd55",
+        "resourceID": "cancelar",
+        "translations": [
+          {
+            "objID": "4c9ff732-fc63-4bd0-8327-34dfb6ea7fa7",
+            "languageID": "es",
+            "text": "Cancelar"
+          },
+          {
+            "objID": "0ce562a3-0de1-411f-8097-1cc517893377",
+            "languageID": "en",
+            "text": "Cancel"
+          },
+          {
+            "objID": "01a55215-c955-402e-8118-278cdc53d7d5",
+            "languageID": "pt",
+            "text": "Cancelar"
+          },
+          {
+            "objID": "305c99a8-ff43-4a0f-9473-941fe8ae106f",
+            "languageID": "it",
+            "text": "Annulla"
+          }
+        ]
+      },
+      {
+        "objID": "8894faf7-0031-48ef-b46c-08094fc8be74",
+        "resourceID": "cargando",
+        "translations": [
+          {
+            "objID": "84ca2bd8-04ff-4cb2-9be6-d12ad21dc5b5",
+            "languageID": "es",
+            "text": "Cargando..."
+          },
+          {
+            "objID": "de07315a-6d83-436d-972c-cc28bb51de1c",
+            "languageID": "en",
+            "text": "Loading..."
+          },
+          {
+            "objID": "ead88158-4859-4d52-b7ae-9fd7c98ab087",
+            "languageID": "pt",
+            "text": "Carregando..."
+          },
+          {
+            "objID": "81f015f2-be3b-470f-89f2-c3ddb73ab00f",
+            "languageID": "it",
+            "text": "Caricamento..."
+          }
+        ]
+      },
+      {
+        "objID": "a45b687e-259e-448a-8255-535bd63080b3",
+        "resourceID": "cerrar",
+        "translations": [
+          {
+            "objID": "69b550da-a80e-4cff-b7e7-9352929a389e",
+            "languageID": "es",
+            "text": "Cerrar"
+          },
+          {
+            "objID": "b66d8e46-14ea-466c-b4fa-807183f2d6bb",
+            "languageID": "en",
+            "text": "Close"
+          },
+          {
+            "objID": "5b82fde0-2fa9-413d-abae-23aa5833d44a",
+            "languageID": "pt",
+            "text": "Fechar"
+          },
+          {
+            "objID": "d6db37e6-17ac-4baa-a7c4-5470e2f61bbe",
+            "languageID": "it",
+            "text": "Chiudi"
+          }
+        ]
+      },
+      {
+        "objID": "8535669b-41ee-4417-bb1a-cbe4eb10152c",
+        "resourceID": "clave",
+        "translations": [
+          {
+            "objID": "acef1496-70d6-4ee3-945c-4190d66f8f11",
+            "languageID": "es",
+            "text": "Clave"
+          },
+          {
+            "objID": "09d67003-6206-452e-ba4a-1c0249a1e5e6",
+            "languageID": "en",
+            "text": "Password"
+          },
+          {
+            "objID": "c5359db8-9022-408c-9e85-c7f0cb70e3da",
+            "languageID": "pt",
+            "text": "Senha"
+          },
+          {
+            "objID": "50da0634-9068-4778-8aec-4d930329159a",
+            "languageID": "it",
+            "text": "Password"
+          }
+        ]
+      },
+      {
+        "objID": "6de6e467-eb91-4b1d-9a21-2ddf1e963d8f",
+        "resourceID": "codigo_de_acceso",
+        "translations": [
+          {
+            "objID": "3b0897ca-75ae-43cb-b13f-325b2ff65b1b",
+            "languageID": "es",
+            "text": "Código de Acceso"
+          },
+          {
+            "objID": "9a53d6c2-0168-4976-b7d8-a74d7e7dd8fa",
+            "languageID": "en",
+            "text": "Access code"
+          },
+          {
+            "objID": "c9f406ab-0007-4d8b-ab94-eef5c7657a6e",
+            "languageID": "pt",
+            "text": "Código de acesso"
+          },
+          {
+            "objID": "a587f423-5e25-4e21-b568-f80df043a64e",
+            "languageID": "it",
+            "text": "Codice di accesso"
+          }
+        ]
+      },
+      {
+        "objID": "cabd96f7-38d6-4c8e-90ef-d593638fa744",
+        "resourceID": "codigos_de_acceso",
+        "translations": [
+          {
+            "objID": "fcfc452e-56be-4f23-b28a-bcca936ef920",
+            "languageID": "es",
+            "text": "Códigos de\nacceso"
+          },
+          {
+            "objID": "1892aad9-cb83-4a89-afd0-c9ee0b6f1aa4",
+            "languageID": "en",
+            "text": "Access\ncodes"
+          },
+          {
+            "objID": "ed45ed2b-63bf-4a56-ab70-8bf5752a1477",
+            "languageID": "pt",
+            "text": "Códigos de\nacesso"
+          },
+          {
+            "objID": "228ca99b-b545-453c-b229-34d8c1340570",
+            "languageID": "it",
+            "text": "Codici di\naccesso"
+          }
+        ]
+      },
+      {
+        "objID": "c5bdcffa-bafc-42a3-8582-e43a010e0b56",
+        "resourceID": "codigos_de_acceso_2",
+        "translations": [
+          {
+            "objID": "d331645e-c22f-4a2b-b44c-0d2f11ac1d36",
+            "languageID": "es",
+            "text": "Códigos de acceso"
+          },
+          {
+            "objID": "a6cab98d-844c-4bae-a6f6-d621f281fd77",
+            "languageID": "en",
+            "text": "Access codes"
+          },
+          {
+            "objID": "c0b5c325-cecc-45e1-a309-db6cb7aadfe7",
+            "languageID": "pt",
+            "text": "Códigos de acesso"
+          },
+          {
+            "objID": "bc5dccdb-39d3-401b-b235-3bc51893f2c9",
+            "languageID": "it",
+            "text": "Codici di accesso"
+          }
+        ]
+      },
+      {
+        "objID": "ed5fd39a-4bb6-44c4-b6a3-5a0accc124a0",
+        "resourceID": "conectando_con_la_central",
+        "translations": [
+          {
+            "objID": "9bf6d736-b4a8-42b4-9f80-5ce2f7a22942",
+            "languageID": "es",
+            "text": "Conectando con la central..."
+          },
+          {
+            "objID": "b422100a-cd01-4093-b81c-c7b45647aff3",
+            "languageID": "en",
+            "text": "Connecting to the panel..."
+          },
+          {
+            "objID": "9d120374-6a5a-4487-93ef-b35cd08ce449",
+            "languageID": "pt",
+            "text": "Conectando à central..."
+          },
+          {
+            "objID": "d7b3a589-a584-467c-aa96-91aa3740e815",
+            "languageID": "it",
+            "text": "Connessione alla centrale..."
+          }
+        ]
+      },
+      {
+        "objID": "c41ee4f1-6ef8-4f9b-a7e0-0778833b560e",
+        "resourceID": "conectar",
+        "translations": [
+          {
+            "objID": "fbda4c5e-9d57-4b70-b24a-9f37b1908f1f",
+            "languageID": "es",
+            "text": "Conectar"
+          },
+          {
+            "objID": "bd0f18db-979b-4418-91e9-c255b84961e9",
+            "languageID": "en",
+            "text": "Connect"
+          },
+          {
+            "objID": "6d492075-5bb1-466a-86e4-6891b21dbe51",
+            "languageID": "pt",
+            "text": "Conectar"
+          },
+          {
+            "objID": "862e65e2-c780-4019-b99d-5ff81b574fc2",
+            "languageID": "it",
+            "text": "Connetti"
+          }
+        ]
+      },
+      {
+        "objID": "a43e442b-fa4a-4b25-a422-45c5c70144f8",
+        "resourceID": "configuracion",
+        "translations": [
+          {
+            "objID": "e6850dc9-f9b0-4deb-bfd6-23bdd4559b14",
+            "languageID": "es",
+            "text": "Configuración"
+          },
+          {
+            "objID": "9c72a442-775c-40c9-907d-f8372621ecd8",
+            "languageID": "en",
+            "text": "Settings"
+          },
+          {
+            "objID": "a024476e-3673-47e9-bcf9-8a86a9df1825",
+            "languageID": "pt",
+            "text": "Configuração"
+          },
+          {
+            "objID": "ee25dd80-4997-443a-b9d1-3aa9861c6d3a",
+            "languageID": "it",
+            "text": "Impostazioni"
+          }
+        ]
+      },
+      {
+        "objID": "7a70f72f-8e5a-4727-b28d-fbae672b823d",
+        "resourceID": "diferencia_de_hora_con_la_central",
+        "translations": [
+          {
+            "objID": "7b751850-4089-4b5a-b1e9-6ea250cf1229",
+            "languageID": "es",
+            "text": "Diferencia de hora con la central"
+          },
+          {
+            "objID": "dd14d8a1-8261-4b78-817d-e376e10826ce",
+            "languageID": "en",
+            "text": "Time mismatch with the panel"
+          },
+          {
+            "objID": "baa54886-3676-48e7-958a-317953ccab18",
+            "languageID": "pt",
+            "text": "Diferença de horário com a central"
+          },
+          {
+            "objID": "b5a87afe-097f-4036-858e-eb601ed687ff",
+            "languageID": "it",
+            "text": "Differenza d'orario con la centrale"
+          }
+        ]
+      },
+      {
+        "objID": "d6872330-af7c-4d27-bc1b-e91af320664d",
+        "resourceID": "dispos_inalam",
+        "translations": [
+          {
+            "objID": "c68d940c-f6ac-4a09-af60-1de1eec32f21",
+            "languageID": "es",
+            "text": "Dispos.\ninalam."
+          },
+          {
+            "objID": "b17ae785-40fe-4be1-8f19-7aa7714547ab",
+            "languageID": "en",
+            "text": "Wireless\ndevices"
+          },
+          {
+            "objID": "cbce9eaa-d3da-4958-8bfd-03f67ac22f78",
+            "languageID": "pt",
+            "text": "Disp.\nsem fio"
+          },
+          {
+            "objID": "7edc4ea1-79f5-4fdc-9b81-c059db0b423d",
+            "languageID": "it",
+            "text": "Disp.\nwireless"
+          }
+        ]
+      },
+      {
+        "objID": "9b315c93-db58-44be-9d2c-4dba5744241a",
+        "resourceID": "dispositivo",
+        "translations": [
+          {
+            "objID": "7043a0f3-a6b7-44bd-ae23-9e076f9099b3",
+            "languageID": "es",
+            "text": "Dispositivo"
+          },
+          {
+            "objID": "7d33ca21-971d-4b5b-be24-c23bed079e70",
+            "languageID": "en",
+            "text": "Device"
+          },
+          {
+            "objID": "aa47bb86-40dc-4c21-a43c-1947d7d2a7d1",
+            "languageID": "pt",
+            "text": "Dispositivo"
+          },
+          {
+            "objID": "1e812954-180d-413e-bf66-0fa33dd729f8",
+            "languageID": "it",
+            "text": "Dispositivo"
+          }
+        ]
+      },
+      {
+        "objID": "74d4e690-af3a-412c-b7bf-cf97fa291634",
+        "resourceID": "dispositivos_inalambricos",
+        "translations": [
+          {
+            "objID": "3773a6a2-3489-4044-aebb-7b45b084857d",
+            "languageID": "es",
+            "text": "Dispositivos inalámbricos"
+          },
+          {
+            "objID": "e8e17a4e-6674-41ba-bf2b-f56e0412522e",
+            "languageID": "en",
+            "text": "Wireless devices"
+          },
+          {
+            "objID": "570d92b3-51ca-4cd7-8fa2-cb7dda9e4065",
+            "languageID": "pt",
+            "text": "Dispositivos sem fio"
+          },
+          {
+            "objID": "9275ba52-85d0-444d-a39a-de84c69b7368",
+            "languageID": "it",
+            "text": "Dispositivi wireless"
+          }
+        ]
+      },
+      {
+        "objID": "8154b57f-516d-4bcd-bd5d-7d749f755044",
+        "resourceID": "dispositivos_para_activar",
+        "translations": [
+          {
+            "objID": "fe93363a-40bf-45e3-8620-52dc3980854b",
+            "languageID": "es",
+            "text": "Dispositivos para activar"
+          },
+          {
+            "objID": "4adaabf5-e09c-4552-8e52-e0ffaaac81b9",
+            "languageID": "en",
+            "text": "Devices to trigger"
+          },
+          {
+            "objID": "6568603b-91a2-4336-9574-6b920570e764",
+            "languageID": "pt",
+            "text": "Dispositivos para ativar"
+          },
+          {
+            "objID": "f0bfae40-cd7e-4034-b2db-aeb5e3848b1b",
+            "languageID": "it",
+            "text": "Dispositivi per attivare"
+          }
+        ]
+      },
+      {
+        "objID": "8cc5a3e0-c240-43d5-8b66-7a696ff3a075",
+        "resourceID": "doble_sensado",
+        "translations": [
+          {
+            "objID": "05e572ce-d2ff-4010-b6ff-9c0b1af32601",
+            "languageID": "es",
+            "text": "Doble sensado"
+          },
+          {
+            "objID": "321cecb2-35d0-4b16-9ea3-56a974ccbeb9",
+            "languageID": "en",
+            "text": "Double sensing"
+          },
+          {
+            "objID": "2d359b89-e255-4f1c-88f0-ca9b21b57bc6",
+            "languageID": "pt",
+            "text": "Duplo sensoriamento"
+          },
+          {
+            "objID": "219c6052-f23a-4f45-9032-299ed7b33bcf",
+            "languageID": "it",
+            "text": "Doppio rilevamento"
+          }
+        ]
+      },
+      {
+        "objID": "d3544ccd-d637-4df1-9c0f-2568fd42fe1b",
+        "resourceID": "el_display_se_reinicia_para_cambiar_el_i",
+        "translations": [
+          {
+            "objID": "d4966a8d-7c95-48d6-878b-d838100fcf77",
+            "languageID": "es",
+            "text": "El display se reinicia para cambiar el idioma"
+          },
+          {
+            "objID": "647f78d8-9ec4-47c8-8cdd-80fa8d6017f1",
+            "languageID": "en",
+            "text": "The display restarts to change the language"
+          },
+          {
+            "objID": "179a0bbd-b226-4238-9f72-4769be30c287",
+            "languageID": "pt",
+            "text": "O display reinicia para mudar o idioma"
+          },
+          {
+            "objID": "5e6b32ef-1121-4741-938f-13fc34203f9b",
+            "languageID": "it",
+            "text": "Il display si riavvia per cambiare lingua"
+          }
+        ]
+      },
+      {
+        "objID": "c2337ea8-7c5f-4f23-ac4b-7a54028088c5",
+        "resourceID": "eliminar",
+        "translations": [
+          {
+            "objID": "133f5de8-8fbc-416f-8bae-6eb0d4eeddbb",
+            "languageID": "es",
+            "text": "Eliminar"
+          },
+          {
+            "objID": "25231e46-72d3-40c5-b308-a847be4ab63a",
+            "languageID": "en",
+            "text": "Delete"
+          },
+          {
+            "objID": "3c490c52-3748-4b93-bea5-9491fb740bef",
+            "languageID": "pt",
+            "text": "Excluir"
+          },
+          {
+            "objID": "b7a8f174-8695-4795-ab3f-21fd71c4ac3b",
+            "languageID": "it",
+            "text": "Elimina"
+          }
+        ]
+      },
+      {
+        "objID": "1d5508fe-8d33-4344-87d0-68f1cad6ae37",
+        "resourceID": "eliminar_usuario",
+        "translations": [
+          {
+            "objID": "385ec76f-99c5-4f15-b0e2-3baed5b85405",
+            "languageID": "es",
+            "text": "Eliminar usuario"
+          },
+          {
+            "objID": "15fccb58-e3ad-42ad-8cfc-24888746d241",
+            "languageID": "en",
+            "text": "Delete user"
+          },
+          {
+            "objID": "f93d45d7-9489-4ccb-8d55-d3b0234900ac",
+            "languageID": "pt",
+            "text": "Excluir usuário"
+          },
+          {
+            "objID": "93e24b5b-1cbb-4cf7-8b9a-1351f03cab3a",
+            "languageID": "it",
+            "text": "Elimina utente"
+          }
+        ]
+      },
+      {
+        "objID": "ad70c381-aa39-4a79-9afe-a99bd9f719d7",
+        "resourceID": "emparejar",
+        "translations": [
+          {
+            "objID": "d6a5c51f-7433-4046-b795-e5faf6f3cef4",
+            "languageID": "es",
+            "text": "Emparejar"
+          },
+          {
+            "objID": "f33d264f-4fa8-4d77-ba65-0bdb863f020c",
+            "languageID": "en",
+            "text": "Pair"
+          },
+          {
+            "objID": "be56dcd3-763e-43ed-9c4f-df8d88536167",
+            "languageID": "pt",
+            "text": "Parear"
+          },
+          {
+            "objID": "8921d426-a1c3-40f6-8361-ba8d2d62c159",
+            "languageID": "it",
+            "text": "Associa"
+          }
+        ]
+      },
+      {
+        "objID": "fa636cb7-a724-4485-b1b8-2b8b71cfa9db",
+        "resourceID": "entradas",
+        "translations": [
+          {
+            "objID": "b12eb6ef-0e7c-44eb-8aa4-0b4c28fcc97f",
+            "languageID": "es",
+            "text": "Entradas"
+          },
+          {
+            "objID": "fe1603a7-4774-4d12-817c-0e1a95493183",
+            "languageID": "en",
+            "text": "Inputs"
+          },
+          {
+            "objID": "633a964c-f419-4025-b38e-582101ab9fb2",
+            "languageID": "pt",
+            "text": "Entradas"
+          },
+          {
+            "objID": "fc0ed20e-8736-408b-b97a-85ba651bf524",
+            "languageID": "it",
+            "text": "Ingressi"
+          }
+        ]
+      },
+      {
+        "objID": "ae2859bc-30df-4381-be4d-af609d3d8a76",
+        "resourceID": "escanear",
+        "translations": [
+          {
+            "objID": "20350434-91af-43db-95b7-5d3d6636c51c",
+            "languageID": "es",
+            "text": "Escanear"
+          },
+          {
+            "objID": "3b155213-7a19-41df-8c7a-6d4fab865ff0",
+            "languageID": "en",
+            "text": "Scan"
+          },
+          {
+            "objID": "8611caa5-478a-4c5c-a48e-070619014cd1",
+            "languageID": "pt",
+            "text": "Procurar"
+          },
+          {
+            "objID": "3206987f-d13d-433e-984d-939a64992a9f",
+            "languageID": "it",
+            "text": "Cerca"
+          }
+        ]
+      },
+      {
+        "objID": "a5e40170-862a-4671-b5f3-0ba419effa4f",
+        "resourceID": "estado",
+        "translations": [
+          {
+            "objID": "36329618-1a20-415a-9408-47ded70c6f05",
+            "languageID": "es",
+            "text": "Estado"
+          },
+          {
+            "objID": "ed3fa4e4-d66d-491f-bbf5-0d896a089f2f",
+            "languageID": "en",
+            "text": "Status"
+          },
+          {
+            "objID": "6264525a-1955-4290-a688-f0e6886226d1",
+            "languageID": "pt",
+            "text": "Estado"
+          },
+          {
+            "objID": "55ba832e-399a-430c-8ea2-89d74beb37da",
+            "languageID": "it",
+            "text": "Stato"
+          }
+        ]
+      },
+      {
+        "objID": "04ab1fc2-ca39-4c42-8bab-eacae5b5f7f0",
+        "resourceID": "estas_seguro",
+        "translations": [
+          {
+            "objID": "8f55c4fc-99ae-471a-bd00-1c9f3442bc97",
+            "languageID": "es",
+            "text": "¿Estás seguro?"
+          },
+          {
+            "objID": "eaf8356f-f93d-447c-b5f5-4a7b729c855e",
+            "languageID": "en",
+            "text": "Are you sure?"
+          },
+          {
+            "objID": "09204e82-6fc7-4255-a894-48ef81f99383",
+            "languageID": "pt",
+            "text": "Tem certeza?"
+          },
+          {
+            "objID": "69858f8c-def7-4cb1-8e27-4b06ebe9dbee",
+            "languageID": "it",
+            "text": "Sei sicuro?"
+          }
+        ]
+      },
+      {
+        "objID": "ec50be85-e6fc-41a5-99b0-5a0ce540f3ea",
+        "resourceID": "fecha_y_hora",
+        "translations": [
+          {
+            "objID": "56c10c00-2577-4abd-8e8f-c57677624b14",
+            "languageID": "es",
+            "text": "Fecha y Hora: -"
+          },
+          {
+            "objID": "553bdc17-3576-4613-91d3-732f32932b4a",
+            "languageID": "en",
+            "text": "Date and time: -"
+          },
+          {
+            "objID": "899e3cd3-2f67-44da-b435-a2a831cbfbea",
+            "languageID": "pt",
+            "text": "Data e hora: -"
+          },
+          {
+            "objID": "f8198c23-1e40-4142-a0f9-78770d87643a",
+            "languageID": "it",
+            "text": "Data e ora: -"
+          }
+        ]
+      },
+      {
+        "objID": "b5234a74-d3a4-4a54-8298-393298c3f435",
+        "resourceID": "fecha_y_hora_2",
+        "translations": [
+          {
+            "objID": "81ddeb6a-60aa-4212-a6c6-10d11e5e4566",
+            "languageID": "es",
+            "text": "Fecha y Hora"
+          },
+          {
+            "objID": "2483d9db-6b07-4dfd-9973-e61548b562d4",
+            "languageID": "en",
+            "text": "Date and time"
+          },
+          {
+            "objID": "688da725-34d1-47e5-8e51-bcea385a5176",
+            "languageID": "pt",
+            "text": "Data e hora"
+          },
+          {
+            "objID": "b9c0765f-94d0-469a-8c04-742c990e0584",
+            "languageID": "it",
+            "text": "Data e ora"
+          }
+        ]
+      },
+      {
+        "objID": "06959b10-3939-490a-80f4-26ba80bd1765",
+        "resourceID": "filtrar_lineas",
+        "translations": [
+          {
+            "objID": "e5074206-aaf6-40e3-9dd2-ae7988e67f5b",
+            "languageID": "es",
+            "text": "Filtrar líneas"
+          },
+          {
+            "objID": "f3978c22-4e51-4498-997f-a6c48654b85b",
+            "languageID": "en",
+            "text": "Filter lines"
+          },
+          {
+            "objID": "795581ba-080d-49be-a63d-d2b6b7c92eeb",
+            "languageID": "pt",
+            "text": "Filtrar linhas"
+          },
+          {
+            "objID": "ac47b421-2b9a-497d-b672-23edd45545de",
+            "languageID": "it",
+            "text": "Filtra linee"
+          }
+        ]
+      },
+      {
+        "objID": "b05dcf9c-199f-471c-bb90-03f8e9d70f49",
+        "resourceID": "guardar",
+        "translations": [
+          {
+            "objID": "18d04dff-6c11-4280-a1f0-fbce43a1badf",
+            "languageID": "es",
+            "text": "Guardar"
+          },
+          {
+            "objID": "4263f761-66bc-421b-85df-1b09b31e9bf6",
+            "languageID": "en",
+            "text": "Save"
+          },
+          {
+            "objID": "c60d80c3-d143-463f-8f79-184a52035573",
+            "languageID": "pt",
+            "text": "Salvar"
+          },
+          {
+            "objID": "38d15b6b-0115-4aa3-b62d-5dfde8a01f0a",
+            "languageID": "it",
+            "text": "Salva"
+          }
+        ]
+      },
+      {
+        "objID": "406f83b7-a68e-4d85-9d33-ed666f3ef8b1",
+        "resourceID": "habilitada",
+        "translations": [
+          {
+            "objID": "ee300d47-9776-42de-b4d3-fb1968748632",
+            "languageID": "es",
+            "text": "Habilitada"
+          },
+          {
+            "objID": "c4b4fd04-ea09-497d-a08c-6a92d5f62c21",
+            "languageID": "en",
+            "text": "Enabled"
+          },
+          {
+            "objID": "b7df4ab8-027a-4165-a8bf-9777bece43ad",
+            "languageID": "pt",
+            "text": "Ativada"
+          },
+          {
+            "objID": "32c9ff75-3e6f-433e-9647-bde3495c1adc",
+            "languageID": "it",
+            "text": "Abilitata"
+          }
+        ]
+      },
+      {
+        "objID": "953cc2d8-d47e-4295-8950-e8b5409aff90",
+        "resourceID": "habilitado",
+        "translations": [
+          {
+            "objID": "8d2a71db-bfb6-4837-abfd-a5ab96fcbefa",
+            "languageID": "es",
+            "text": "Habilitado"
+          },
+          {
+            "objID": "bf77baa5-f52e-464f-8c19-fe4511a3174d",
+            "languageID": "en",
+            "text": "Enabled"
+          },
+          {
+            "objID": "4b003615-c447-48c2-85db-431068e76114",
+            "languageID": "pt",
+            "text": "Ativado"
+          },
+          {
+            "objID": "916af00b-5910-4537-bb84-0f3a74a78cce",
+            "languageID": "it",
+            "text": "Abilitato"
+          }
+        ]
+      },
+      {
+        "objID": "db436a08-bf4b-4e5f-bee9-54f11dba6159",
+        "resourceID": "habilitar_filtro_de_deteccion",
+        "translations": [
+          {
+            "objID": "bf68534a-8818-4448-9828-16571ef0f599",
+            "languageID": "es",
+            "text": "Habilitar filtro de detección"
+          },
+          {
+            "objID": "b70c0639-5eae-441d-8844-f794f95a7e4e",
+            "languageID": "en",
+            "text": "Enable detection filter"
+          },
+          {
+            "objID": "45cdb547-7a3d-491d-b2ed-3bcf2449acd2",
+            "languageID": "pt",
+            "text": "Ativar filtro de detecção"
+          },
+          {
+            "objID": "90fd999b-cbce-49b9-8daa-745476ae8d27",
+            "languageID": "it",
+            "text": "Attiva filtro di rilevazione"
+          }
+        ]
+      },
+      {
+        "objID": "c1dc2fb7-b4c9-445a-8964-1a8254bd575f",
+        "resourceID": "idioma",
+        "translations": [
+          {
+            "objID": "f396df40-5b32-462b-9457-a08b7b10db17",
+            "languageID": "es",
+            "text": "Idioma"
+          },
+          {
+            "objID": "85b332b0-4922-4dd9-9724-0f410d584904",
+            "languageID": "en",
+            "text": "Language"
+          },
+          {
+            "objID": "0a890f2d-d70c-4c10-a1f4-8c24ac2733e6",
+            "languageID": "pt",
+            "text": "Idioma"
+          },
+          {
+            "objID": "489533ac-b116-477a-a907-2315f6f40f86",
+            "languageID": "it",
+            "text": "Lingua"
+          }
+        ]
+      },
+      {
+        "objID": "c4c20838-f7ae-483e-b649-d826a950d1a6",
+        "resourceID": "linea",
+        "translations": [
+          {
+            "objID": "ea9a4407-84d2-4242-88c4-d46e2147ac6f",
+            "languageID": "es",
+            "text": "Línea -"
+          },
+          {
+            "objID": "f610ca3a-8255-4aee-a62c-96affd08dc94",
+            "languageID": "en",
+            "text": "Line -"
+          },
+          {
+            "objID": "db58f0ba-a8c6-4f69-b8b8-066f3a4d6632",
+            "languageID": "pt",
+            "text": "Linha -"
+          },
+          {
+            "objID": "9f1daa13-9799-4c45-9650-8da2777d73ab",
+            "languageID": "it",
+            "text": "Linea -"
+          }
+        ]
+      },
+      {
+        "objID": "2dc0b863-dad0-4c0b-b732-508fd8edfd7b",
+        "resourceID": "lineas_de_detec",
+        "translations": [
+          {
+            "objID": "60611f0e-ea59-4651-9a60-3331577cb6e2",
+            "languageID": "es",
+            "text": "Líneas de\ndetec."
+          },
+          {
+            "objID": "aec1bf5d-12e0-42ed-87ca-5b538665336f",
+            "languageID": "en",
+            "text": "Detection\nlines"
+          },
+          {
+            "objID": "4b4c3e76-3591-453c-8943-9fc57bf2d75c",
+            "languageID": "pt",
+            "text": "Linhas de\ndetecção"
+          },
+          {
+            "objID": "6fba7156-bc10-4955-a81c-f6c4b2d9e571",
+            "languageID": "it",
+            "text": "Linee di\nrilev."
+          }
+        ]
+      },
+      {
+        "objID": "6d1610a1-0193-4114-b021-74cd06585496",
+        "resourceID": "lineas_de_deteccion",
+        "translations": [
+          {
+            "objID": "4a1e8188-145a-4e8f-a438-ce7cd5866c58",
+            "languageID": "es",
+            "text": "Líneas de detección"
+          },
+          {
+            "objID": "2abbd5c5-b20c-4dfa-9c63-c629faf766fb",
+            "languageID": "en",
+            "text": "Detection lines"
+          },
+          {
+            "objID": "37509a76-8db2-4255-bace-6c5454a0d6c8",
+            "languageID": "pt",
+            "text": "Linhas de detecção"
+          },
+          {
+            "objID": "f5d83f59-251e-4185-ae8f-9f0b1745cc47",
+            "languageID": "it",
+            "text": "Linee di rilevazione"
+          }
+        ]
+      },
+      {
+        "objID": "eb4767cb-5601-4593-95eb-ba0b7e13bbc1",
+        "resourceID": "manuales_de_sistema_en_url",
+        "translations": [
+          {
+            "objID": "42ea776f-fc77-4c2f-ba86-ee907b9af82c",
+            "languageID": "es",
+            "text": "Manuales de Sistema en URL"
+          },
+          {
+            "objID": "ac6f5df3-1d88-4d10-8e2e-0c4b37bf9379",
+            "languageID": "en",
+            "text": "System manuals URL"
+          },
+          {
+            "objID": "7483b9f3-7a58-4a59-9d3a-9dca8b33aab9",
+            "languageID": "pt",
+            "text": "URL dos manuais do sistema"
+          },
+          {
+            "objID": "d1ca9b51-ed63-4870-856e-a42488a176db",
+            "languageID": "it",
+            "text": "URL dei manuali di sistema"
+          }
+        ]
+      },
+      {
+        "objID": "d1c8991d-9413-4684-b448-f6cdef081e23",
+        "resourceID": "mostrar",
+        "translations": [
+          {
+            "objID": "19fd3b37-624f-4399-9d64-d4a0ffcbe41c",
+            "languageID": "es",
+            "text": "Mostrar"
+          },
+          {
+            "objID": "69a5156d-8c17-4f55-95d6-bffc2a11f587",
+            "languageID": "en",
+            "text": "Show"
+          },
+          {
+            "objID": "eb4ce378-40cd-45e9-b9d3-cc6c2b522772",
+            "languageID": "pt",
+            "text": "Mostrar"
+          },
+          {
+            "objID": "cb652f54-d933-4299-93dd-7bbb40584c31",
+            "languageID": "it",
+            "text": "Mostra"
+          }
+        ]
+      },
+      {
+        "objID": "e1cc0627-828d-405a-a4f1-38d32415809d",
+        "resourceID": "mostrar_claves",
+        "translations": [
+          {
+            "objID": "cffe5e6a-2639-404d-b7ec-f670c8dc9245",
+            "languageID": "es",
+            "text": "Mostrar claves"
+          },
+          {
+            "objID": "61221952-cd2b-4214-9bcd-987115dccd2e",
+            "languageID": "en",
+            "text": "Show passwords"
+          },
+          {
+            "objID": "ac517b46-77d6-4908-9a28-07fbdfa79840",
+            "languageID": "pt",
+            "text": "Mostrar senhas"
+          },
+          {
+            "objID": "5ff59995-9948-4b75-845c-27bd6851ce53",
+            "languageID": "it",
+            "text": "Mostra password"
+          }
+        ]
+      },
+      {
+        "objID": "aed056a4-927e-418e-ac35-532c34fc37f1",
+        "resourceID": "mostrar_token",
+        "translations": [
+          {
+            "objID": "209c4522-825a-414e-9c97-e02edf4c13f1",
+            "languageID": "es",
+            "text": "Mostrar token"
+          },
+          {
+            "objID": "9f0b7692-fbdd-4123-b008-270042d13205",
+            "languageID": "en",
+            "text": "Show token"
+          },
+          {
+            "objID": "e51695dd-ab3d-4c88-b9d9-069e792baba1",
+            "languageID": "pt",
+            "text": "Mostrar token"
+          },
+          {
+            "objID": "a1aa9d2a-ebee-43a5-8a3f-48837e7e2311",
+            "languageID": "it",
+            "text": "Mostra token"
+          }
+        ]
+      },
+      {
+        "objID": "ba672837-dac7-410c-bc61-b81f576bdbf6",
+        "resourceID": "nivel_1_nivel_2",
+        "translations": [
+          {
+            "objID": "23ecbc5b-50ea-42d8-95a0-c493994a0227",
+            "languageID": "es",
+            "text": "Nivel 1\nNivel 2"
+          },
+          {
+            "objID": "0bf83103-da82-4e43-a893-613376e76625",
+            "languageID": "en",
+            "text": "Level 1\nLevel 2"
+          },
+          {
+            "objID": "54dec4e1-a20a-460c-b0d9-c849fbec46f5",
+            "languageID": "pt",
+            "text": "Nível 1\nNível 2"
+          },
+          {
+            "objID": "4271bfe6-1e04-4684-b467-3ca66eef62bc",
+            "languageID": "it",
+            "text": "Livello 1\nLivello 2"
+          }
+        ]
+      },
+      {
+        "objID": "ede3f6c4-4873-4906-8a1d-7f5974578304",
+        "resourceID": "nivel_de_acceso",
+        "translations": [
+          {
+            "objID": "6097f278-937a-4f94-87aa-df2e61974bf6",
+            "languageID": "es",
+            "text": "Nivel de acceso"
+          },
+          {
+            "objID": "0e52cc2e-c9e2-46ed-8c0a-bdd85f6f8757",
+            "languageID": "en",
+            "text": "Access level"
+          },
+          {
+            "objID": "e205786e-a01e-449d-82c4-b16d7fb95512",
+            "languageID": "pt",
+            "text": "Nível de acesso"
+          },
+          {
+            "objID": "06e84d04-0711-4fa4-af99-f08dc3a161ff",
+            "languageID": "it",
+            "text": "Livello di accesso"
+          }
+        ]
+      },
+      {
+        "objID": "58517be2-bdc2-48e2-b7bb-dd23e1118bf7",
+        "resourceID": "no",
+        "translations": [
+          {
+            "objID": "f4caa758-fd80-4e21-92c9-e900db6ec020",
+            "languageID": "es",
+            "text": "No"
+          },
+          {
+            "objID": "ec863c24-b7bd-46fb-af31-842bbcb384dd",
+            "languageID": "en",
+            "text": "No"
+          },
+          {
+            "objID": "fa51155c-d06a-4c15-b314-08e80013a408",
+            "languageID": "pt",
+            "text": "Não"
+          },
+          {
+            "objID": "545be8e1-7f4b-4993-a6ad-ff64fcb77d0e",
+            "languageID": "it",
+            "text": "No"
+          }
+        ]
+      },
+      {
+        "objID": "cfa6663c-a83f-45d4-8178-b4b0edf1c4aa",
+        "resourceID": "nombre",
+        "translations": [
+          {
+            "objID": "180987a1-480f-4e7d-bf2d-a682853ef42d",
+            "languageID": "es",
+            "text": "Nombre"
+          },
+          {
+            "objID": "9791d85c-7f6b-456a-b1b7-e6bde09890c7",
+            "languageID": "en",
+            "text": "Name"
+          },
+          {
+            "objID": "d9ba0f4a-5870-4844-be02-3731207a11db",
+            "languageID": "pt",
+            "text": "Nome"
+          },
+          {
+            "objID": "632ec27c-ccad-4b6e-973a-b8ca2fe4504e",
+            "languageID": "it",
+            "text": "Nome"
+          }
+        ]
+      },
+      {
+        "objID": "90463c17-2a79-4bf0-98bc-85bb4e2aa58d",
+        "resourceID": "nombre_de_entrada",
+        "translations": [
+          {
+            "objID": "8bdf9b4b-18ff-4161-8940-6985843a8c85",
+            "languageID": "es",
+            "text": "Nombre de entrada"
+          },
+          {
+            "objID": "88da29d8-ab69-4079-a10d-7d4c97a8594b",
+            "languageID": "en",
+            "text": "Input name"
+          },
+          {
+            "objID": "8b6524fc-ee30-441a-9f62-7131794cb18d",
+            "languageID": "pt",
+            "text": "Nome da entrada"
+          },
+          {
+            "objID": "204ea3e3-8ffa-4036-891f-fc189d9e55fa",
+            "languageID": "it",
+            "text": "Nome ingresso"
+          }
+        ]
+      },
+      {
+        "objID": "e5e4b0d7-ca85-49ca-b23e-55ee386280c5",
+        "resourceID": "nombre_de_instalacion",
+        "translations": [
+          {
+            "objID": "21a72c54-3ae3-4eb9-975e-1a42f0c3b038",
+            "languageID": "es",
+            "text": "Nombre de Instalación"
+          },
+          {
+            "objID": "220ace03-e028-4af3-8ff0-5644a8c32dc0",
+            "languageID": "en",
+            "text": "Installation name"
+          },
+          {
+            "objID": "d51b40fe-c702-430b-acec-0f3c3e724ec0",
+            "languageID": "pt",
+            "text": "Nome da instalação"
+          },
+          {
+            "objID": "5552e571-4955-4048-9c9d-9f210f719831",
+            "languageID": "it",
+            "text": "Nome dell'impianto"
+          }
+        ]
+      },
+      {
+        "objID": "f1ec28d9-5d77-40ef-a535-45e4847ae5e1",
+        "resourceID": "nombre_de_linea",
+        "translations": [
+          {
+            "objID": "9aeb8668-fd78-437e-b769-8454266a9fd7",
+            "languageID": "es",
+            "text": "Nombre de línea"
+          },
+          {
+            "objID": "2072c203-e13e-4939-9f9b-f221a004af5a",
+            "languageID": "en",
+            "text": "Line name"
+          },
+          {
+            "objID": "bd9e4832-1b72-4155-b60e-b7915eb85748",
+            "languageID": "pt",
+            "text": "Nome da linha"
+          },
+          {
+            "objID": "a5bac2fd-f01d-416c-94ac-1d0b8ca0a401",
+            "languageID": "it",
+            "text": "Nome della linea"
+          }
+        ]
+      },
+      {
+        "objID": "40a1da4b-3d0f-46ab-b4ef-e6188780f277",
+        "resourceID": "nombre_de_salida",
+        "translations": [
+          {
+            "objID": "f1e0645f-c32c-493d-891b-d73e5d32767d",
+            "languageID": "es",
+            "text": "Nombre de salida"
+          },
+          {
+            "objID": "ecf82bde-78c0-48e6-b9b2-e8df7484a316",
+            "languageID": "en",
+            "text": "Output name"
+          },
+          {
+            "objID": "67885a0d-29b3-40a9-80eb-30314d3f0378",
+            "languageID": "pt",
+            "text": "Nome da saída"
+          },
+          {
+            "objID": "25a24741-1760-4b86-be81-9c9591f6dc4b",
+            "languageID": "it",
+            "text": "Nome uscita"
+          }
+        ]
+      },
+      {
+        "objID": "c4a6ae4f-cd47-45c0-af4f-a2c93cebcd97",
+        "resourceID": "nombre_de_usuario",
+        "translations": [
+          {
+            "objID": "932f95c2-2cbc-4853-9a23-b9e1eee104e6",
+            "languageID": "es",
+            "text": "Nombre de Usuario"
+          },
+          {
+            "objID": "1ebecaf5-9acb-435f-80f2-d3f73995fe1d",
+            "languageID": "en",
+            "text": "Username"
+          },
+          {
+            "objID": "3b618892-88a3-4282-98d3-c17b590f273b",
+            "languageID": "pt",
+            "text": "Nome de usuário"
+          },
+          {
+            "objID": "80f2f1ac-ba65-45b5-bd1b-da917ceae1a1",
+            "languageID": "it",
+            "text": "Nome utente"
+          }
+        ]
+      },
+      {
+        "objID": "76fcb695-5d71-4258-b6e1-81b57dca7b25",
+        "resourceID": "nombre_de_zona",
+        "translations": [
+          {
+            "objID": "56c50eba-9d81-43ae-8444-d19963252d2a",
+            "languageID": "es",
+            "text": "Nombre de zona"
+          },
+          {
+            "objID": "181ca0f8-9389-41af-8c4b-09a437803635",
+            "languageID": "en",
+            "text": "Zone name"
+          },
+          {
+            "objID": "8fd03ffc-f129-4c92-90b3-001c363bf558",
+            "languageID": "pt",
+            "text": "Nome da zona"
+          },
+          {
+            "objID": "0a4a79b0-a091-464e-84ca-b03f920eaf63",
+            "languageID": "it",
+            "text": "Nome zona"
+          }
+        ]
+      },
+      {
+        "objID": "ba9f4adb-9c89-4926-8f96-f39f81f4c675",
+        "resourceID": "nombre_del_dispositivo",
+        "translations": [
+          {
+            "objID": "596d8cb4-1fc8-4d9c-bb3a-f758c17c1aa8",
+            "languageID": "es",
+            "text": "Nombre del dispositivo"
+          },
+          {
+            "objID": "d7346269-4b25-4879-81d3-46644fd13d22",
+            "languageID": "en",
+            "text": "Device name"
+          },
+          {
+            "objID": "797fb522-7545-46db-a678-dde3100f1f96",
+            "languageID": "pt",
+            "text": "Nome do dispositivo"
+          },
+          {
+            "objID": "1d303835-10d8-4d93-a40d-9ac83efecfd8",
+            "languageID": "it",
+            "text": "Nome dispositivo"
+          }
+        ]
+      },
+      {
+        "objID": "266ec97a-825e-42a6-8662-79ce56ef1d0d",
+        "resourceID": "notas",
+        "translations": [
+          {
+            "objID": "180301a6-3f0e-4dc9-a989-3b2b409fabe4",
+            "languageID": "es",
+            "text": "Notas"
+          },
+          {
+            "objID": "240a075d-f89c-47c2-8356-37a022f53742",
+            "languageID": "en",
+            "text": "Notes"
+          },
+          {
+            "objID": "d3f59915-53b2-417d-aefa-58ed9a25adb6",
+            "languageID": "pt",
+            "text": "Notas"
+          },
+          {
+            "objID": "937a7a31-9b1e-4e60-9b99-54e2b3236cf1",
+            "languageID": "it",
+            "text": "Note"
+          }
+        ]
+      },
+      {
+        "objID": "23588153-8b17-4d78-b60a-ffe534a1c5d0",
+        "resourceID": "nuevos",
+        "translations": [
+          {
+            "objID": "93041fb8-f2a7-4c85-8f87-88b020efdebf",
+            "languageID": "es",
+            "text": "< Nuevos"
+          },
+          {
+            "objID": "bb135026-5700-40d0-9b11-cf78e74016fb",
+            "languageID": "en",
+            "text": "< Newer"
+          },
+          {
+            "objID": "76402e02-a8e3-4c70-b546-1879e3b2a432",
+            "languageID": "pt",
+            "text": "< Recentes"
+          },
+          {
+            "objID": "e121b297-63f2-4eec-a6ee-9e5e1f859a62",
+            "languageID": "it",
+            "text": "< Recenti"
+          }
+        ]
+      },
+      {
+        "objID": "f60433cd-d6c9-455e-9506-7555058069bd",
+        "resourceID": "origen",
+        "translations": [
+          {
+            "objID": "5a9915c2-d70c-4f57-b4c0-c9e7278abd6c",
+            "languageID": "es",
+            "text": "Origen"
+          },
+          {
+            "objID": "7562bb8c-fc47-4040-b100-00cd57c1180b",
+            "languageID": "en",
+            "text": "Origin"
+          },
+          {
+            "objID": "20c7b02d-1c8a-4f60-a12b-b5756f649a70",
+            "languageID": "pt",
+            "text": "Origem"
+          },
+          {
+            "objID": "aefffbd0-6072-4d9d-a26c-3ed43c02a65f",
+            "languageID": "it",
+            "text": "Origine"
+          }
+        ]
+      },
+      {
+        "objID": "c6a84f10-0cc2-450e-9a34-7f557e85e01a",
+        "resourceID": "permanencia",
+        "translations": [
+          {
+            "objID": "50259dbf-c8f1-4777-a136-adde2a4baa5d",
+            "languageID": "es",
+            "text": "Permanencia"
+          },
+          {
+            "objID": "4410b549-84d5-4d2f-849f-7dbece6b2324",
+            "languageID": "en",
+            "text": "Duration"
+          },
+          {
+            "objID": "e540a945-103f-448c-befb-ef10792adffa",
+            "languageID": "pt",
+            "text": "Permanência"
+          },
+          {
+            "objID": "37f62fe5-f9ac-40bb-aec3-3ddbd549cb77",
+            "languageID": "it",
+            "text": "Durata"
+          }
+        ]
+      },
+      {
+        "objID": "fa9b5f03-dce4-4e39-91a6-ca866ceaa86f",
+        "resourceID": "planilla_extintores_mangueras_de_incendi",
+        "translations": [
+          {
+            "objID": "28cde485-c1ad-4c3f-b728-c779dfcd87be",
+            "languageID": "es",
+            "text": "Planilla Extintores, Mangueras de Incendio y EFAISA"
+          },
+          {
+            "objID": "27ece6db-02df-46eb-ae1b-0f946565afa2",
+            "languageID": "en",
+            "text": "Extinguishers, fire hoses and EFAISA sheet"
+          },
+          {
+            "objID": "7d471f71-cc21-486b-af7d-e20ed3377083",
+            "languageID": "pt",
+            "text": "Planilha de extintores, mangueiras e EFAISA"
+          },
+          {
+            "objID": "dad5d20a-e7ca-47c9-97ba-8120f300a1a9",
+            "languageID": "it",
+            "text": "Foglio estintori, idranti ed EFAISA"
+          }
+        ]
+      },
+      {
+        "objID": "2ec8c578-d439-41a7-af9a-5f36036eecfa",
+        "resourceID": "pulsador_detector",
+        "translations": [
+          {
+            "objID": "c6265155-017f-4781-b9b5-34d26031ebbc",
+            "languageID": "es",
+            "text": "Pulsador\nDetector"
+          },
+          {
+            "objID": "985c626e-695b-4a24-900c-2f7e6cfed27f",
+            "languageID": "en",
+            "text": "Push button\nDetector"
+          },
+          {
+            "objID": "5f1ed91f-9735-4f1a-8bb5-e5b922c79562",
+            "languageID": "pt",
+            "text": "Botão\nDetector"
+          },
+          {
+            "objID": "e8e3d911-e170-49ee-9d9b-6e72376bae5d",
+            "languageID": "it",
+            "text": "Pulsante\nRilevatore"
+          }
+        ]
+      },
+      {
+        "objID": "d33bbdf0-aa96-4a2f-83e3-6c87d426459c",
+        "resourceID": "red_central",
+        "translations": [
+          {
+            "objID": "680fff8b-6a1a-4606-8758-9b38453d0f94",
+            "languageID": "es",
+            "text": "Red\ncentral"
+          },
+          {
+            "objID": "714a568c-fd0c-4d04-909a-45a6acd31506",
+            "languageID": "en",
+            "text": "Panel\nnetwork"
+          },
+          {
+            "objID": "e475db06-12a8-41ba-b1f4-bff55beaec68",
+            "languageID": "pt",
+            "text": "Rede da\ncentral"
+          },
+          {
+            "objID": "b3a1e5c7-f0fc-4a8f-abb3-370f3d5dd797",
+            "languageID": "it",
+            "text": "Rete\ncentrale"
+          }
+        ]
+      },
+      {
+        "objID": "5d5f40e9-0101-4514-91cb-82e899c70758",
+        "resourceID": "red_central_2",
+        "translations": [
+          {
+            "objID": "16ece68b-851a-4a49-a8fe-00eadfeea459",
+            "languageID": "es",
+            "text": "Red central"
+          },
+          {
+            "objID": "3624da4c-eb97-4c34-975a-f6a5c2a5408f",
+            "languageID": "en",
+            "text": "Panel network"
+          },
+          {
+            "objID": "6052d5fc-110f-4e4e-9c1e-372a7a4c73fb",
+            "languageID": "pt",
+            "text": "Rede da central"
+          },
+          {
+            "objID": "b6978544-0a6a-4e9e-8634-985e15ae6816",
+            "languageID": "it",
+            "text": "Rete centrale"
+          }
+        ]
+      },
+      {
+        "objID": "9c91eb2d-055b-4cd3-aea6-abb63c815b26",
+        "resourceID": "red_wifi",
+        "translations": [
+          {
+            "objID": "b05771c2-2d1a-4d55-9e73-7b3e439345d3",
+            "languageID": "es",
+            "text": "Red WiFi"
+          },
+          {
+            "objID": "b19edfa9-a337-4fdb-bcf7-a7611430e69a",
+            "languageID": "en",
+            "text": "WiFi network"
+          },
+          {
+            "objID": "25a8de2d-58b3-45ee-86eb-2b256b640012",
+            "languageID": "pt",
+            "text": "Rede WiFi"
+          },
+          {
+            "objID": "f09bb5e6-631f-45a4-ba5a-4f6a92f2e2f7",
+            "languageID": "it",
+            "text": "Rete WiFi"
+          }
+        ]
+      },
+      {
+        "objID": "d7fa9094-8817-4ab7-aa2c-30dcfebadf66",
+        "resourceID": "rele_de_corte",
+        "translations": [
+          {
+            "objID": "cd1c0794-664d-4ff7-8daa-f8a9303b2b71",
+            "languageID": "es",
+            "text": "Relé de corte"
+          },
+          {
+            "objID": "6b5171e8-a787-4151-90ed-2c79ad078a1e",
+            "languageID": "en",
+            "text": "Cut-off relay"
+          },
+          {
+            "objID": "df7791c1-5dae-43ec-a71b-9655e3428c8b",
+            "languageID": "pt",
+            "text": "Relé de corte"
+          },
+          {
+            "objID": "3cb1c28c-0daa-4e64-80bc-33f9ade41ce7",
+            "languageID": "it",
+            "text": "Relè di sgancio"
+          }
+        ]
+      },
+      {
+        "objID": "3b7edda2-c159-4160-8dd1-263407aa3c61",
+        "resourceID": "repeticiones",
+        "translations": [
+          {
+            "objID": "4962fa8b-0fc7-4682-90b4-c8c99208626b",
+            "languageID": "es",
+            "text": "Repeticiones"
+          },
+          {
+            "objID": "ca5b848e-bb04-45a7-ba00-0922c6846b43",
+            "languageID": "en",
+            "text": "Repetitions"
+          },
+          {
+            "objID": "afda3211-dff0-4b1b-ad16-2566186499a1",
+            "languageID": "pt",
+            "text": "Repetições"
+          },
+          {
+            "objID": "d5b1dda7-b3ae-4e64-ae69-aea7a3cadc62",
+            "languageID": "it",
+            "text": "Ripetizioni"
+          }
+        ]
+      },
+      {
+        "objID": "418bc7fe-d6cb-454d-b353-3ff5eab1b511",
+        "resourceID": "reportes",
+        "translations": [
+          {
+            "objID": "f95fba34-253e-4c48-9bb8-b83eb8baf911",
+            "languageID": "es",
+            "text": "Reportes"
+          },
+          {
+            "objID": "9f8c580b-c593-40cd-aba6-306eb68ba1b3",
+            "languageID": "en",
+            "text": "Reports"
+          },
+          {
+            "objID": "3f64feae-cf74-42db-90bf-d52628102aca",
+            "languageID": "pt",
+            "text": "Relatórios"
+          },
+          {
+            "objID": "df4dc037-fff3-42c4-8100-fc501430bf13",
+            "languageID": "it",
+            "text": "Rapporti"
+          }
+        ]
+      },
+      {
+        "objID": "36da6306-2c37-47e0-93d6-d134dad0ca1e",
+        "resourceID": "retardo",
+        "translations": [
+          {
+            "objID": "d29fa691-03df-43e7-af38-5f695e698126",
+            "languageID": "es",
+            "text": "Retardo"
+          },
+          {
+            "objID": "bf86447b-1c5a-47e8-a071-9230862851b6",
+            "languageID": "en",
+            "text": "Delay"
+          },
+          {
+            "objID": "a818261b-5d68-4859-bf00-a9defdfa92fc",
+            "languageID": "pt",
+            "text": "Atraso"
+          },
+          {
+            "objID": "603491f8-6378-4be2-83cc-f60cfc3f0205",
+            "languageID": "it",
+            "text": "Ritardo"
+          }
+        ]
+      },
+      {
+        "objID": "07ebfc46-2d82-4565-9d2c-74edc53f9aa3",
+        "resourceID": "se_volveran_a_los_valores_de_fabrica",
+        "translations": [
+          {
+            "objID": "5571ace6-6221-4247-884d-492f052250ab",
+            "languageID": "es",
+            "text": "Se volverán a los valores de fábrica"
+          },
+          {
+            "objID": "4e70449f-3859-4731-a65a-3d7043b19852",
+            "languageID": "en",
+            "text": "Settings will return to factory defaults"
+          },
+          {
+            "objID": "a2274ccd-8fd7-4218-90c8-2343b038dbd4",
+            "languageID": "pt",
+            "text": "Voltará às configurações de fábrica"
+          },
+          {
+            "objID": "98cff5a1-a588-43db-a01e-fa8c2386ea3b",
+            "languageID": "it",
+            "text": "Verranno ripristinate le impostazioni di fabbrica"
+          }
+        ]
+      },
+      {
+        "objID": "88cd3a17-c4b1-4700-b70b-a64f5364eef3",
+        "resourceID": "sec_permanencia",
+        "translations": [
+          {
+            "objID": "45022a54-b002-4261-84f8-ccadbbb67696",
+            "languageID": "es",
+            "text": "Sec. permanencia"
+          },
+          {
+            "objID": "3838a6ae-9a45-4905-b3c3-fae56a4e4454",
+            "languageID": "en",
+            "text": "Seq. duration"
+          },
+          {
+            "objID": "a1b9d1b1-554a-438f-ba5a-34098422a226",
+            "languageID": "pt",
+            "text": "Seq. permanência"
+          },
+          {
+            "objID": "dbdd9053-8eb9-48c1-9bb0-66f0a598d1b1",
+            "languageID": "it",
+            "text": "Seq. durata"
+          }
+        ]
+      },
+      {
+        "objID": "5f339d8e-eef3-4960-9f50-bb276af5e28b",
+        "resourceID": "sec_retardo",
+        "translations": [
+          {
+            "objID": "2bafa46a-a839-4e0c-8cf8-e07a771e8b96",
+            "languageID": "es",
+            "text": "Sec. retardo"
+          },
+          {
+            "objID": "29120fea-58ad-4af5-9152-9d32a49b2e58",
+            "languageID": "en",
+            "text": "Seq. delay"
+          },
+          {
+            "objID": "e0c30ca3-178d-4ec1-87e8-f320a66a4cb1",
+            "languageID": "pt",
+            "text": "Seq. atraso"
+          },
+          {
+            "objID": "4674d4b3-fffb-4af7-9dd0-c81c6af2de96",
+            "languageID": "it",
+            "text": "Seq. ritardo"
+          }
+        ]
+      },
+      {
+        "objID": "c091b0e4-0883-4749-bbd3-994fedb69952",
+        "resourceID": "secuencia_habilitada",
+        "translations": [
+          {
+            "objID": "bb38101e-3837-4559-ae6d-3e14b60e2f61",
+            "languageID": "es",
+            "text": "Secuencia habilitada"
+          },
+          {
+            "objID": "7b705e36-2559-4971-b36f-cd681206b463",
+            "languageID": "en",
+            "text": "Sequence enabled"
+          },
+          {
+            "objID": "5ca6f188-0bed-47aa-930c-c6442b0886a6",
+            "languageID": "pt",
+            "text": "Sequência ativada"
+          },
+          {
+            "objID": "7d763d35-95c2-46d0-9b64-1565a8d4f473",
+            "languageID": "it",
+            "text": "Sequenza attiva"
+          }
+        ]
+      },
+      {
+        "objID": "508269ff-8704-437e-b6c3-6980fdd75dc1",
+        "resourceID": "seguridad",
+        "translations": [
+          {
+            "objID": "7c22c2bd-4f45-480a-833d-4c42f9a06829",
+            "languageID": "es",
+            "text": "Seguridad"
+          },
+          {
+            "objID": "be021873-301f-44ca-b998-2ba126e87f3f",
+            "languageID": "en",
+            "text": "Security"
+          },
+          {
+            "objID": "0426dcf1-5247-49ce-9768-ad758a4b45bc",
+            "languageID": "pt",
+            "text": "Segurança"
+          },
+          {
+            "objID": "1dc2eb11-c0a1-4780-979c-67bba6a5faea",
+            "languageID": "it",
+            "text": "Sicurezza"
+          }
+        ]
+      },
+      {
+        "objID": "b3831bd7-bb4a-48de-9533-b0d7d451e070",
+        "resourceID": "si",
+        "translations": [
+          {
+            "objID": "61b4c89e-d038-4b99-af76-458a6ee92ca3",
+            "languageID": "es",
+            "text": "Sí"
+          },
+          {
+            "objID": "eff170c1-0eb7-46b3-8cb8-f897b59652eb",
+            "languageID": "en",
+            "text": "Yes"
+          },
+          {
+            "objID": "14d9ef53-405b-435b-ac0e-bf73b6d66b02",
+            "languageID": "pt",
+            "text": "Sim"
+          },
+          {
+            "objID": "d77eaccf-5765-4009-8e92-00d09c2c66fc",
+            "languageID": "it",
+            "text": "Sì"
+          }
+        ]
+      },
+      {
+        "objID": "a16d0e38-df72-4833-86e3-eaa79fba589a",
+        "resourceID": "sin_conexion_con_la_central",
+        "translations": [
+          {
+            "objID": "6c2a0b01-3c2d-431e-a1d4-ebd71705fd6b",
+            "languageID": "es",
+            "text": "Sin conexión con la central"
+          },
+          {
+            "objID": "e84cbad1-8589-4b78-9fa7-31d93789e82b",
+            "languageID": "en",
+            "text": "No connection with the panel"
+          },
+          {
+            "objID": "448b1144-74ff-4ea9-8829-51cd06e44463",
+            "languageID": "pt",
+            "text": "Sem conexão com a central"
+          },
+          {
+            "objID": "fad14b3c-7ec9-4a5e-93de-d2c392f17e69",
+            "languageID": "it",
+            "text": "Nessuna connessione con la centrale"
+          }
+        ]
+      },
+      {
+        "objID": "053073a1-42b8-4fb3-8b04-38d363952211",
+        "resourceID": "sistema",
+        "translations": [
+          {
+            "objID": "1f77b72b-219f-4a49-ad01-0eeb17851ad1",
+            "languageID": "es",
+            "text": "Sistema"
+          },
+          {
+            "objID": "aa01ea1a-fe36-4eb8-97d0-835f0d285236",
+            "languageID": "en",
+            "text": "System"
+          },
+          {
+            "objID": "edf4cae7-d3b1-420d-b0ba-a62d907e60c7",
+            "languageID": "pt",
+            "text": "Sistema"
+          },
+          {
+            "objID": "51411caa-071e-4323-b2e6-b91d9a33fe98",
+            "languageID": "it",
+            "text": "Sistema"
+          }
+        ]
+      },
+      {
+        "objID": "0f44d0ab-77d4-424c-b9d0-db1dfe69c562",
+        "resourceID": "timers_de_salidas",
+        "translations": [
+          {
+            "objID": "26e10b03-7042-482f-b14c-6ec5779e6d2f",
+            "languageID": "es",
+            "text": "Timers de\nsalidas"
+          },
+          {
+            "objID": "b7e32f0b-e1fd-46c0-a9d8-b30425b18a40",
+            "languageID": "en",
+            "text": "Output\ntimers"
+          },
+          {
+            "objID": "60c1b02e-5ae0-4a25-ba2d-b01a5e683070",
+            "languageID": "pt",
+            "text": "Timers de\nsaídas"
+          },
+          {
+            "objID": "a387c6a3-d4c9-46f1-a48a-99c926fc2221",
+            "languageID": "it",
+            "text": "Timer\nuscite"
+          }
+        ]
+      },
+      {
+        "objID": "0a780284-e33b-4115-b13c-10a4816b5a31",
+        "resourceID": "timers_de_salidas_2",
+        "translations": [
+          {
+            "objID": "3b05ddc1-e7f7-4937-b601-ebfd85dd1b40",
+            "languageID": "es",
+            "text": "Timers de salidas"
+          },
+          {
+            "objID": "a98e7f66-0383-4473-9dd3-607c4e665084",
+            "languageID": "en",
+            "text": "Output timers"
+          },
+          {
+            "objID": "7405271f-3d7f-4fcf-8cb4-bd54dface11b",
+            "languageID": "pt",
+            "text": "Timers de saídas"
+          },
+          {
+            "objID": "49867c06-d0e4-41a6-bf53-a2792e4707d7",
+            "languageID": "it",
+            "text": "Timer uscite"
+          }
+        ]
+      },
+      {
+        "objID": "86107541-4a20-44c9-ae56-9addae25ef3d",
+        "resourceID": "tipo",
+        "translations": [
+          {
+            "objID": "d6749340-4dc7-4e2e-8f2b-40af06160033",
+            "languageID": "es",
+            "text": "Tipo"
+          },
+          {
+            "objID": "eb5d4ccc-6f5f-4754-b033-4f0c89a79df2",
+            "languageID": "en",
+            "text": "Type"
+          },
+          {
+            "objID": "dd910641-d691-41c1-b4f9-387c29745412",
+            "languageID": "pt",
+            "text": "Tipo"
+          },
+          {
+            "objID": "805bd341-cb1e-4a73-829a-266bbbc52d2a",
+            "languageID": "it",
+            "text": "Tipo"
+          }
+        ]
+      },
+      {
+        "objID": "900ab88d-9288-4c0d-b0c4-bc7935d05b38",
+        "resourceID": "tipo_de_entrada",
+        "translations": [
+          {
+            "objID": "16d8ad56-3a95-46d5-8a4c-8c94b8fd29d6",
+            "languageID": "es",
+            "text": "Tipo de entrada"
+          },
+          {
+            "objID": "a1a2b028-5ba5-4ee4-ac49-f85b08cece33",
+            "languageID": "en",
+            "text": "Input type"
+          },
+          {
+            "objID": "7f71c6bb-104e-4e42-ac84-c021fc5b8dc8",
+            "languageID": "pt",
+            "text": "Tipo de entrada"
+          },
+          {
+            "objID": "198b28e8-0b4b-4527-b326-236db3ff87da",
+            "languageID": "it",
+            "text": "Tipo ingresso"
+          }
+        ]
+      },
+      {
+        "objID": "c8d2fd84-0f8a-4e08-9964-b9042e0a0df4",
+        "resourceID": "tipo_de_sistema_lineas_y_entradas_dispon",
+        "translations": [
+          {
+            "objID": "b0e0edbb-8090-48ee-bbbb-1e9afeb966ec",
+            "languageID": "es",
+            "text": "Tipo de sistema / líneas y entradas disponibles"
+          },
+          {
+            "objID": "7a0256fd-5804-4156-9070-c5ece587ba36",
+            "languageID": "en",
+            "text": "System type / available lines and inputs"
+          },
+          {
+            "objID": "b3535d93-2708-4e15-b43c-4106cc98b747",
+            "languageID": "pt",
+            "text": "Tipo de sistema / linhas e entradas disponíveis"
+          },
+          {
+            "objID": "0619f00b-b2b9-4f31-ba4a-278527bcc5d7",
+            "languageID": "it",
+            "text": "Tipo di sistema / linee e ingressi disponibili"
+          }
+        ]
+      },
+      {
+        "objID": "651ae8e8-b327-44c7-b781-d0f2cd03efe8",
+        "resourceID": "ubicacion_de_equipo",
+        "translations": [
+          {
+            "objID": "6667a3b9-5fdc-4fb2-ba46-b266619804b9",
+            "languageID": "es",
+            "text": "Ubicación de Equipo"
+          },
+          {
+            "objID": "6431ab8d-cde6-430f-a668-439151419ff3",
+            "languageID": "en",
+            "text": "Equipment location"
+          },
+          {
+            "objID": "96baf286-cb89-47db-b51a-bacf767aca12",
+            "languageID": "pt",
+            "text": "Localização do equipamento"
+          },
+          {
+            "objID": "762d604a-0205-41f7-bde6-11b9e3b9cb51",
+            "languageID": "it",
+            "text": "Posizione dell'impianto"
+          }
+        ]
+      },
+      {
+        "objID": "cb8cde0e-e720-4ce3-bafb-92014ae5e3a4",
+        "resourceID": "url_de_camara",
+        "translations": [
+          {
+            "objID": "ffadeb88-5c06-4330-9956-83f021ba871d",
+            "languageID": "es",
+            "text": "URL de cámara"
+          },
+          {
+            "objID": "4172f917-9d79-41e0-a5e7-85f932271ce9",
+            "languageID": "en",
+            "text": "Camera URL"
+          },
+          {
+            "objID": "dd0b385d-f687-485b-aac6-d790dc5b073d",
+            "languageID": "pt",
+            "text": "URL da câmera"
+          },
+          {
+            "objID": "515646df-8c3a-487d-8010-6eddf9bf568a",
+            "languageID": "it",
+            "text": "URL telecamera"
+          }
+        ]
+      },
+      {
+        "objID": "d8d8d1ab-9acf-46f9-8fe1-3048e4704aa3",
+        "resourceID": "valores_de_fabrica",
+        "translations": [
+          {
+            "objID": "e817eb34-853a-461a-87a8-4a7d922407a0",
+            "languageID": "es",
+            "text": "Valores de\nfábrica"
+          },
+          {
+            "objID": "efebb1e2-ce80-4534-a947-f192666d87ac",
+            "languageID": "en",
+            "text": "Factory\nreset"
+          },
+          {
+            "objID": "939938c9-89cf-4b1c-a4d3-27f572263ae4",
+            "languageID": "pt",
+            "text": "Valores de\nfábrica"
+          },
+          {
+            "objID": "1c0af640-05f5-46cc-8121-5c2c6acbc3f8",
+            "languageID": "it",
+            "text": "Valori di\nfabbrica"
+          }
+        ]
+      },
+      {
+        "objID": "d6347970-5a8c-48dd-91bc-f601ccaed656",
+        "resourceID": "ver",
+        "translations": [
+          {
+            "objID": "a169d06c-a5a1-4581-b4fd-6bf113d53e8b",
+            "languageID": "es",
+            "text": "Ver"
+          },
+          {
+            "objID": "a9ba4c46-c358-451a-9083-0a35ec308ffb",
+            "languageID": "en",
+            "text": "Show"
+          },
+          {
+            "objID": "fa29817a-55c5-49f2-952d-f536a7d7baf3",
+            "languageID": "pt",
+            "text": "Ver"
+          },
+          {
+            "objID": "7ad136e8-40f1-45cc-9981-3c13dee11f12",
+            "languageID": "it",
+            "text": "Vedi"
+          }
+        ]
+      },
+      {
+        "objID": "12681595-fac4-4e44-94dd-846924fd5ec9",
+        "resourceID": "viejos",
+        "translations": [
+          {
+            "objID": "cdea7a56-2ae0-4aab-9347-bc20dc9f7bae",
+            "languageID": "es",
+            "text": "Viejos >"
+          },
+          {
+            "objID": "df2989b6-f54b-4e29-930f-211c67b6c9b0",
+            "languageID": "en",
+            "text": "Older >"
+          },
+          {
+            "objID": "a3c235a7-ba81-4d98-996b-226e9abc7c0c",
+            "languageID": "pt",
+            "text": "Antigos >"
+          },
+          {
+            "objID": "667028a9-0e84-4abb-ac9e-215ddfc8297c",
+            "languageID": "it",
+            "text": "Vecchi >"
+          }
+        ]
+      },
+      {
+        "objID": "d1575da3-d8bd-4a39-8506-43d048f4670f",
+        "resourceID": "zona",
+        "translations": [
+          {
+            "objID": "067dcc59-0f9f-4996-b529-fe3c33f3c2f2",
+            "languageID": "es",
+            "text": "Zona"
+          },
+          {
+            "objID": "09b0640f-5465-41aa-8a74-67601bcbe989",
+            "languageID": "en",
+            "text": "Zone"
+          },
+          {
+            "objID": "28106254-9c77-4696-bbc4-b0de3f078271",
+            "languageID": "pt",
+            "text": "Zona"
+          },
+          {
+            "objID": "19257911-786d-4b23-8e78-2e87d02ac036",
+            "languageID": "it",
+            "text": "Zona"
+          }
+        ]
+      },
+      {
+        "objID": "7eff0373-a349-4346-805a-fc375216b68f",
+        "resourceID": "zona_1_zona_2_zona_3_zona_4",
+        "translations": [
+          {
+            "objID": "844a1f95-fa62-4381-a6a1-7925063ac334",
+            "languageID": "es",
+            "text": "Zona 1\nZona 2\nZona 3\nZona 4"
+          },
+          {
+            "objID": "55fa2e63-aecd-429b-9dc3-c241bb71703c",
+            "languageID": "en",
+            "text": "Zone 1\nZone 2\nZone 3\nZone 4"
+          },
+          {
+            "objID": "24e99b7a-14ae-4c0a-bee7-96f5afc83dfe",
+            "languageID": "pt",
+            "text": "Zona 1\nZona 2\nZona 3\nZona 4"
+          },
+          {
+            "objID": "812a6f17-2c3e-4d65-9473-0fabddb42652",
+            "languageID": "it",
+            "text": "Zona 1\nZona 2\nZona 3\nZona 4"
+          }
+        ]
+      },
+      {
+        "objID": "470670a4-0305-4b1f-ae44-d1c15510c0a1",
+        "resourceID": "zonas_de_robo",
+        "translations": [
+          {
+            "objID": "66c7025b-9470-4d04-be55-33bbf783ad98",
+            "languageID": "es",
+            "text": "Zonas de\nrobo"
+          },
+          {
+            "objID": "a5ab20e4-fc34-4698-b9dc-1fe0eedd8a5b",
+            "languageID": "en",
+            "text": "Intrusion\nzones"
+          },
+          {
+            "objID": "4d3045f9-146e-4d9c-9733-5e63dd66de19",
+            "languageID": "pt",
+            "text": "Zonas de\nintrusão"
+          },
+          {
+            "objID": "46e0097f-fe2f-443b-96f7-6e36e6dc9221",
+            "languageID": "it",
+            "text": "Zone\nintrusione"
+          }
+        ]
+      },
+      {
+        "objID": "6e814549-90a9-4f49-8d9d-69fb2745f478",
+        "resourceID": "zonas_de_robo_2",
+        "translations": [
+          {
+            "objID": "17d26940-fb63-4707-8609-b8297ce48de9",
+            "languageID": "es",
+            "text": "Zonas de robo"
+          },
+          {
+            "objID": "2cfe3195-b970-43a6-9099-d9a77858dca0",
+            "languageID": "en",
+            "text": "Intrusion zones"
+          },
+          {
+            "objID": "f5fd4a37-c2a0-4959-8c7a-28428e751e77",
+            "languageID": "pt",
+            "text": "Zonas de intrusão"
+          },
+          {
+            "objID": "9dff9fd9-54e9-46cd-8b43-a77aa47c467c",
+            "languageID": "it",
+            "text": "Zone intrusione"
+          }
+        ]
+      },
+      {
+        "objID": "8a9381eb-48d0-4643-82d5-d24d281117d5",
+        "resourceID": "zonas_inalam",
+        "translations": [
+          {
+            "objID": "f58e3156-0cf7-4e3d-aa3e-61188268e38d",
+            "languageID": "es",
+            "text": "Zonas\ninalam."
+          },
+          {
+            "objID": "9aaacfb2-f280-4af0-9bb8-eabdf155fa7d",
+            "languageID": "en",
+            "text": "Wireless\nzones"
+          },
+          {
+            "objID": "39fcdd2e-49c5-428f-88f6-ed63faba211d",
+            "languageID": "pt",
+            "text": "Zonas\nsem fio"
+          },
+          {
+            "objID": "8059fdb1-171a-42be-a2f0-ef6ab6df6cf5",
+            "languageID": "it",
+            "text": "Zone\nwireless"
+          }
+        ]
+      },
+      {
+        "objID": "e2648b6a-b209-40e9-89a9-bdb1f360059f",
+        "resourceID": "zonas_inalambricas",
+        "translations": [
+          {
+            "objID": "b68e71a5-9a3a-4c2f-b88c-5c111e617984",
+            "languageID": "es",
+            "text": "Zonas inalámbricas"
+          },
+          {
+            "objID": "b0ccbae3-9858-4571-9cbc-81d0ce9de4ec",
+            "languageID": "en",
+            "text": "Wireless zones"
+          },
+          {
+            "objID": "fe767f1b-b337-4a9e-9876-329752ebe334",
+            "languageID": "pt",
+            "text": "Zonas sem fio"
+          },
+          {
+            "objID": "f2698217-bba9-4518-ab35-1cc979120e50",
+            "languageID": "it",
+            "text": "Zone wireless"
+          }
+        ]
+      }
+    ]
+  }
 }

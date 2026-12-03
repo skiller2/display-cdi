@@ -6,6 +6,7 @@
 #include "cJSON.h"
 #include "panel_cfg_network.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS      400
 #define LOAD_TIMEOUT   8      /* periodos sin datos -> reintentar */
@@ -139,17 +140,17 @@ static const char *validate(bool security_changed)
 {
     for (int i = 0; i < F_COUNT; i++) {
         if (!changed(i)) continue;
-        if (has_bad_chars(now_text(i))) return "No usar comillas, \\ ni %";
-        if (strlen(now_text(i)) > (size_t)MAX_LEN[i]) return "Texto demasiado largo";
+        if (has_bad_chars(now_text(i))) return T("No usar comillas, \\ ni %");
+        if (strlen(now_text(i)) > (size_t)MAX_LEN[i]) return T("Texto demasiado largo");
     }
     if ((changed(F_STA_SSID) && !now_text(F_STA_SSID)[0]) ||
         (changed(F_AP_SSID) && !now_text(F_AP_SSID)[0]))
-        return "El SSID no puede quedar vacío";
+        return T("El SSID no puede quedar vacío");
     if (changed(F_AP_SSID) && ap_ssid_final_len(now_text(F_AP_SSID)) > SSID_MAX_LEN)
-        return "SSID del AP muy largo (máx. 25 + sufijo)";
+        return T("SSID del AP muy largo (máx. 25 + sufijo)");
     if (security_changed && lv_dropdown_get_selected(objects.nw_ap_auth) == 1 &&
         strlen(now_text(F_AP_PASS)) < WPA2_MIN_LEN)
-        return "WPA2: clave del AP de 9 o más";
+        return T("WPA2: clave del AP de 9 o más");
     return NULL;
 }
 
@@ -189,15 +190,15 @@ static void save_cb(lv_event_t *e)
     }
 
     if (!cfg->child) {
-        set_status("Sin cambios");
+        set_status(T("Sin cambios"));
     } else {
         char *txt = cJSON_PrintUnformatted(msg);
         if (txt && s_send(txt)) {
             p.save_ticks = SAVE_TIMEOUT;
             set_editable(false);
-            set_status("Guardando...");
+            set_status(T("Guardando..."));
         } else {
-            set_status("Error al enviar");
+            set_status(T("Error al enviar"));
         }
         cJSON_free(txt);
     }
@@ -211,10 +212,10 @@ static void timer_cb(lv_timer_t *t)
     (void)t;
     if (p.save_ticks && --p.save_ticks == 0) {
         set_editable(true);
-        set_status("Sin respuesta al guardar");
+        set_status(T("Sin respuesta al guardar"));
     }
     if (++p.ticks % LOAD_TIMEOUT == 0 && !p.loaded) {
-        set_status("Sin datos de la central, reintentando...");
+        set_status(T("Sin datos de la central, reintentando..."));
         request();
     }
 }
@@ -246,7 +247,7 @@ static void open_cb(lv_event_t *e)
     set_editable(false);
     hide_keyboard();
     lv_obj_scroll_to_y(objects.nw_form, 0, LV_ANIM_OFF);
-    set_status("Cargando...");
+    set_status(T("Cargando..."));
     p.timer = lv_timer_create(timer_cb, PERIOD_MS, NULL);
     request();
 }
@@ -280,9 +281,9 @@ void panel_cfg_network_feed(const char *json, size_t len)
         p.save_ticks = 0;
         if (strcmp(res->valuestring, "OK") != 0) {
             set_editable(true);
-            set_status("Error al guardar");
+            set_status(T("Error al guardar"));
         } else {
-            set_status("Guardado");
+            set_status(T("Guardado"));
             cJSON_Delete(p.loaded);             /* releer lo que quedo en la central */
             p.loaded = NULL;
             clear_widgets();

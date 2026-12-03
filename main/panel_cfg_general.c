@@ -6,6 +6,7 @@
 #include "cJSON.h"
 #include "panel_cfg_general.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS     400    /* entre pedidos: la central lee una trama por vez */
 #define LOAD_TIMEOUT  8      /* periodos sin datos -> reintentar / avisar */
@@ -49,11 +50,11 @@ static void timer_cb(lv_timer_t *t)
 {
     (void)t;
     if (p.save_ticks && --p.save_ticks == 0) {
-        set_status("Sin respuesta al guardar");
+        set_status(T("Sin respuesta al guardar"));
         lv_obj_remove_state(objects.gen_save, LV_STATE_DISABLED);
     }
     if (++p.ticks % LOAD_TIMEOUT == 0) {      /* reintentar lo que falte */
-        if (!p.loaded) set_status("Sin datos de la central, reintentando...");
+        if (!p.loaded) set_status(T("Sin datos de la central, reintentando..."));
         request();
     }
 }
@@ -96,13 +97,13 @@ static void open_cb(lv_event_t *e)
     close_cb(e);
     for (int i = 0; i < F_COUNT; i++) lv_textarea_set_text(s_ta[i], "");
     for (int i = 0; i < S_COUNT; i++) lv_obj_remove_state(s_cb[i], LV_STATE_CHECKED);
-    lv_label_set_text(objects.gen_time, "Fecha y Hora: -");
+    lv_label_set_text(objects.gen_time, T("Fecha y Hora: -"));
     lv_label_set_text(objects.gen_lye, "-");
     lv_label_set_text(objects.gen_info, "-");
     lv_obj_add_state(objects.gen_save, LV_STATE_DISABLED);   /* hasta tener datos */
     hide_keyboard();
     lv_obj_scroll_to_y(objects.gen_form, 0, LV_ANIM_OFF);
-    set_status("Cargando...");
+    set_status(T("Cargando..."));
     p.timer = lv_timer_create(timer_cb, PERIOD_MS, NULL);
     request();
 }
@@ -144,17 +145,17 @@ static void save_cb(lv_event_t *e)
     }
 
     if (!cfg->child) {
-        set_status("Sin cambios");
+        set_status(T("Sin cambios"));
     } else {
         char *txt = cJSON_PrintUnformatted(msg);
         if (!txt || strlen(txt) > MAX_PAYLOAD) {
-            set_status("Texto demasiado largo");
+            set_status(T("Texto demasiado largo"));
         } else if (s_send(txt)) {
-            set_status("Guardando...");
+            set_status(T("Guardando..."));
             p.save_ticks = SAVE_TIMEOUT;
             lv_obj_add_state(objects.gen_save, LV_STATE_DISABLED);
         } else {
-            set_status("Error al enviar");
+            set_status(T("Error al enviar"));
         }
         cJSON_free(txt);
     }
@@ -173,13 +174,18 @@ static int jnum(const cJSON *o, const char *key)
     return cJSON_IsNumber(v) ? v->valueint : 0;
 }
 
-/* "2026-11-27T16:59:26-03:00" -> "Fecha y Hora: 27/11/2026 16:59:26" */
+/* "2026-11-27T16:59:26-03:00" -> "Fecha y Hora: 27/11/2026 16:59:26" (en inglés, mm/dd) */
 static void show_time(const char *iso)
 {
-    int y, mo, d, h, mi, s;
-    if (sscanf(iso, "%d-%d-%dT%d:%d:%d", &y, &mo, &d, &h, &mi, &s) == 6)
-        lv_label_set_text_fmt(objects.gen_time, "Fecha y Hora: %02d/%02d/%04d %02d:%02d:%02d",
-                              d, mo, y, h, mi, s);
+    struct tm tm = { 0 };
+    char when[24];
+    if (sscanf(iso, "%d-%d-%dT%d:%d:%d", &tm.tm_year, &tm.tm_mon, &tm.tm_mday,
+               &tm.tm_hour, &tm.tm_min, &tm.tm_sec) == 6) {
+        tm.tm_year -= 1900;
+        tm.tm_mon -= 1;
+        if (i18n_format_datetime(when, sizeof(when), &tm))
+            lv_label_set_text_fmt(objects.gen_time, T("Fecha y Hora: %s"), when);
+    }
 }
 
 static void load_general(const cJSON *g)
@@ -193,7 +199,7 @@ static void load_general(const cJSON *g)
             lv_obj_remove_state(s_cb[i], LV_STATE_CHECKED);
     }
     show_time(jtext(g, "TIEMPO"));
-    lv_label_set_text_fmt(objects.gen_info, "Memoria total: %d\nMemoria disponible: %d\nVersión: %s",
+    lv_label_set_text_fmt(objects.gen_info, T("Memoria total: %d\nMemoria disponible: %d\nVersión: %s"),
                           jnum(g, "TOTALMEM"), jnum(g, "FREEMEM"), jtext(g, "VERSION"));
 }
 
@@ -215,7 +221,7 @@ void panel_cfg_general_feed(const char *json, size_t len)
     const cJSON *lye = cJSON_GetObjectItemCaseSensitive(root, "getCantLi");
     if (cJSON_IsObject(lye)) {
         p.has_lye = true;
-        lv_label_set_text_fmt(objects.gen_lye, "%d líneas\n%d entradas",
+        lv_label_set_text_fmt(objects.gen_lye, T("%d líneas\n%d entradas"),
                               jnum(lye, "numLines"), jnum(lye, "numInputs"));
     }
 
@@ -226,13 +232,13 @@ void panel_cfg_general_feed(const char *json, size_t len)
         p.save_ticks = 0;
         lv_obj_remove_state(objects.gen_save, LV_STATE_DISABLED);
         if (strcmp(res->valuestring, "OK") == 0) {
-            set_status("Guardado");
+            set_status(T("Guardado"));
             cJSON_Delete(p.loaded);         /* releer lo que quedó en la central */
             p.loaded = NULL;
             p.ticks = 0;
             request();
         } else {
-            set_status("Error al guardar");
+            set_status(T("Error al guardar"));
         }
     }
     cJSON_Delete(root);

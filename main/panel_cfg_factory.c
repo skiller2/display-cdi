@@ -8,6 +8,7 @@
 #include "panel_cfg_factory.h"
 #include "panel_model.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS          200
 #define RESULT_TIMEOUT_MS  10000
@@ -82,7 +83,7 @@ static void fail(const char *text)
     set_status(text);
     set_visible(objects.fa_no, true);
     set_enabled(objects.fa_no, true);
-    lv_label_set_text(lv_obj_get_child(objects.fa_no, 0), "Cerrar");
+    lv_label_set_text(lv_obj_get_child(objects.fa_no, 0), T("Cerrar"));
 }
 
 static void close_panel(void)
@@ -99,24 +100,24 @@ static void timer_cb(lv_timer_t *t)
 
     switch (s_state) {
     case ST_SENDING:
-        if (elapsed >= RESULT_TIMEOUT_MS) fail("Sin respuesta: verificar la central");
+        if (elapsed >= RESULT_TIMEOUT_MS) fail(T("Sin respuesta: verificar la central"));
         break;
     case ST_WAIT_RESTART:
         if (lv_tick_elaps(last_rx) >= SILENCE_MS) {
             s_gone_rx = last_rx;
             enter(ST_WAIT_RETURN);
-            set_status("Central reiniciando...");
+            set_status(T("Central reiniciando..."));
         } else if (elapsed >= RESTART_TIMEOUT_MS) {
-            fail("OK recibido, pero no se detectó el reinicio");
+            fail(T("OK recibido, pero no se detectó el reinicio"));
         }
         break;
     case ST_WAIT_RETURN:
         if (last_rx != s_gone_rx) {
             enter(ST_DONE);
             show_view(false, false, true);
-            set_status("Central conectada");
+            set_status(T("Central conectada"));
         } else if (elapsed >= RETURN_TIMEOUT_MS) {
-            fail("La central no volvió: verificar");
+            fail(T("La central no volvió: verificar"));
         }
         break;
     case ST_DONE:
@@ -138,7 +139,7 @@ static void open_cb(lv_event_t *e)
     set_status("");
     set_enabled(objects.fa_no, true);
     set_enabled(objects.fa_yes, true);
-    lv_label_set_text(lv_obj_get_child(objects.fa_no, 0), "No");
+    lv_label_set_text(lv_obj_get_child(objects.fa_no, 0), T("No"));
     set_visible(objects.fa_panel, true);
 }
 
@@ -154,11 +155,11 @@ static void yes_cb(lv_event_t *e)
     if (s_state != ST_IDLE || lv_obj_has_state(objects.fa_yes, LV_STATE_DISABLED)) return;
     set_enabled(objects.fa_yes, false);
     if (!s_send(FACTORY_CMD)) {
-        fail("Error al enviar");
+        fail(T("Error al enviar"));
         return;
     }
     show_view(false, true, false);
-    set_status("Enviando...");
+    set_status(T("Enviando..."));
     enter(ST_SENDING);
     s_timer = lv_timer_create(timer_cb, PERIOD_MS, NULL);
 }
@@ -178,9 +179,9 @@ void panel_cfg_factory_feed(const char *json, size_t len)
     if (cJSON_IsString(res)) {
         if (strcmp(res->valuestring, "OK") == 0) {
             enter(ST_WAIT_RESTART);
-            set_status("Restaurando...");
+            set_status(T("Restaurando..."));
         } else {
-            fail("Error al restaurar");
+            fail(T("Error al restaurar"));
         }
     }
     cJSON_Delete(root);

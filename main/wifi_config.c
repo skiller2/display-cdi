@@ -17,62 +17,63 @@
 #include "esp_lv_adapter.h"
 #include "wifi_config.h"
 #include "ui/screens.h"
+#include "i18n.h"
 
 static lv_obj_t *status_label;
 /* Motivo de desconexión (wifi_err_reason_t) -> texto. Números fijos para no depender de la versión de IDF. */
 static const char *wifi_reason_str(int r)
 {
     switch (r) {
-    case 1:   return "No especificado";
-    case 2:   return "Autenticación expirada";
-    case 3:   return "Autenticación finalizada";
-    case 4:   return "Asociación expirada";
-    case 5:   return "Demasiadas estaciones";
-    case 6:   return "No autenticado";
-    case 7:   return "No asociado";
-    case 8:   return "Asociación finalizada";
-    case 9:   return "Asociación sin autenticar";
-    case 13:  return "IE inválido";
-    case 14:  return "Fallo de MIC";
-    case 15:  return "Clave incorrecta (timeout 4-way)";
-    case 16:  return "Timeout de clave de grupo";
-    case 17:  return "IE distinto en 4-way";
-    case 18:  return "Cifrado de grupo inválido";
-    case 19:  return "Cifrado pairwise inválido";
-    case 20:  return "AKMP inválido";
-    case 21:  return "Versión RSN no soportada";
-    case 22:  return "Capacidades RSN inválidas";
-    case 23:  return "Falló autenticación 802.1X";
-    case 24:  return "Cifrado rechazado";
-    case 25:  return "Par TDLS inalcanzable";
-    case 26:  return "TDLS no especificado";
-    case 27:  return "Desasociación pedida por SSP";
-    case 28:  return "Sin acuerdo de roaming SSP";
-    case 29:  return "Cifrado o AKM incorrecto";
-    case 30:  return "No autorizado en esta ubicación";
-    case 31:  return "Cambio de servicio impide TS";
-    case 32:  return "QoS no especificado";
-    case 33:  return "Ancho de banda insuficiente";
-    case 34:  return "Faltan ACK";
-    case 35:  return "TXOP excedido";
-    case 36:  return "Estación saliendo (el par dejó el BSS)";
-    case 37:  return "Fin de BA";
-    case 38:  return "BA desconocido";
-    case 39:  return "Timeout";
-    case 200: return "Timeout de beacon";
-    case 201: return "Red no encontrada";
-    case 202: return "Falló autenticación (¿clave incorrecta?)";
-    case 203: return "Falló asociación";
-    case 204: return "Timeout de handshake (¿clave incorrecta?)";
-    case 205: return "Falló la conexión";
-    case 206: return "Reinicio de TSF del AP";
-    case 207: return "Roaming";
-    case 208: return "Espera de reasociación muy larga";
-    case 209: return "Timeout de consulta SA";
-    case 210: return "Sin AP con seguridad compatible";
-    case 211: return "Modo de autenticación bajo el umbral";
-    case 212: return "Señal bajo el umbral";
-    default:  return "Desconocido";
+    case 1:   return T("No especificado");
+    case 2:   return T("Autenticación expirada");
+    case 3:   return T("Autenticación finalizada");
+    case 4:   return T("Asociación expirada");
+    case 5:   return T("Demasiadas estaciones");
+    case 6:   return T("No autenticado");
+    case 7:   return T("No asociado");
+    case 8:   return T("Asociación finalizada");
+    case 9:   return T("Asociación sin autenticar");
+    case 13:  return T("IE inválido");
+    case 14:  return T("Fallo de MIC");
+    case 15:  return T("Clave incorrecta (timeout 4-way)");
+    case 16:  return T("Timeout de clave de grupo");
+    case 17:  return T("IE distinto en 4-way");
+    case 18:  return T("Cifrado de grupo inválido");
+    case 19:  return T("Cifrado pairwise inválido");
+    case 20:  return T("AKMP inválido");
+    case 21:  return T("Versión RSN no soportada");
+    case 22:  return T("Capacidades RSN inválidas");
+    case 23:  return T("Falló autenticación 802.1X");
+    case 24:  return T("Cifrado rechazado");
+    case 25:  return T("Par TDLS inalcanzable");
+    case 26:  return T("TDLS no especificado");
+    case 27:  return T("Desasociación pedida por SSP");
+    case 28:  return T("Sin acuerdo de roaming SSP");
+    case 29:  return T("Cifrado o AKM incorrecto");
+    case 30:  return T("No autorizado en esta ubicación");
+    case 31:  return T("Cambio de servicio impide TS");
+    case 32:  return T("QoS no especificado");
+    case 33:  return T("Ancho de banda insuficiente");
+    case 34:  return T("Faltan ACK");
+    case 35:  return T("TXOP excedido");
+    case 36:  return T("Estación saliendo (el par dejó el BSS)");
+    case 37:  return T("Fin de BA");
+    case 38:  return T("BA desconocido");
+    case 39:  return T("Timeout");
+    case 200: return T("Timeout de beacon");
+    case 201: return T("Red no encontrada");
+    case 202: return T("Falló autenticación (¿clave incorrecta?)");
+    case 203: return T("Falló asociación");
+    case 204: return T("Timeout de handshake (¿clave incorrecta?)");
+    case 205: return T("Falló la conexión");
+    case 206: return T("Reinicio de TSF del AP");
+    case 207: return T("Roaming");
+    case 208: return T("Espera de reasociación muy larga");
+    case 209: return T("Timeout de consulta SA");
+    case 210: return T("Sin AP con seguridad compatible");
+    case 211: return T("Modo de autenticación bajo el umbral");
+    case 212: return T("Señal bajo el umbral");
+    default:  return T("Desconocido");
     }
 }
 
@@ -87,9 +88,9 @@ static void update_connect_btn(void)
     lv_obj_t *lbl = lv_obj_get_child(connect_btn, 0);
     if (!lbl) return;
     switch (wifi_state) {
-    case WIFI_ST_CONNECTING: lv_label_set_text(lbl, "Conectando..."); break;
-    case WIFI_ST_CONNECTED:  lv_label_set_text(lbl, "Desconectar"); break;
-    default:                 lv_label_set_text(lbl, "Conectar"); break;
+    case WIFI_ST_CONNECTING: lv_label_set_text(lbl, T("Conectando...")); break;
+    case WIFI_ST_CONNECTED:  lv_label_set_text(lbl, T("Desconectar")); break;
+    default:                 lv_label_set_text(lbl, T("Conectar")); break;
     }
 }
 
@@ -124,7 +125,7 @@ static void wifi_event_handler(void *arg, esp_event_base_t event_base, int32_t e
             if (scan_pending)
                 scan_start();
             if (status_label)
-                lv_label_set_text_fmt(status_label, "Desconectado: %s (%d)",
+                lv_label_set_text_fmt(status_label, T("Desconectado: %s (%d)"),
                                       wifi_reason_str(d ? d->reason : -1), d ? d->reason : -1);
             esp_lv_adapter_unlock();
         }
@@ -133,7 +134,7 @@ static void wifi_event_handler(void *arg, esp_event_base_t event_base, int32_t e
     {
         ip_event_got_ip_t *ev = event_data;
         char buf[64];
-        snprintf(buf, sizeof(buf), "Conectado  IP: " IPSTR, IP2STR(&ev->ip_info.ip));
+        snprintf(buf, sizeof(buf), "%s" IPSTR, T("Conectado  IP: "), IP2STR(&ev->ip_info.ip));
         ESP_LOGI("WIFI", "Connected to WiFi, IP: " IPSTR, IP2STR(&ev->ip_info.ip));
         wifi_state = WIFI_ST_CONNECTED;
         if ((status_label || connect_btn) && esp_lv_adapter_lock(-1) == ESP_OK)
@@ -250,7 +251,7 @@ static void connect_cb(lv_event_t *e)
     wifi_state = (err == ESP_OK) ? WIFI_ST_CONNECTING : WIFI_ST_DISCONNECTED;
     update_connect_btn();
     if (err != ESP_OK && status_label)
-        lv_label_set_text_fmt(status_label, "Error: %s", esp_err_to_name(err));
+        lv_label_set_text_fmt(status_label, T("Error: %s"), esp_err_to_name(err));
 }
 
 static void forget_cb(lv_event_t *e);
@@ -267,7 +268,7 @@ static void connect_toggle_cb(lv_event_t *e)
         esp_wifi_disconnect();
         update_connect_btn();
         if (status_label)
-            lv_label_set_text(status_label, "Conexión cancelada");
+            lv_label_set_text(status_label, T("Conexión cancelada"));
         break;
     default:
         if (kb)
@@ -313,7 +314,7 @@ static void forget_cb(lv_event_t *e)
     if (pass_ta)
         lv_textarea_set_text(pass_ta, "");
     if (status_label)
-        lv_label_set_text(status_label, "Red olvidada");
+        lv_label_set_text(status_label, T("Red olvidada"));
 }
 
 static void ssid_select_cb(lv_event_t *e)
@@ -346,7 +347,7 @@ static void scan_ui_busy(bool on, const char *txt)
     }
     /* Texto dentro del botón: estado del scan o "Escanear" en reposo */
     if (scan_lbl)
-        lv_label_set_text(scan_lbl, on ? (txt ? txt : "Buscando redes...") : "Escanear");
+        lv_label_set_text(scan_lbl, on ? (txt ? txt : T("Buscando redes...")) : T("Escanear"));
     if (scan_btn) {
         /* Ícono refresh (hijo 0) se oculta mientras gira el spinner */
         lv_obj_t *icon = lv_obj_get_child(scan_btn, 0);
@@ -372,7 +373,7 @@ static void scan_start(void)
         /* Conectando: el driver no deja escanear. Se reintenta al terminar la conexión. */
         ESP_LOGI("WIFI", "scan diferido: conectando");
         scan_pending = true;
-        scan_ui_busy(true, "Esperando conexión...");
+        scan_ui_busy(true, T("Esperando conexión..."));
         return;
     }
     if (err != ESP_OK)
@@ -380,11 +381,11 @@ static void scan_start(void)
         ESP_LOGE("WIFI", "scan failed: %s", esp_err_to_name(err));
         scan_ui_busy(false, NULL);
         if (status_label)
-            lv_label_set_text_fmt(status_label, "Error de escaneo: %s", esp_err_to_name(err));
+            lv_label_set_text_fmt(status_label, T("Error de escaneo: %s"), esp_err_to_name(err));
         return;
     }
     scanning = true;
-    scan_ui_busy(true, "Buscando redes...");
+    scan_ui_busy(true, T("Buscando redes..."));
 }
 
 static void scan_cb(lv_event_t *e)
@@ -416,7 +417,7 @@ static void list_rebuild(void)
     {
         strlcpy(cur, (const char *)ap.ssid, sizeof(cur));
         char buf[64];
-        snprintf(buf, sizeof(buf), "%s  (Conectado, RSSI %d)", cur, ap.rssi);
+        snprintf(buf, sizeof(buf), T("%s  (Conectado, RSSI %d)"), cur, ap.rssi);
         lv_obj_t *btn = lv_list_add_button(ssid_list, LV_SYMBOL_WIFI, buf);
         lv_obj_set_style_text_color(btn, WIFI_BLUE, 0);
         lv_obj_set_style_bg_color(btn, lv_color_hex(0xe3f0ff), 0);
@@ -436,7 +437,7 @@ static void list_rebuild(void)
         shown++;
     }
     if (scan_cache_valid && shown == 0 && !cur[0])
-        lv_list_add_text(ssid_list, "No se encontraron redes");
+        lv_list_add_text(ssid_list, T("No se encontraron redes"));
 }
 
 /* Tarea de eventos: guarda resultados y redibuja la lista con lock LVGL. */
@@ -491,7 +492,7 @@ static void wifi_screen_loaded_cb(lv_event_t *e)
             esp_netif_get_ip_info(sta, &ip) == ESP_OK && ip.ip.addr != 0)
         {
             char buf[48];
-            snprintf(buf, sizeof(buf), "Conectado  IP: " IPSTR, IP2STR(&ip.ip));
+            snprintf(buf, sizeof(buf), "%s" IPSTR, T("Conectado  IP: "), IP2STR(&ip.ip));
             lv_label_set_text(status_label, buf);
         }
     }
@@ -604,7 +605,7 @@ void wifi_config_bind_eez(void)
     if (scan_spinner)   /* arco negro: se ve sobre el botón claro */
         lv_obj_set_style_arc_color(scan_spinner, lv_color_black(), LV_PART_INDICATOR);
     if (scan_lbl)
-        lv_label_set_text(scan_lbl, "Escanear");
+        lv_label_set_text(scan_lbl, T("Escanear"));
     if (scan_btn)
     {
         lv_obj_add_event_cb(scan_btn, scan_cb, LV_EVENT_CLICKED, NULL);

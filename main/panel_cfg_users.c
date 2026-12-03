@@ -8,6 +8,7 @@
 #include "panel_cfg_users.h"
 #include "panel_model.h"
 #include "screens.h"
+#include "i18n.h"
 
 #define PERIOD_MS     400
 #define LOAD_TIMEOUT  8      /* periodos sin datos -> reintentar */
@@ -150,10 +151,10 @@ static void show_user(void)
     const cJSON *u = current();
     p.showing = true;
     if (u)
-        lv_label_set_text_fmt(objects.us_title, "Usuario %d  (%d de %d)",
+        lv_label_set_text_fmt(objects.us_title, T("Usuario %d  (%d de %d)"),
                               jnum(u, "id"), p.idx + 1, cJSON_GetArraySize(p.edit));
     else
-        lv_label_set_text(objects.us_title, p.loaded ? "Sin usuarios" : "-");
+        lv_label_set_text(objects.us_title, p.loaded ? T("Sin usuarios") : "-");
     lv_textarea_set_text(objects.us_name, jtext(u, "username"));
     lv_dropdown_set_selected(objects.us_level, jnum(u, "levelAccess") == LEVEL_ADMIN ? 1 : 0);
     lv_textarea_set_text(objects.us_code, jtext(u, "code"));
@@ -217,7 +218,7 @@ static void add_cb(lv_event_t *e)
     (void)e;
     if (!p.loaded || p.save_ticks) return;
     if (cJSON_GetArraySize(p.edit) >= PANEL_MAX_USERS) {
-        set_status("No entran más usuarios");
+        set_status(T("No entran más usuarios"));
         return;
     }
     int id = 0;
@@ -226,7 +227,7 @@ static void add_cb(lv_event_t *e)
         if (jnum(u, "id") > id) id = jnum(u, "id");
     cJSON_AddItemToArray(p.edit, new_user(id + 1, "", 1, ""));
     p.idx = cJSON_GetArraySize(p.edit) - 1;
-    set_status("Completar nombre y código");
+    set_status(T("Completar nombre y código"));
     hide_keyboard();
     show_user();
 }
@@ -238,7 +239,7 @@ static void del_cb(lv_event_t *e)
     if (!p.loaded || p.save_ticks || count <= 1) return;
     cJSON_DeleteItemFromArray(p.edit, p.idx);
     if (p.idx >= count - 1) p.idx = count - 2;
-    set_status("Eliminado (falta Guardar)");
+    set_status(T("Eliminado (falta Guardar)"));
     hide_keyboard();
     show_user();
 }
@@ -253,18 +254,18 @@ static const char *validate(void)
         const cJSON *u = cJSON_GetArrayItem(p.edit, i);
         const char *name = jtext(u, "username"), *code = jtext(u, "code");
         const char *error = NULL;
-        if (!name[0] || !code[0])               error = "Falta nombre o código";
-        else if (strlen(name) > NAME_MAX_LEN)   error = "Nombre demasiado largo";
+        if (!name[0] || !code[0])               error = T("Falta nombre o código");
+        else if (strlen(name) > NAME_MAX_LEN)   error = T("Nombre demasiado largo");
         else if (strlen(code) > CODE_MAX_LEN ||
                  strspn(code, "0123456789") != strlen(code))
-            error = "Código: solo números, hasta 11";
+            error = T("Código: solo números, hasta 11");
         if (error) {
             p.idx = i;
             return error;
         }
         if (jnum(u, "levelAccess") == LEVEL_ADMIN) admin = true;
     }
-    return admin ? NULL : "Falta un usuario nivel 2";
+    return admin ? NULL : T("Falta un usuario nivel 2");
 }
 
 static void save_failed(const char *why)
@@ -297,7 +298,7 @@ static void save_cb(lv_event_t *e)
     hide_keyboard();
 
     if (cJSON_Compare(p.loaded, p.edit, true)) {
-        set_status("Sin cambios");
+        set_status(T("Sin cambios"));
         return;
     }
     const char *error = validate();
@@ -308,13 +309,13 @@ static void save_cb(lv_event_t *e)
     }
     char msg[USR_B64_MAX + 64];
     if (!build_msg(msg, sizeof(msg))) {
-        set_status("Lista muy larga: acortar o eliminar");
+        set_status(T("Lista muy larga: acortar o eliminar"));
     } else if (s_send(msg)) {
         p.save_ticks = SAVE_TIMEOUT;
         update_enabled();
-        set_status("Guardando...");
+        set_status(T("Guardando..."));
     } else {
-        set_status("Error al enviar");
+        set_status(T("Error al enviar"));
     }
 }
 
@@ -330,9 +331,9 @@ static void drop_data(void)
 static void timer_cb(lv_timer_t *t)
 {
     (void)t;
-    if (p.save_ticks && --p.save_ticks == 0) save_failed("Sin respuesta al guardar");
+    if (p.save_ticks && --p.save_ticks == 0) save_failed(T("Sin respuesta al guardar"));
     if (++p.ticks % LOAD_TIMEOUT == 0 && !p.loaded) {
-        set_status("Sin datos de la central, reintentando...");
+        set_status(T("Sin datos de la central, reintentando..."));
         request();
     }
 }
@@ -359,7 +360,7 @@ static void open_cb(lv_event_t *e)
     show_user();
     hide_keyboard();
     lv_obj_scroll_to_y(objects.us_form, 0, LV_ANIM_OFF);
-    set_status("Cargando...");
+    set_status(T("Cargando..."));
     p.timer = lv_timer_create(timer_cb, PERIOD_MS, NULL);
     request();
 }
@@ -379,17 +380,17 @@ void panel_cfg_users_feed(const char *json, size_t len)
             show_user();
             set_status("");
         } else {
-            set_status("Lista de usuarios inválida");
+            set_status(T("Lista de usuarios inválida"));
         }
     }
 
     const cJSON *res = cJSON_GetObjectItemCaseSensitive(root, "RESULT");
     if (cJSON_IsString(res) && p.save_ticks) {
         if (strcmp(res->valuestring, "OK") != 0) {
-            save_failed("Error al guardar");
+            save_failed(T("Error al guardar"));
         } else {
             p.save_ticks = 0;
-            set_status("Guardado");
+            set_status(T("Guardado"));
             drop_data();            /* releer lo que quedo en la central */
             update_enabled();
             p.ticks = 0;

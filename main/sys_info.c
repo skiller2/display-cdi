@@ -22,6 +22,7 @@
 #include "sys_info.h"
 
 #include "ui/screens.h"
+#include "i18n.h"
 
 // ---- Configuracion (defines) ----
 
@@ -201,7 +202,7 @@ static const char *module_text(const cJSON *st, const char *key)
 {
     if (!jhas(st, key)) return "-";
     int v = (int)jval(st, key);
-    return v < 0 ? "--" : v == 0 ? "FALLA" : "OK";   // -1 = no instalado
+    return v < 0 ? "--" : v == 0 ? T("FALLA") : "OK";   // -1 = no instalado
 }
 
 void sys_info_feed(const char *json, size_t len)
@@ -216,8 +217,8 @@ void sys_info_feed(const char *json, size_t len)
 
     const cJSON *install = jobj(root, "install");
     NEW_LINE();
-    if (jstr(install, "name")) put(&l, "Instalación: %s", jstr(install, "name"));
-    show(objects.ci_install, &l, "Instalación: -");
+    if (jstr(install, "name")) put(&l, T("Instalación: %s"), jstr(install, "name"));
+    show(objects.ci_install, &l, T("Instalación: -"));
 
     const cJSON *chip = jobj(root, "chip");
     NEW_LINE();
@@ -271,11 +272,11 @@ void sys_info_feed(const char *json, size_t len)
 
     const cJSON *ap = jobj(root, "wifi_ap");
     NEW_LINE();
-    if (jstr(root, "wifi_sta")) put(&l, "Red: %s", jstr(root, "wifi_sta"));
+    if (jstr(root, "wifi_sta")) put(&l, T("Red: %s"), jstr(root, "wifi_sta"));
     if (jstr(ap, "ssid"))
         put(&l, "%sAP: %s%s", l.used ? "  " : "", jstr(ap, "ssid"),
             cJSON_IsFalse(jobj(ap, "enabled")) ? " (off)" : "");
-    show(objects.ci_wifi, &l, "Red / AP: -");
+    show(objects.ci_wifi, &l, T("Red / AP: -"));
 
     char when[32];
     central_time_text(when, sizeof(when), root);
@@ -290,24 +291,24 @@ void sys_info_feed(const char *json, size_t len)
 
     const cJSON *st = jobj(root, "status");
     NEW_LINE();
-    if (jhas(st, "battery")) put(&l, "Batería %d%%", (int)jval(st, "battery"));
+    if (jhas(st, "battery")) put(&l, T("Batería %d%%"), (int)jval(st, "battery"));
     if (cJSON_IsBool(jobj(st, "power")))
-        put(&l, "%sAlimentación %s", l.used ? "  " : "", cJSON_IsTrue(jobj(st, "power")) ? "OK" : "FALLA");
+        put(&l, T("%sAlimentación %s"), l.used ? "  " : "", cJSON_IsTrue(jobj(st, "power")) ? "OK" : T("FALLA"));
     if (cJSON_IsBool(jobj(st, "network")))
-        put(&l, "%sRed %s", l.used ? "  " : "", cJSON_IsTrue(jobj(st, "network")) ? "OK" : "FALLA");
+        put(&l, T("%sRed %s"), l.used ? "  " : "", cJSON_IsTrue(jobj(st, "network")) ? "OK" : T("FALLA"));
     if (jhas(st, "cfg_version")) put(&l, "%sCfg %d", l.used ? "  " : "", (int)jval(st, "cfg_version"));
-    show(objects.ci_status, &l, "Estado: -");
+    show(objects.ci_status, &l, T("Estado: -"));
 
     const cJSON *mods = jobj(st, "modules");
     NEW_LINE();
     if (mods)
-        put(&l, "Módulos: I1 %s  I2 %s  O1 %s  O2 %s", module_text(mods, "I1"), module_text(mods, "I2"),
+        put(&l, T("Módulos: I1 %s  I2 %s  O1 %s  O2 %s"), module_text(mods, "I1"), module_text(mods, "I2"),
             module_text(mods, "O1"), module_text(mods, "O2"));
-    show(objects.ci_modules, &l, "Módulos: -");
+    show(objects.ci_modules, &l, T("Módulos: -"));
 
     NEW_LINE();
-    if (jhas(root, "logs")) put(&l, "Reportes guardados: %d", (int)jval(root, "logs"));
-    show(objects.ci_logs, &l, "Reportes guardados: -");
+    if (jhas(root, "logs")) put(&l, T("Reportes guardados: %d"), (int)jval(root, "logs"));
+    show(objects.ci_logs, &l, T("Reportes guardados: -"));
 #undef NEW_LINE
 
     s_central_rx = lv_tick_get();
@@ -319,7 +320,7 @@ static void central_poll(void)
 {
     if (lv_screen_active() != objects.sys_info || !s_send) return;
     if (s_central_rx && lv_tick_elaps(s_central_rx) > CENTRAL_STALE_MS)
-        lv_label_set_text(objects.ci_chip, "Chip: sin datos de la central");
+        lv_label_set_text(objects.ci_chip, T("Chip: sin datos de la central"));
     if (!s_central_asked || lv_tick_elaps(s_central_asked) >= CENTRAL_POLL_MS) {
         s_send("{\"cmdGetData\":\"SSI_GETINFOSYS\"}");
         s_central_asked = lv_tick_get();
@@ -507,7 +508,7 @@ void sys_info_start(panel_cfg_send_t send)
         temperature_sensor_enable(s_temp) != ESP_OK) {
         s_temp = NULL;
     }
-    lv_label_set_text(objects.ci_chip, "Chip: cargando...");
+    lv_label_set_text(objects.ci_chip, T("Chip: cargando..."));
     // Primera lectura manual; el timer recien dispara despues de 1 s.
     sys_info_timer_cb(NULL);
     lv_timer_create(sys_info_timer_cb, 1000, NULL);
