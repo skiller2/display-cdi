@@ -321,7 +321,21 @@ static void on_frame_payload(const char *json, size_t len)
     panel_cfg_network_feed(json, len);
     panel_cfg_factory_feed(json, len);
     panel_cfg_reports_feed(json, len);
+    sys_info_feed(json, len);
+
+    /* Informacion de la central: se muestra en Sistema, no en Logs */
+    if (strstr(json, "\"uptime_s\"")) {
+        panel_model_feed(json, len, lv_tick_get());
+        return;
+    }
     panel_cfg_devices_feed(json, len);
+
+    /* La central responde {"RESULT":"OK"} a CADA comando, tambien al pedido de hora
+     * (1 por segundo): cuenta como trama viva pero no se muestra en Logs. Un ERROR si. */
+    if (len < 40 && strstr(json, "\"RESULT\"") && strstr(json, "\"OK\"")) {
+        panel_model_feed(json, len, lv_tick_get());
+        return;
+    }
 
     /* Reportes: tramas largas, no van a la pantalla Logs */
     if (strstr(json, "\"REPORTES\"")) {
@@ -639,7 +653,6 @@ void app_main(void)
     {
         ui_init();
         lv_timer_create(eez_ui_tick_cb, 33, NULL);
-        sys_info_start();
         wifi_config_bind_eez();
 
         /* Logs por UART en el contenedor "lista_logs" diseñado en EEZ */
@@ -659,6 +672,7 @@ void app_main(void)
         lv_obj_add_event_cb(objects.cfg_sysinfo, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_SYS_INFO);
         lv_obj_add_event_cb(objects.cfg_logs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_LOGS);
         panel_cfg_general_init(uart_send_json);
+        sys_info_start(uart_send_json);
         panel_cfg_lines_init(uart_send_json);
         panel_cfg_list_init(uart_send_json);
         panel_cfg_users_init(uart_send_json);

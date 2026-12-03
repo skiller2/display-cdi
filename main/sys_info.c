@@ -1,8 +1,10 @@
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
+#include "cJSON.h"
 #include "driver/temperature_sensor.h"
 #include "esp_app_desc.h"
 #include "esp_chip_info.h"
@@ -113,6 +115,216 @@ static unsigned long idle_pct(const char *stats, const char *name)
     return 100;
 }
 #endif
+
+// ---- Informacion de la CENTRAL (recuadro "CENTRAL") ----
+//
+// El display la pide con {"cmdGetData":"SSI_GETINFOSYS"} mientras esta abierta
+// la pantalla Sistema, y la central responde el JSON de createJsonInfoSys.
+// Una clave que no llegue se muestra como "-".
+
+#define CENTRAL_POLL_MS   3000    // cada cuanto se pide (el JSON son ~700 B a 9600 baudios)
+#define CENTRAL_STALE_MS  10000   // sin respuesta: se avisa
+
+static panel_cfg_send_t s_send;
+static uint32_t s_central_asked;  // tick del ultimo pedido
+static uint32_t s_central_rx;     // tick de la ultima respuesta (0 = ninguna)
+
+static const cJSON *jobj(const cJSON *o, const char *key)
+{
+    return cJSON_GetObjectItemCaseSensitive(o, key);
+}
+
+// Texto de una clave, o NULL si falta
+static const char *jstr(const cJSON *o, const char *key)
+{
+    const cJSON *v = jobj(o, key);
+    return cJSON_IsString(v) && v->valuestring && v->valuestring[0] ? v->valuestring : NULL;
+}
+
+static bool jhas(const cJSON *o, const char *key)
+{
+    return cJSON_IsNumber(jobj(o, key));
+}
+
+static double jval(const cJSON *o, const char *key)
+{
+    const cJSON *v = jobj(o, key);
+    return cJSON_IsNumber(v) ? v->valuedouble : 0;
+}
+
+// Texto armado por partes: solo se agrega lo que llego.
+typedef struct { char *buf; size_t len, used; } line_t;
+
+static void put(line_t *l, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+static void put(line_t *l, const char *fmt, ...)
+{
+    if (l->used >= l->len) return;
+    va_list ap;
+    va_start(ap, fmt);
+    int n = vsnprintf(l->buf + l->used, l->len - l->used, fmt, ap);
+    va_end(ap);
+    if (n > 0) l->used += (size_t)n;
+}
+
+// Agrega "  etiqueta: bytes" si la clave existe
+static void put_bytes(line_t *l, const cJSON *o, const char *key, const char *label)
+{
+    if (!jhas(o, key)) return;
+    char t[24];
+    format_bytes(t, sizeof(t), (uint32_t)jval(o, key));
+    put(l, "%s%s: %s", l->used ? "  " : "", label, t);
+}
+
+// Escribe la fila; si no quedo nada, "etiqueta: -"
+static void show(lv_obj_t *label, line_t *l, const char *empty)
+{
+    lv_label_set_text(label, l->used ? l->buf : empty);
+}
+
+// Marca de tiempo (texto numerico) de la central -> fecha local. Otro texto se muestra tal cual.
+static void central_time_text(char *out, size_t len, const cJSON *root)
+{
+    const char *txt = jstr(root, "system_time");
+    if (!txt) {
+        snprintf(out, len, "-");
+    } else if (txt[0] >= '0' && txt[0] <= '9') {
+        time_t secs = (time_t)strtoll(txt, NULL, 10);
+        struct tm tm;
+        if (!localtime_r(&secs, &tm) || !strftime(out, len, "%Y-%m-%d %H:%M:%S", &tm))
+            snprintf(out, len, "-");
+    } else {
+        snprintf(out, len, "%s", txt);
+    }
+}
+
+static const char *module_text(const cJSON *st, const char *key)
+{
+    if (!jhas(st, key)) return "-";
+    int v = (int)jval(st, key);
+    return v < 0 ? "--" : v == 0 ? "FALLA" : "OK";   // -1 = no instalado
+}
+
+void sys_info_feed(const char *json, size_t len)
+{
+    if (!strstr(json, "\"uptime_s\"") && !strstr(json, "\"firmware\"")) return;
+    cJSON *root = cJSON_ParseWithLength(json, len);
+    if (!root) return;
+
+    char text[192];
+    line_t l = { text, sizeof(text), 0 };
+#define NEW_LINE() (l.used = 0, text[0] = '\0')
+
+    const cJSON *install = jobj(root, "install");
+    NEW_LINE();
+    if (jstr(install, "name")) put(&l, "Instalacion: %s", jstr(install, "name"));
+    show(objects.ci_install, &l, "Instalacion: -");
+
+    const cJSON *chip = jobj(root, "chip");
+    NEW_LINE();
+    if (jstr(chip, "name")) put(&l, "Chip: %s", jstr(chip, "name"));
+    if (jhas(chip, "cores")) put(&l, " cores=%d", (int)jval(chip, "cores"));
+    if (jhas(chip, "revision")) put(&l, " rev=%d", (int)jval(chip, "revision"));
+    if (jhas(chip, "cpu_mhz")) put(&l, "  CPU %d MHz", (int)jval(chip, "cpu_mhz"));
+    if (jstr(chip, "idf_version")) put(&l, "  IDF %s", jstr(chip, "idf_version"));
+    show(objects.ci_chip, &l, "Chip: -");
+
+    const cJSON *fw = jobj(root, "firmware");
+    NEW_LINE();
+    if (jstr(fw, "name") || jstr(fw, "version")) {
+        put(&l, "Firmware:");
+        if (jstr(fw, "name")) put(&l, " %s", jstr(fw, "name"));
+        if (jstr(fw, "version")) put(&l, " %s", jstr(fw, "version"));
+        if (jstr(fw, "date") && jstr(fw, "time")) put(&l, "  (%s %s)", jstr(fw, "date"), jstr(fw, "time"));
+    }
+    show(objects.ci_fw, &l, "Firmware: -");
+
+    NEW_LINE();
+    if (jhas(root, "uptime_s")) {
+        uint32_t up = (uint32_t)jval(root, "uptime_s");
+        put(&l, "Uptime: %02u:%02u:%02u", (unsigned)(up / 3600), (unsigned)((up / 60) % 60), (unsigned)(up % 60));
+        if (up >= 86400) put(&l, "  (%u d)", (unsigned)(up / 86400));
+    }
+    show(objects.ci_uptime, &l, "Uptime: -");
+
+    NEW_LINE();
+    if (jstr(root, "reset_reason")) put(&l, "Reset reason: %s", jstr(root, "reset_reason"));
+    show(objects.ci_reset, &l, "Reset reason: -");
+
+    const cJSON *heap = jobj(root, "heap");
+    NEW_LINE();
+    put_bytes(&l, heap, "free", "Heap free");
+    put_bytes(&l, heap, "used", "used");
+    put_bytes(&l, heap, "min", "min");
+    put_bytes(&l, heap, "largest_block", "largest blk");
+    show(objects.ci_heap, &l, "Heap: -");
+
+    const cJSON *mem = jobj(root, "memory");
+    NEW_LINE();
+    put_bytes(&l, mem, "internal_free", "Internal free");
+    put_bytes(&l, mem, "psram_free", "PSRAM free");
+    show(objects.ci_mem, &l, "Internal / PSRAM: -");
+
+    NEW_LINE();
+    if (jstr(root, "wifi_ip")) put(&l, "WiFi IP: %s", jstr(root, "wifi_ip"));
+    if (jstr(root, "mac")) put(&l, "%sMAC: %s", l.used ? "  " : "", jstr(root, "mac"));
+    show(objects.ci_net, &l, "WiFi IP / MAC: -");
+
+    const cJSON *ap = jobj(root, "wifi_ap");
+    NEW_LINE();
+    if (jstr(root, "wifi_sta")) put(&l, "Red: %s", jstr(root, "wifi_sta"));
+    if (jstr(ap, "ssid"))
+        put(&l, "%sAP: %s%s", l.used ? "  " : "", jstr(ap, "ssid"),
+            cJSON_IsFalse(jobj(ap, "enabled")) ? " (off)" : "");
+    show(objects.ci_wifi, &l, "Red / AP: -");
+
+    char when[32];
+    central_time_text(when, sizeof(when), root);
+    snprintf(text, sizeof(text), "System time: %s", when);
+    lv_label_set_text(objects.ci_time, text);
+
+    const cJSON *cpu = jobj(root, "cpu_usage");
+    NEW_LINE();
+    if (jhas(cpu, "core0")) put(&l, "CPU util: core0 %d%%", (int)jval(cpu, "core0"));
+    if (jhas(cpu, "core1")) put(&l, " core1 %d%%", (int)jval(cpu, "core1"));
+    show(objects.ci_cpu, &l, "CPU util: -");
+
+    const cJSON *st = jobj(root, "status");
+    NEW_LINE();
+    if (jhas(st, "battery")) put(&l, "Bateria %d%%", (int)jval(st, "battery"));
+    if (cJSON_IsBool(jobj(st, "power")))
+        put(&l, "%sAlimentacion %s", l.used ? "  " : "", cJSON_IsTrue(jobj(st, "power")) ? "OK" : "FALLA");
+    if (cJSON_IsBool(jobj(st, "network")))
+        put(&l, "%sRed %s", l.used ? "  " : "", cJSON_IsTrue(jobj(st, "network")) ? "OK" : "FALLA");
+    if (jhas(st, "cfg_version")) put(&l, "%sCfg %d", l.used ? "  " : "", (int)jval(st, "cfg_version"));
+    show(objects.ci_status, &l, "Estado: -");
+
+    const cJSON *mods = jobj(st, "modules");
+    NEW_LINE();
+    if (mods)
+        put(&l, "Modulos: I1 %s  I2 %s  O1 %s  O2 %s", module_text(mods, "I1"), module_text(mods, "I2"),
+            module_text(mods, "O1"), module_text(mods, "O2"));
+    show(objects.ci_modules, &l, "Modulos: -");
+
+    NEW_LINE();
+    if (jhas(root, "logs")) put(&l, "Reportes guardados: %d", (int)jval(root, "logs"));
+    show(objects.ci_logs, &l, "Reportes guardados: -");
+#undef NEW_LINE
+
+    s_central_rx = lv_tick_get();
+    cJSON_Delete(root);
+}
+
+// Pide los datos de la central mientras la pantalla Sistema esta abierta
+static void central_poll(void)
+{
+    if (lv_screen_active() != objects.sys_info || !s_send) return;
+    if (s_central_rx && lv_tick_elaps(s_central_rx) > CENTRAL_STALE_MS)
+        lv_label_set_text(objects.ci_chip, "Chip: sin datos de la central");
+    if (!s_central_asked || lv_tick_elaps(s_central_asked) >= CENTRAL_POLL_MS) {
+        s_send("{\"cmdGetData\":\"SSI_GETINFOSYS\"}");
+        s_central_asked = lv_tick_get();
+    }
+}
 
 // Handle del sensor de temperatura interno. Se crea una vez en sys_info_start();
 // queda en NULL si el driver falla (el callback muestra "n/a").
@@ -279,19 +491,23 @@ static void sys_info_timer_cb(lv_timer_t *timer)
         }
         lv_label_set_text(objects.sys_time, line);
     }
+
+    central_poll();
 }
 
 // Inicializa el modulo: arranca el sensor de temperatura (una sola vez),
 // hace una primera actualizacion inmediata (para no mostrar los textos por
 // defecto de EEZ) y programa el refresco cada 1000 ms.
-void sys_info_start(void)
+void sys_info_start(panel_cfg_send_t send)
 {
+    s_send = send;
     // Rango de medicion -10..80 C.
     temperature_sensor_config_t cfg = TEMPERATURE_SENSOR_CONFIG_DEFAULT(-10, 80);
     if (temperature_sensor_install(&cfg, &s_temp) != ESP_OK ||
         temperature_sensor_enable(s_temp) != ESP_OK) {
         s_temp = NULL;
     }
+    lv_label_set_text(objects.ci_chip, "Chip: cargando...");
     // Primera lectura manual; el timer recien dispara despues de 1 s.
     sys_info_timer_cb(NULL);
     lv_timer_create(sys_info_timer_cb, 1000, NULL);

@@ -311,6 +311,22 @@ def msg_reports(restart: bool):
             "logsSentPart": -1 if start == 0 else len(reports) - start, "REPORTES": page}
 
 
+_BOOT = time.time()
+
+
+def msg_infosys():
+    """Igual que createJsonInfoSys de la central."""
+    return {
+        "chip": {"name": "ESP32-S3", "cores": 2, "revision": 2, "cpu_mhz": 240, "idf_version": "v5.5-sim"},
+        "firmware": {"name": "CentralCamiones", "version": "V.SIM", "date": "Nov 28 2026", "time": "12:00:00"},
+        "uptime_s": int(time.time() - _BOOT), "reset_reason": "Power-on",
+        "heap": {"free": 120000 - random.randint(0, 3000), "min": 98000, "largest_block": 64000},
+        "memory": {"internal_free": 120000, "psram_free": 7340032},
+        "mac": MAC.replace("-", ":"), "wifi_ip": "192.168.1.50",
+        "system_time": str(int(time.time())), "cpu_usage": {"core0": random.randint(5, 40), "core1": random.randint(0, 20)},
+    }
+
+
 # {"cmdGetData": SSI} -> respuesta (SSI_TIEMPO se atiende aparte: keepalive)
 GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_CONFIGLINEAS": msg_cfg_lines,
@@ -321,6 +337,7 @@ GET_DATA = {"SSI_CONFIGRAL": msg_cfg_general, "SSI_CANTLI": msg_lye,
             "SSI_CONFIGWIFI": lambda: {"MAC": MAC, "cfgWifi": cfg_wifi},
             "SSI_IZONES": lambda: {"MAC": MAC, "cfgZones": cfg_wzones},
             "SSI_IDEVICES": lambda: {"MAC": MAC, "cfgInalambricos": cfg_devices},
+            "SSI_GETINFOSYS": msg_infosys,
             "SSI_BARRAESTADOS": lambda: msg_barstatus(),
             "SSI_ESTADOLINEAS": lambda: msg_bars()}
 
@@ -406,6 +423,7 @@ class Link:
                             print("-- keepalive: pedido de hora recibido, NO se responde (pausado)")
                     else:
                         self.send(msg_time(self.time_offset), "TIEMPO (keepalive)", keepalive=True)
+                        self.send({"RESULT": "OK"}, "RESULT", keepalive=True)
                     if self.verbose:
                         print("> ", end="", flush=True)
                     continue
@@ -417,9 +435,11 @@ class Link:
                 ssi = obj.get("cmdGetData")
                 if ssi == "SSI_GETREPORTES" and not self.paused:
                     self.send(msg_reports(bool(obj.get("restart"))), "REPORTES")
+                    self.send({"RESULT": "OK"}, "RESULT", keepalive=True)
                 elif ssi is not None:
                     if ssi in GET_DATA and not self.paused:
                         self.send(GET_DATA[ssi](), ssi)
+                        self.send({"RESULT": "OK"}, "RESULT", keepalive=True)
                     else:
                         print("   -> sin respuesta", "(pausado)" if self.paused else "(SSI no simulado)")
                 elif "cfgGeneral" in obj:

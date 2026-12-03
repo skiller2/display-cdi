@@ -20,6 +20,7 @@ import queue
 import re
 import threading
 import time
+import urllib.parse
 import urllib.request
 
 import serial
@@ -52,8 +53,21 @@ COMMANDS = ("cmdACK", "cmdReset", "cmdTest", "cmdPair")
 REPORT_PAGE = 15
 REPORT_TIMEOUT_S = 20
 REPORT_KEYS = ("date", "type", "number", "status", "gps")
+# Info de la central: el SSID casi no cambia, se vuelve a pedir cada tanto
+INFO_WIFI_S = 60
+# El registro de bootloader guarda el codigo de esp_reset_reason()
+RESET_REASONS = {0: "Other", 1: "Power-on", 2: "External", 3: "Software", 4: "Panic", 5: "WDT int",
+                 6: "WDT task", 7: "WDT", 8: "Deep sleep", 9: "Brownout"}
 # Sin cambios se reenvia igual cada RESEND_S (por si el display se reinicio)
 RESEND_S = 30
+
+
+def prune(obj):
+    """Saca valores vacios (None, "" y diccionarios que quedan vacios)."""
+    if isinstance(obj, dict):
+        obj = {k: prune(v) for k, v in obj.items()}
+        return {k: v for k, v in obj.items() if v not in (None, "", {})}
+    return obj
 
 
 def hide_users(text):
@@ -77,11 +91,77 @@ class Bridge:
         self.reports = []             # lista completa, del mas nuevo al mas viejo
         self.report_pos = 0
         self.report_busy = False
+        self.info_busy = False
+        self.info_wifi, self.info_wifi_at = {}, None   # SSID y AP
+        self.info_logs = {}        # motivo de reinicio y cantidad de reportes
+        self.info_uptime = 0
 
     def send_frame(self, obj):
         frame = build_frame(obj)  # ValueError si supera 2048 B
         with self.lock:
             self.ser.write(frame)
+
+    def info_sys(self):
+        """La central no tiene ruta HTTP para SSI_GETINFOSYS: se arma con lo que si
+        publica la API. Chip, CPU y memoria detallada no estan: el display muestra "-"."""
+        general = self.http(SSI_URL["SSI_CONFIGRAL"]).get("cfgGeneral", {})
+        tiempo = self.http(SSI_URL["SSI_TIEMPO"])
+        bar = self.http(SSI_URL["SSI_BARRAESTADOS"]).get("barstatus", {})
+        info = {
+            "install": {"name": general.get("NAME")},
+            "firmware": {"version": general.get("VERSION")},
+            "uptime_s": general.get("UPTIME"),
+            "heap": {"free": general.get("FREERAM"), "used": general.get("USEDRAM")},
+            "mac": tiempo.get("MAC", "").replace("-", ":"),
+            "system_time": str(tiempo.get("TIMESTAMP", "")),
+            "status": {"battery": bar.get("BATERIA"), "power": bar.get("ALIMENTACION"),
+                       "network": bar.get("RED"), "cfg_version": bar.get("FIRMWARE"),
+                       "modules": {m: bar.get("MODULO_" + m) for m in ("I1", "I2", "O1", "O2")}},
+        }
+        host = urllib.parse.urlparse(self.base).hostname or ""
+        if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", host) and not host.startswith("127."):
+            info["wifi_ip"] = host
+        now = time.monotonic()
+        if self.info_wifi_at is None or now - self.info_wifi_at > INFO_WIFI_S:
+            wifi = self.http(SSI_URL["SSI_CONFIGWIFI"]).get("cfgWifi", {})
+            self.info_wifi = {"wifi_sta": wifi.get("SSID_STA"),
+                              "wifi_ap": {"ssid": wifi.get("SSID_AP"), "enabled": wifi.get("ENABLE_AP")}}
+            self.info_wifi_at = now
+        info.update(self.info_wifi)
+        info.update(self.info_logs)
+        return prune(info)
+
+    def fetch_info_logs(self):
+        """Motivo del ultimo reinicio y cantidad de reportes: salen de la lista de reportes
+        (~100 KB, tarda unos segundos), asi que se pide una vez y se guarda."""
+        data = self.http(SSI_URL["SSI_GETREPORTES"], timeout=REPORT_TIMEOUT_S)
+        boots = [r for r in data.get("REPORTES", []) if r.get("type") == 5 or r.get("number") == 255]
+        info = {"logs": data.get("totalLogs")}
+        if boots:
+            last = max(boots, key=lambda r: int(r["date"]))
+            info["reset_reason"] = RESET_REASONS.get(last.get("status"), "Other")
+        return prune(info)
+
+    def send_info(self, info):
+        self.send_frame(info)
+        print(f">> SSI_GETINFOSYS ({len(json.dumps(info, separators=(',', ':')))} B)"
+              + (f" {hide_users(json.dumps(info))}" if self.verbose else ""))
+
+    def info_worker(self):
+        """En otro hilo: son varios pedidos HTTP y no deben frenar el keepalive."""
+        try:
+            info = self.info_sys()
+            self.send_info(info)
+            uptime = info.get("uptime_s") or 0
+            rebooted = uptime < self.info_uptime        # reinicio: el motivo cambio
+            self.info_uptime = uptime
+            if rebooted or not self.info_logs:
+                self.info_logs = self.fetch_info_logs()
+                self.send_info(self.info_sys())
+        except Exception as e:      # cualquier falla se informa: si no, parece que no responde
+            print("!! SSI_GETINFOSYS:", type(e).__name__, e)
+        finally:
+            self.info_busy = False
 
     def report_page(self, restart):
         """En otro hilo: bajar la lista tarda y no debe frenar el keepalive."""
@@ -129,7 +209,11 @@ class Bridge:
     def handle(self, obj):
         """Mensaje recibido del display."""
         ssi = obj.get("cmdGetData")
-        if ssi == "SSI_GETREPORTES":
+        if ssi == "SSI_GETINFOSYS":
+            if not self.info_busy:
+                self.info_busy = True
+                threading.Thread(target=self.info_worker, daemon=True).start()
+        elif ssi == "SSI_GETREPORTES":
             if not self.report_busy:
                 self.report_busy = True
                 threading.Thread(target=self.report_page, args=(bool(obj.get("restart")),),

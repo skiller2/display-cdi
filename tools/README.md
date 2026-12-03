@@ -13,6 +13,7 @@ python tools/serial_api.py COM5 http://192.168.1.50 --password CLAVE --poll 2 -v
 - `cmdACK` / `cmdReset` / `cmdTest` → `POST /api/cmd`.
 - `{"cmdSetData":{…}}` (Guardar en pantallas de configuración) → `POST /api/cmd`; devuelve `RESULT`. Requiere firmware de central con `cmdSetData`.
 - Estado, líneas y usuarios: consulta cada `--poll` s, envía si cambian (o cada 30 s).
+- `SSI_GETINFOSYS`: la central no tiene ruta HTTP para ese comando; el puente arma la información con la API (instalación, firmware, uptime, RAM, MAC, hora, WiFi, batería, módulos y, tras ~6 s, motivo de reinicio y cantidad de reportes) y la IP solo si la URL es una IP. Chip, CPU y memoria detallada no están disponibles y se ven como `-`.
 - Reportes: la API devuelve todo junto; el puente envía de a 15 por pedido, del más nuevo al más viejo.
 - `localhost` se usa como `127.0.0.1` (evita ~2 s extra por pedido en Windows).
 - `SSI_GETINFOSYS` no tiene URL en la central.
@@ -126,9 +127,11 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cmdGetData":"SSI_IZONES"}` / `SSI_IDEVICES` | `cfgZones` / `cfgInalambricos` |
 | `{"cfgZones"\|"cfgInalambricos":[…]}` | Aplica en memoria y responde `RESULT` |
 | `{"cmdPair":{}}` | Agrega un dispositivo sin registrar |
+| `{"cmdGetData":"SSI_GETINFOSYS"}` (la pantalla Sistema lo pide cada 3 s) | Información de la central (`chip`, `firmware`, `uptime_s`, `heap`…) |
 | `{"cfgFactory":{"MODE":"FULL"}}` | Vuelve los datos del simulador a los iniciales, responde `RESULT` y simula un reinicio (8 s sin responder) |
 | `{"cfgInputs"\|"cfgZonesRobo"\|"cfgOutputs":[…]}` | Aplica en memoria y responde `{"RESULT":"OK"}` |
 | `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |
+| (cada `cmdGetData`) | Además de los datos, `{"RESULT":"OK"}`, como la central actual |
 | `{"cmdGetData":"SSI_TIEMPO"}` | `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}` (sin log; con `v` muestra pedido y respuesta, 1 por segundo; ver `k`) |
 
 Los guardados llegan envueltos: `{"cmdSetData":{"cfgGeneral":{…}}}` (igual para las demás secciones).
