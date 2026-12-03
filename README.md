@@ -178,3 +178,72 @@ Usuarios por defecto del PIN: `1111` (nivel 1: Reset/Test) y `2222` (nivel 2: Co
 | `Could not open COMx` al flashear | cerrar monitores, reconectar USB, modo descarga (BOOT+RESET) |
 | El build sube LVGL a otra versión | no quitar `~9.3.0` de `main/idf_component.yml` |
 | `ESP_ERR_WIFI_NOT_INIT` | `wifi_init()` debe ir antes de inicializar el LCD (ya está así en `app_main`) |
+
+---
+
+## 8. Estado del plan
+
+### MVP
+Objetivo: display estable e instalable en campo, comunicado con la central por UART.
+
+**Hecho**
+- Pantalla Main: estado general, líneas y entradas
+- ACK, Reset y Test; Reset y Test piden PIN nivel 1, Config nivel 2
+- Pantallas de configuración: General, Líneas, Dispositivos, Usuarios, Red, Telegram, Reportes y Fábrica
+- Idiomas: español, inglés, portugués e italiano
+- WiFi del display y pantalla Sistema
+- Carga de datos al arrancar y al reconectar con la central (splash)
+- Tabla de particiones con dos slots para OTA
+
+**Falta**
+- Corrección de errores: armar lista de bugs priorizada y cerrar los críticos y mayores
+- Reacomodado de componentes en la UI: revisar pantalla por pantalla
+- Iconografía: definir el set de iconos y reemplazarlos
+- Test: checklist por pantalla, pruebas con central real y prueba de estabilidad de 72 h
+- Release: versionado, notas de versión y manual breve de instalación
+- Normativas (mercados: Europa y LATAM)
+  - Europa: marcado CE por Reglamento de Productos de Construcción, con organismo notificado
+    - EN 54-2 (control e indicación): niveles de acceso, prioridad de alarma, indicación de fallas y desconexiones
+    - EN 54-4 (alimentación), si el display tiene fuente propia
+    - EN 50130-4 (inmunidad EMC) y EN 55032 (emisiones)
+    - EN 62368-1 (seguridad eléctrica), Directiva RED (WiFi) y RoHS
+  - LATAM (prioridad: Argentina, Uruguay y Brasil); muchos aceptan EN 54 o NFPA 72 / UL 864
+    - Argentina: Res. 169/2018 (seguridad eléctrica), ENACOM (WiFi), IRAM
+    - Uruguay: Decreto 307/009 (seguridad eléctrica, LATU), URSEC (WiFi), Dirección Nacional de Bomberos
+    - Brasil: ABNT NBR 17240, ANATEL (WiFi), INMETRO
+  - Revisar la UI contra EN 54-2 antes de cerrar el reacomodado
+  - Ensayos de laboratorio, homologaciones de radio y documentación técnica
+
+### COMPLETA
+Objetivo: display como único equipo conectado a Internet; la central queda solo con UART.
+
+**Hecho**
+- Tabla de particiones lista para OTA
+
+**Falta**
+1. Gateway WebSocket
+   - Cliente WS al servidor actual (`cdi.efaisa.com.ar`), igual al que hoy usa la central
+   - Comandos remotos (`getStatus`, `getReports`, `set`, ACK, Test, Reset, Pair) reenviados a la central por UART
+2. Telegram desde el display
+   - La central avisa los eventos por UART y el display envía el mensaje
+3. Cloud desde el display
+   - Envío de estado y reportes que hoy hace la central por HTTP POST
+   - Enlace a la cuenta con QR
+4. OTA
+   - Del display, por WS
+   - De la central, a través del display por UART
+5. Cola offline: guardar eventos sin Internet y enviarlos al volver
+6. Cambios en la central
+   - Protocolo UART nuevo: notificaciones, comandos remotos y OTA
+   - Modo configurable: Internet propio o vía display
+   - UART a mayor velocidad (a 9600 baudios, una OTA de la central tarda unos 30 min)
+7. Normativas adicionales
+   - EN 54-21 (transmisión de alarmas y fallas), al pasar el display a ser gateway
+   - EN 18031 (ciberseguridad, RED artículo 3.3) para Europa
+
+**Por definir**
+- Con qué identidad se conecta el display al servidor: MAC de la central o propia
+- Quién arma el texto de los mensajes de Telegram: la central o el display
+- Dónde se guarda el token de Telegram
+- Si alcanza la memoria del display para TLS, WS, HTTPS y la UI juntos (medirlo antes de empezar)
+- Laboratorio y organismo notificado para certificar; confirmar requisitos de Argentina, Uruguay y Brasil
