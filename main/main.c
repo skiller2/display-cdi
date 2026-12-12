@@ -291,6 +291,15 @@ static void time_restore_from_nvs(void)
     ESP_LOGI("TIME", "hora restaurada desde NVS (aproximada)");
 }
 
+static time_t  s_time_expected;    /* hora mandada a la central desde General */
+static int64_t s_time_expected_s;  /* esp_timer (s) en que se mando */
+
+static void time_expect(time_t when)
+{
+    s_time_expected   = when;
+    s_time_expected_s = esp_timer_get_time() / 1000000;
+}
+
 /* Controla "TIMESTAMP" (epoch, segundos) de la central contra la hora del display.
  * - Primera respuesta tras el arranque, y luego cada TIME_RESYNC_PERIOD_S: pone el
  *   reloj en hora con la central (se limpia la falla) y la guarda en NVS.
@@ -324,6 +333,14 @@ static void check_time_diff(const char *json)
 
     long long diff = ts - (long long)time(NULL);
     bool fault = diff > TIME_DIFF_MAX_S || diff < -TIME_DIFF_MAX_S;
+    /* La central tomo la hora editada en General: resincronizar en la proxima trama.
+     * Si la rechazo, su hora no cambia y aca no pasa nada. */
+    if (fault && s_time_expected && up_s - s_time_expected_s < 30 &&
+        ts >= s_time_expected && ts < s_time_expected + 30) {
+        s_time_expected = 0;
+        s_time_synced = false;
+        return;
+    }
     if (fault != panel_model_get()->time_fault) {
         /* El formato de ESP_LOGx debe ser literal: no se puede elegir con "?:" */
         if (fault) ESP_LOGW("TIME", "falla de hora: central %+lld s respecto del display", diff);
@@ -704,7 +721,7 @@ void app_main(void)
         lv_obj_add_event_cb(objects.cfg_wifi, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_WIFI);
         lv_obj_add_event_cb(objects.cfg_sysinfo, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_SYS_INFO);
         lv_obj_add_event_cb(objects.cfg_logs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_LOGS);
-        panel_cfg_general_init(uart_send_json);
+        panel_cfg_general_init(uart_send_json, time_expect);
         sys_info_start(uart_send_json);
         panel_cfg_lines_init(uart_send_json);
         panel_cfg_list_init(uart_send_json);

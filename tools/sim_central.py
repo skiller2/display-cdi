@@ -28,7 +28,6 @@ import struct
 import sys
 import threading
 import time
-from datetime import datetime, timedelta, timezone
 
 try:
     import serial
@@ -134,14 +133,13 @@ def msg_bars():
 def msg_time(offset: int = 0):
     """Respuesta a {"cmdGetData":"SSI_TIEMPO"} (igual que createJsonTime de la central)."""
     now = int(time.time()) + offset
-    # Formato real de la central: ISO 8601 con zona fija -03:00; TIMESTAMP en UTC
-    tz = timezone(timedelta(hours=-3))
-    return {"TIEMPO": datetime.fromtimestamp(now, tz).isoformat(timespec="seconds"),
-            "MAC": MAC, "TIMESTAMP": now}
+    # Formato real de la central: epoch en segundos
+    return {"TIEMPO": now, "MAC": MAC, "TIMESTAMP": now}
 
 
 def msg_cfg_general():
-    return {"MAC": MAC, "cfgGeneral": dict(cfg_general, TIEMPO=msg_time()["TIEMPO"])}
+    now = msg_time()["TIEMPO"]
+    return {"MAC": MAC, "cfgGeneral": dict(cfg_general, **{"TIEMPO": now, "DATE-TIME": now})}
 
 
 def msg_lye():
@@ -444,6 +442,9 @@ class Link:
                         print("   -> sin respuesta", "(pausado)" if self.paused else "(SSI no simulado)")
                 elif "cfgGeneral" in obj:
                     if not self.paused:
+                        when = obj["cfgGeneral"].get("DATE-TIME") if isinstance(obj["cfgGeneral"], dict) else None
+                        if when is not None:    # poner en hora: el keepalive pasa a dar esa hora
+                            self.time_offset = int(when - time.time())
                         self.send(save_cfg_general(obj["cfgGeneral"]), "RESULT cfgGeneral")
                 elif "cfgLines" in obj:
                     if not self.paused:

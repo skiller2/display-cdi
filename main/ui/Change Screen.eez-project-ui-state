@@ -1,6 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/4",
+    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/5",
     "subnavigationSelectedItems": {
       "variables-tab/sub-navigation/selected-item": "Actions"
     }
@@ -204,10 +204,10 @@
                 {
                   "type": "tab",
                   "id": "#070fca68-2cc2-4768-a8d4-54d0882a8172",
-                  "name": "Config",
+                  "name": "General",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[Change Screen.eez-project]:/userPages/4",
+                    "objectPath": "[Change Screen.eez-project]:/userPages/5",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -1184,7 +1184,7 @@
           "x": -416.31511111111104,
           "y": -226.6133333333334
         },
-        "scale": 1
+        "scale": 0.8
       },
       "timeline": {
         "isEditorActive": false,
@@ -1205,7 +1205,7 @@
           "x": -411.6250000000001,
           "y": -248.92857142857133
         },
-        "scale": 1
+        "scale": 0.8
       },
       "timeline": {
         "isEditorActive": false,
@@ -1232,7 +1232,7 @@
           "x": -400,
           "y": -240
         },
-        "scale": 1
+        "scale": 0.8
       },
       "timeline": {
         "isEditorActive": false,
@@ -1270,9 +1270,9 @@
       "transform": {
         "translate": {
           "x": -317.64999999999975,
-          "y": -214.7
+          "y": -231.7
         },
-        "scale": 0.9
+        "scale": 0.8
       },
       "timeline": {
         "isEditorActive": false,
@@ -1321,9 +1321,9 @@
       "transform": {
         "translate": {
           "x": -400,
-          "y": -240
+          "y": -162
         },
-        "scale": 0.9
+        "scale": 0.8
       },
       "timeline": {
         "isEditorActive": false,
@@ -1338,9 +1338,9 @@
       "transform": {
         "translate": {
           "x": -400,
-          "y": -240
+          "y": -208
         },
-        "scale": 0.9
+        "scale": 0.8
       },
       "timeline": {
         "isEditorActive": false,
@@ -1391,11 +1391,20 @@
     },
     "[Change Screen.eez-project]:/userPages/14[flow-state]": {
       "selectionFront": {},
-      "selectionBack": {},
+      "selectionBack": {
+        "0": {
+          "2": {},
+          "3": {
+            "0": {
+              "$selected": true
+            }
+          }
+        }
+      },
       "transform": {
         "translate": {
           "x": -400,
-          "y": -240
+          "y": -167
         },
         "scale": 0.8
       },
@@ -1424,6 +1433,23 @@
       }
     },
     "[Change Screen.eez-project]:/userPages/16[flow-state]": {
+      "selectionFront": {},
+      "selectionBack": {},
+      "transform": {
+        "translate": {
+          "x": -400,
+          "y": -240
+        },
+        "scale": 0.8
+      },
+      "timeline": {
+        "isEditorActive": false,
+        "position": 0,
+        "secondToPx": 200,
+        "scrollLeft": 0
+      }
+    },
+    "[Change Screen.eez-project]:/userPages/10[flow-state]": {
       "selectionFront": {},
       "selectionBack": {},
       "transform": {

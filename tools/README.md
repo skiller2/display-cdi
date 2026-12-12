@@ -132,7 +132,7 @@ El simulador muestra cada trama que manda el display (`<< OK …` o `<< CRC MAL 
 | `{"cfgInputs"\|"cfgZonesRobo"\|"cfgOutputs":[…]}` | Aplica en memoria y responde `{"RESULT":"OK"}` |
 | `{"cfgGeneral":{…}}` | Guarda en memoria (se pierde al cerrar) y responde `{"RESULT":"OK"}` |
 | (cada `cmdGetData`) | Además de los datos, `{"RESULT":"OK"}`, como la central actual |
-| `{"cmdGetData":"SSI_TIEMPO"}` | `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}` (sin log; con `v` muestra pedido y respuesta, 1 por segundo; ver `k`) |
+| `{"cmdGetData":"SSI_TIEMPO"}` | `{"TIEMPO":N,"MAC":"…","TIMESTAMP":N}` (sin log; con `v` muestra pedido y respuesta, 1 por segundo; ver `k`) |
 
 Los guardados llegan envueltos: `{"cmdSetData":{"cfgGeneral":{…}}}` (igual para las demás secciones).
 
