@@ -1,6 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/0",
+    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/3",
     "subnavigationSelectedItems": {
       "variables-tab/sub-navigation/selected-item": "Actions"
     }
@@ -203,11 +203,11 @@
               "children": [
                 {
                   "type": "tab",
-                  "id": "#070fca68-2cc2-4768-a8d4-54d0882a8172",
-                  "name": "Main",
+                  "id": "#d7feec57-3117-4017-be4d-1b8b27822b6e",
+                  "name": "Config",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[Change Screen.eez-project]:/userPages/0",
+                    "objectPath": "[Change Screen.eez-project]:/userPages/3",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -1177,22 +1177,15 @@
       "selectionBack": {
         "0": {
           "0": {},
-          "1": {
-            "1": {},
-            "3": {
-              "21": {
-                "$selected": true
-              }
-            }
-          }
+          "1": {}
         }
       },
       "transform": {
         "translate": {
-          "x": -107.36294429046788,
-          "y": -189.91975895634934
+          "x": -157.36294429046788,
+          "y": -160.91975895634934
         },
-        "scale": 0.25
+        "scale": 0.5
       },
       "timeline": {
         "isEditorActive": false,
@@ -1213,7 +1206,7 @@
           "x": -411.6250000000001,
           "y": -248.92857142857133
         },
-        "scale": 0.8
+        "scale": 0.5
       },
       "timeline": {
         "isEditorActive": false,
@@ -1237,10 +1230,10 @@
       },
       "transform": {
         "translate": {
-          "x": -400,
-          "y": -240
+          "x": -190.87500000000003,
+          "y": -110.37500000000003
         },
-        "scale": 0.8
+        "scale": 0.5
       },
       "timeline": {
         "isEditorActive": false,

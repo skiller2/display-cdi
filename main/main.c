@@ -21,7 +21,6 @@
 #include "display_config.h"
 #include "driver/uart.h"
 #include "esp_timer.h"
-#include "esp_random.h"
 #include "esp_sntp.h"
 #include "esp_crc.h"
 
@@ -48,7 +47,6 @@
 
 /* ---- Configuración ---- */
 #define INACTIVITY_TIMEOUT_MS DISPLAY_DEFAULT_INACTIVITY_TIMEOUT_MS
-#define LOG_MAX_LINES         100        /* líneas máx. en la lista de logs */
 #define NAV_DEPTH             8          /* pantallas recordadas para "Volver" */
 
 /* UART con la central */
@@ -89,7 +87,6 @@ static void eez_ui_tick_cb(lv_timer_t *t)
 static esp_lcd_panel_handle_t g_panel;
 
 static uint32_t last_activity = 0;
-static lv_obj_t *cont_scroll = NULL;
 
 static void reset_inactivity_timer(void)
 {
@@ -150,7 +147,7 @@ static void register_touch_activity(void)
 }
 
 /* La fuente por defecto de LVGL es Montserrat 14 integrada, sin acentos: un texto que no declare
- * fuente (alias de las barras, Logs, teclado, listas).
+ * fuente (alias de las barras, teclado, listas).
  * Se la reemplaza en todas las pantallas y capas por la 16 de main/fonts, que si los tiene. */
 #define DEFAULT_FONT (&lv_font_montserrat_16)
 
@@ -172,38 +169,6 @@ static void use_accent_keyboards(void)
     };
     for (size_t i = 0; i < sizeof(keyboards) / sizeof(keyboards[0]); i++)
         keyboard_es_apply(keyboards[i]);
-}
-
-static void log_line_to_display(const char *text)
-{
-    if (cont_scroll == NULL) {
-        ESP_LOGW("LOGVIEW", "cont_scroll not ready: %s", text);
-        return;
-    }
-
-    lv_obj_t *band = lv_obj_create(cont_scroll);
-    lv_obj_set_width(band, LV_PCT(100));
-    lv_obj_set_height(band, LV_SIZE_CONTENT);
-    lv_obj_set_style_bg_opa(band, LV_OPA_COVER, 0);
-    lv_obj_set_style_radius(band, 4, 0);
-    lv_obj_set_style_pad_all(band, 4, 0);
-
-    uint32_t r = (esp_random() % 156) + 50;
-    uint32_t g = (esp_random() % 156) + 50;
-    uint32_t bcol = (esp_random() % 156) + 50;
-    lv_obj_set_style_bg_color(band, lv_color_make(r, g, bcol), 0);
-
-    lv_obj_t *lbl = lv_label_create(band);
-    lv_label_set_long_mode(lbl, LV_LABEL_LONG_WRAP);
-    lv_obj_set_width(lbl, LV_PCT(100));
-    lv_label_set_text(lbl, text);
-
-    /* Límite de líneas: sin esto la memoria crece sin fin */
-    while (lv_obj_get_child_count(cont_scroll) > LOG_MAX_LINES) {
-        lv_obj_delete(lv_obj_get_child(cont_scroll, 0));
-    }
-
-    lv_obj_scroll_to_view(band, LV_ANIM_ON);
 }
 
 void uart_init(void)
@@ -418,12 +383,10 @@ static void on_frame_payload(const char *json, size_t len)
         return;
     }
     ESP_LOGI("RX", "JSON(%u): %.*s", (unsigned)len, (int)len, json);
-    log_line_to_display(json);
     int upd = panel_model_feed(json, len, lv_tick_get());
     char summary[256];
     panel_model_summary(upd, summary, sizeof(summary));
     ESP_LOGI("RX", "%s", summary);
-    log_line_to_display(summary);
 }
 
 static void frame_rx_feed(frame_rx_t *d, uint8_t b)
@@ -494,7 +457,6 @@ static void uart_poll_timer_cb(lv_timer_t *timer)
         s_rx.state = RX_WAIT_MAGIC_LO;
         inited = true;
         ESP_LOGI("UART", "UART initialized on port %d, RX=%d, TX=%d", (int)UART_PORT, UART_RX_GPIO, UART_TX_GPIO);
-        log_line_to_display(T("UART: esperando tramas"));
     }
 
     /* Trama cortada (se perdieron bytes): volver a buscar el inicio */
@@ -610,7 +572,7 @@ static void back_cb(lv_event_t *e)
 static void nav_init(void)
 {
     struct { lv_obj_t *scr; enum ScreensEnum id; } s[] = {
-        { objects.main, SCREEN_ID_MAIN }, { objects.logs, SCREEN_ID_LOGS },
+        { objects.main, SCREEN_ID_MAIN },
         { objects.sys_info, SCREEN_ID_SYS_INFO }, { objects.wifi, SCREEN_ID_WIFI },
         { objects.config, SCREEN_ID_CONFIG }, { objects.general, SCREEN_ID_GENERAL },
         { objects.lines, SCREEN_ID_LINES },
@@ -625,7 +587,7 @@ static void nav_init(void)
         if (s[i].scr)
             lv_obj_add_event_cb(s[i].scr, screen_loaded_cb, LV_EVENT_SCREEN_LOADED, (void *)(intptr_t)s[i].id);
 
-    lv_obj_t *backs[] = { objects.logs_back, objects.sys_back, objects.wifi_back, objects.cfg_back, objects.gen_back, objects.ln_back,
+    lv_obj_t *backs[] = { objects.sys_back, objects.wifi_back, objects.cfg_back, objects.gen_back, objects.ln_back,
                           objects.in_back, objects.rz_back, objects.ot_back,
                           objects.us_back, objects.tg_back, objects.nw_back, objects.rp_back,
                           objects.wz_back, objects.wd_back };
@@ -705,10 +667,6 @@ void app_main(void)
         lv_timer_create(eez_ui_tick_cb, 33, NULL);
         wifi_config_bind_eez();
 
-        /* Logs por UART en el contenedor "lista_logs" diseñado en EEZ */
-        cont_scroll = objects.lista_logs;
-        lv_obj_set_flex_flow(cont_scroll, LV_FLEX_FLOW_COLUMN);
-        lv_obj_set_scrollbar_mode(cont_scroll, LV_SCROLLBAR_MODE_AUTO);
         lv_timer_create(uart_poll_timer_cb, 50, NULL);
         lv_timer_create(keepalive_timer_cb, KEEPALIVE_MS, NULL);
 
@@ -718,9 +676,7 @@ void app_main(void)
         lv_obj_add_event_cb(objects.btn_reset, btn_reset_cb, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(objects.btn_test, btn_test_cb, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(objects.btn_config, btn_config_cb, LV_EVENT_CLICKED, NULL);
-        lv_obj_add_event_cb(objects.cfg_wifi, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_WIFI);
         lv_obj_add_event_cb(objects.cfg_sysinfo, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_SYS_INFO);
-        lv_obj_add_event_cb(objects.cfg_logs, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_LOGS);
         panel_cfg_general_init(uart_send_json, time_expect);
         sys_info_start(uart_send_json);
         panel_cfg_lines_init(uart_send_json);
