@@ -289,22 +289,22 @@ void sys_info_feed(const char *json, size_t len)
     if (jhas(cpu, "core1")) put(&l, " core1 %d%%", (int)jval(cpu, "core1"));
     show(objects.ci_cpu, &l, "CPU util: -");
 
-    const cJSON *st = jobj(root, "status");
-    NEW_LINE();
-    if (jhas(st, "battery")) put(&l, T("Batería %d%%"), (int)jval(st, "battery"));
-    if (cJSON_IsBool(jobj(st, "power")))
-        put(&l, T("%sAlimentación %s"), l.used ? "  " : "", cJSON_IsTrue(jobj(st, "power")) ? "OK" : T("FALLA"));
-    if (cJSON_IsBool(jobj(st, "network")))
-        put(&l, T("%sRed %s"), l.used ? "  " : "", cJSON_IsTrue(jobj(st, "network")) ? "OK" : T("FALLA"));
-    if (jhas(st, "cfg_version")) put(&l, "%sCfg %d", l.used ? "  " : "", (int)jval(st, "cfg_version"));
-    show(objects.ci_status, &l, T("Estado: -"));
+    // const cJSON *st = jobj(root, "status");
+    // NEW_LINE();
+    // if (jhas(st, "battery")) put(&l, T("Batería %d%%"), (int)jval(st, "battery"));
+    // if (cJSON_IsBool(jobj(st, "power")))
+    //     put(&l, T("%sAlimentación %s"), l.used ? "  " : "", cJSON_IsTrue(jobj(st, "power")) ? "OK" : T("FALLA"));
+    // if (cJSON_IsBool(jobj(st, "network")))
+    //     put(&l, T("%sRed %s"), l.used ? "  " : "", cJSON_IsTrue(jobj(st, "network")) ? "OK" : T("FALLA"));
+    // if (jhas(st, "cfg_version")) put(&l, "%sCfg %d", l.used ? "  " : "", (int)jval(st, "cfg_version"));
+    // show(objects.ci_status, &l, T("Estado: -"));
 
-    const cJSON *mods = jobj(st, "modules");
-    NEW_LINE();
-    if (mods)
-        put(&l, T("Módulos: I1 %s  I2 %s  O1 %s  O2 %s"), module_text(mods, "I1"), module_text(mods, "I2"),
-            module_text(mods, "O1"), module_text(mods, "O2"));
-    show(objects.ci_modules, &l, T("Módulos: -"));
+    // const cJSON *mods = jobj(st, "modules");
+    // NEW_LINE();
+    // if (mods)
+    //     put(&l, T("Módulos: I1 %s  I2 %s  O1 %s  O2 %s"), module_text(mods, "I1"), module_text(mods, "I2"),
+    //         module_text(mods, "O1"), module_text(mods, "O2"));
+    // show(objects.ci_modules, &l, T("Módulos: -"));
 
     NEW_LINE();
     if (jhas(root, "logs")) put(&l, T("Reportes guardados: %d"), (int)jval(root, "logs"));
