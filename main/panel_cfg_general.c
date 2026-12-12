@@ -329,6 +329,17 @@ static void show_time(const cJSON *epoch)
     }
 }
 
+/* Bytes -> "124 B", "50.05 KB" o "7.50 MB" */
+static void format_bytes(char *out, size_t len, int bytes)
+{
+    if (bytes >= 1024 * 1024)
+        snprintf(out, len, "%.2f MB", bytes / (1024.0 * 1024.0));
+    else if (bytes >= 1024)
+        snprintf(out, len, "%.2f KB", bytes / 1024.0);
+    else
+        snprintf(out, len, "%d B", bytes);
+}
+
 static void load_general(const cJSON *g)
 {
     for (int i = 0; i < F_COUNT; i++)
@@ -340,8 +351,11 @@ static void load_general(const cJSON *g)
             lv_obj_remove_state(s_cb[i], LV_STATE_CHECKED);
     }
     show_time(cJSON_GetObjectItemCaseSensitive(g, "DATE-TIME"));
-    lv_label_set_text_fmt(objects.gen_info, T("Memoria total: %d\nMemoria disponible: %d\nVersión: %s"),
-                          jnum(g, "TOTALMEM"), jnum(g, "FREEMEM"), jtext(g, "VERSION"));
+    char total[24], avail[24];
+    format_bytes(total, sizeof(total), jnum(g, "TOTALMEM"));
+    format_bytes(avail, sizeof(avail), jnum(g, "FREEMEM"));
+    lv_label_set_text_fmt(objects.gen_info, T("Memoria total: %s\nMemoria disponible: %s\nVersión: %s"),
+                          total, avail, jtext(g, "VERSION"));
 }
 
 void panel_cfg_general_feed(const char *json, size_t len)

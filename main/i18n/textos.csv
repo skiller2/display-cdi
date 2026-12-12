@@ -40,7 +40,7 @@ es,en,pt,it
 "Fecha y Hora: %s","Date and time: %s","Data e hora: %s","Data e ora: %s"
 "Tipo de sistema / líneas y entradas disponibles","System type / available lines and inputs","Tipo de sistema / linhas e entradas disponíveis","Tipo di sistema / linee e ingressi disponibili"
 "Notas","Notes","Notas","Note"
-"Memoria total: %d\nMemoria disponible: %d\nVersión: %s","Total memory: %d\nFree memory: %d\nVersion: %s","Memória total: %d\nMemória disponível: %d\nVersão: %s","Memoria totale: %d\nMemoria libera: %d\nVersione: %s"
+"Memoria total: %s\nMemoria disponible: %s\nVersión: %s","Total memory: %s\nFree memory: %s\nVersion: %s","Memória total: %s\nMemória disponível: %s\nVersão: %s","Memoria totale: %s\nMemoria libera: %s\nVersione: %s"
 "%d líneas\n%d entradas","%d lines\n%d inputs","%d linhas\n%d entradas","%d linee\n%d ingressi"
 "Líneas de detección","Detection lines","Linhas de detecção","Linee di rilevazione"
 "Habilitar filtro de detección","Enable detection filter","Ativar filtro de detecção","Attiva filtro di rilevazione"

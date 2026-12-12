@@ -171,7 +171,7 @@ const i18n_row_t I18N_ROWS[] = {
     { "Líneas de detección", { "Detection lines", "Linhas de detecção", "Linee di rilevazione" } },
     { "M_O%d - Relé %d", { "M_O%d - Relay %d", "M_O%d - Relé %d", "M_O%d - Relè %d" } },
     { "Manuales de Sistema en URL", { "System manuals URL", "URL dos manuais do sistema", "URL dei manuali di sistema" } },
-    { "Memoria total: %d\nMemoria disponible: %d\nVersión: %s", { "Total memory: %d\nFree memory: %d\nVersion: %s", "Memória total: %d\nMemória disponível: %d\nVersão: %s", "Memoria totale: %d\nMemoria libera: %d\nVersione: %s" } },
+    { "Memoria total: %s\nMemoria disponible: %s\nVersión: %s", { "Total memory: %s\nFree memory: %s\nVersion: %s", "Memória total: %s\nMemória disponível: %s\nVersão: %s", "Memoria totale: %s\nMemoria libera: %s\nVersione: %s" } },
     { "Modo Automático", { "Automatic mode", "Modo automático", "Modo automatico" } },
     { "Modo Manual", { "Manual mode", "Modo manual", "Modo manuale" } },
     { "Modo de autenticación bajo el umbral", { "Authentication mode below threshold", "Modo de autenticação abaixo do limite", "Modalità di autenticazione sotto soglia" } },
