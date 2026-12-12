@@ -311,3 +311,5 @@ es,en,pt,it
 "Error de escaneo: %s","Scan error: %s","Erro na procura: %s","Errore di ricerca: %s"
 "%s  (Conectado, RSSI %d)","%s  (Connected, RSSI %d)","%s  (Conectado, RSSI %d)","%s  (Connesso, RSSI %d)"
 "No se encontraron redes","No networks found","Nenhuma rede encontrada","Nessuna rete trovata"
+"Central\nen internet","Online\npanel","Central\nna internet","Centrale\nonline"
+"Escanear para conectarse a la versión en internet de la central","Scan to connect to the online version of the panel","Escaneie para se conectar à versão na internet da central","Scansiona per collegarti alla versione online della centrale"

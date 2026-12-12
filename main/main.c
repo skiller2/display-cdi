@@ -41,6 +41,7 @@
 #include "panel_lang.h"
 #include "src/display/lv_display_private.h"   /* lista de pantallas (screens, screen_cnt) */
 #include "panel_cfg_reports.h"
+#include "panel_qr.h"
 #include "panel_cfg_devices.h"
 #include "screens.h"
 #include "i18n.h"
@@ -648,6 +649,7 @@ void app_main(void)
         panel_cfg_network_init(uart_send_json);
         panel_cfg_factory_init(uart_send_json, factory_done);
         panel_cfg_reports_init(uart_send_json);
+        panel_qr_init(objects.cfg_qr);       /* Config > QR de la central */
         panel_cfg_devices_init(uart_send_json);
         lv_obj_add_event_cb(objects.cfg_wzones, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_WIRELESS_ZONES);
         lv_obj_add_event_cb(objects.cfg_devices, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_DEVICES);
