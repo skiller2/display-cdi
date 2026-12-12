@@ -453,10 +453,21 @@
               "type": "tabset",
               "id": "RUNTIME-EDITORS",
               "weight": 1,
-              "selected": -1,
               "enableDeleteWhenEmpty": false,
               "enableClose": false,
-              "children": [],
+              "children": [
+                {
+                  "type": "tab",
+                  "id": "#cc5338be-daad-4bda-94bf-2428cf7bbd90",
+                  "name": "Main",
+                  "component": "editor",
+                  "config": {
+                    "objectPath": "[Change Screen.eez-project]:/userPages/0",
+                    "permanent": false
+                  },
+                  "icon": "svg:page"
+                }
+              ],
               "active": true
             },
             {
@@ -1225,15 +1236,18 @@
           "7": {},
           "8": {},
           "9": {},
-          "11": {}
+          "11": {},
+          "17": {
+            "$selected": true
+          }
         }
       },
       "transform": {
         "translate": {
-          "x": -190.87500000000003,
-          "y": -110.37500000000003
+          "x": -288.7625,
+          "y": -187.5452932230632
         },
-        "scale": 0.5
+        "scale": 0.67
       },
       "timeline": {
         "isEditorActive": false,
@@ -1490,7 +1504,7 @@
   ],
   "showInactiveFlowsInDebugger": true,
   "globalFlowZoom": true,
-  "flowZoom": 0.5,
+  "flowZoom": 0.67,
   "implementationLanguage": "C",
   "openDialogDefaultPath": "C:\\Users\\fmosc\\CODE\\display-cdi\\main\\ui"
 }

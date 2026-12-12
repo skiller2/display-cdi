@@ -17,7 +17,7 @@ y responde a getStatus con el estado actual.
 Keepalive: el display manda {"cmdGetData":"SSI_TIEMPO"} cada 1 s; el simulador
 responde {"TIEMPO":...,"MAC":...,"TIMESTAMP":...}. Con 'p' deja de responder
 (el display muestra "Sin conexion con la central" a los 5 s). Con 'o <seg>'
-desfasa el TIMESTAMP para probar la falla de hora del display (> 5 s).
+desfasa el TIMESTAMP: el display corre su reloj a esa hora.
 """
 import argparse
 import base64
@@ -527,7 +527,7 @@ PRUEBAS
   r              todo al azar y enviar
   p              dejar de responder el keepalive -> a los 5 s "Sin conexion con la central"
   t              enviar TIEMPO ahora (sin que lo pida el display)
-  o <seg>        desfasar el TIMESTAMP de TIEMPO (> 5 s -> falla de hora en el display)  ej: o 10
+  o <seg>        desfasar el TIMESTAMP de TIEMPO (el display toma esa hora)  ej: o 10
   k              estado del keepalive (pedidos de hora recibidos)
   bad            trama con CRC roto (el display la descarta)
   big            trama > 2048 B (el display la descarta)

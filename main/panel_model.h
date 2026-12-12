@@ -50,7 +50,6 @@ typedef struct {
     uint32_t       bars_version;       /* ++ cuando llegan LINEAS o ENTRADAS */
     bool           time_diff_valid;    /* hay hora propia y de la central para comparar */
     int32_t        time_diff_s;        /* TIMESTAMP central - hora del display (s) */
-    bool           time_fault;         /* |diferencia| > TIME_DIFF_MAX_S */
 } panel_model_t;
 
 /* Qué partes actualizó el último feed */
@@ -69,6 +68,6 @@ void panel_model_init(void);
 int panel_model_feed(const char *json, size_t len, uint32_t now_ms);
 const panel_model_t *panel_model_get(void);
 /* Diferencia de hora central - display (la calcula main.c con cada TIMESTAMP). */
-void panel_model_set_time_diff(int32_t diff_s, bool valid, bool fault);
+void panel_model_set_time_diff(int32_t diff_s, bool valid);
 /* Resumen legible de la última actualización (para Logs). */
 void panel_model_summary(int upd, char *buf, size_t len);

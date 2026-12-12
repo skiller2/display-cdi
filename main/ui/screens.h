@@ -64,9 +64,6 @@ typedef struct _objects_t {
     lv_obj_t *fault_conn;
     lv_obj_t *obj4;
     lv_obj_t *obj5;
-    lv_obj_t *fault_time;
-    lv_obj_t *fault_time_icon;
-    lv_obj_t *fault_time_txt;
     lv_obj_t *obj6;
     lv_obj_t *sys_scroll;
     lv_obj_t *obj7;

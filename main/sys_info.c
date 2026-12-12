@@ -484,8 +484,7 @@ static void sys_info_timer_cb(lv_timer_t *timer)
             // Diferencia con la hora de la central (la actualiza main.c con cada keepalive)
             const panel_model_t *pm = panel_model_get();
             if (pm->time_diff_valid && n > 0 && n < (int)sizeof(line)) {
-                snprintf(line + n, sizeof(line) - n, "  central %+d s%s",
-                         (int)pm->time_diff_s, pm->time_fault ? "  FALLA" : "");
+                snprintf(line + n, sizeof(line) - n, "  central %+d s", (int)pm->time_diff_s);
             }
         } else {
             snprintf(line, sizeof(line), "System time: not set");

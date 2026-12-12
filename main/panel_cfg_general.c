@@ -38,7 +38,6 @@ static struct {
 } p;
 
 static panel_cfg_send_t s_send;
-static void (*s_time_set)(time_t);
 
 /* Ruedas del editor de fecha y hora */
 enum { R_DAY, R_MONTH, R_YEAR, R_HOUR, R_MIN, R_COUNT };
@@ -214,7 +213,6 @@ static void dlg_save_cb(lv_event_t *e)
         set_status(T("Error al enviar"));
         return;
     }
-    s_time_set(when);
     set_status(T("Guardando..."));
     p.time_save = true;
     p.save_ticks = SAVE_TIMEOUT;
@@ -401,10 +399,9 @@ void panel_cfg_general_feed(const char *json, size_t len)
     cJSON_Delete(root);
 }
 
-void panel_cfg_general_init(panel_cfg_send_t send, void (*time_set)(time_t))
+void panel_cfg_general_init(panel_cfg_send_t send)
 {
     s_send = send;
-    s_time_set = time_set;
     /* La fecha y hora se edita tocandola */
     lv_obj_add_flag(objects.gen_time, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_set_ext_click_area(objects.gen_time, 12);

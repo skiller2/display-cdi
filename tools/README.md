@@ -53,7 +53,7 @@ En Linux/macOS el puerto es `/dev/ttyUSB0`, `/dev/tty.usbserial-…`, etc.
 
 Al conectarse envía el estado completo una vez.
 
-**Keepalive:** el display pide la hora cada 1 s con `{"cmdGetData":"SSI_TIEMPO"}` y el simulador responde `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}`. Esa respuesta mantiene el enlace vivo y el display usa el primer `TIMESTAMP` tras arrancar, y luego cada 24 h, para poner su hora (la guarda en NVS); entre resincronizaciones lo compara con su reloj: si difieren más de 5 s muestra la barra "Diferencia de hora con la central" en Main. Opcionalmente `--keepalive SEG` reenvía además `barstatus` cada `SEG` s (por defecto `0`, desactivado).
+**Keepalive:** el display pide la hora cada 1 s con `{"cmdGetData":"SSI_TIEMPO"}` y el simulador responde `{"TIEMPO":"2026-11-21T12:21:11-03:00","MAC":"…","TIMESTAMP":N}`. Esa respuesta mantiene el enlace vivo y el display toma la hora del `TIMESTAMP`: si su reloj difiere más de 1 s, lo pone en la hora de la central (y la guarda en NVS). Opcionalmente `--keepalive SEG` reenvía además `barstatus` cada `SEG` s (por defecto `0`, desactivado).
 
 ### Comandos del menú
 
@@ -78,7 +78,7 @@ Al conectarse envía el estado completo una vez.
 | `v` | Verbose on/off: JSON de cada envío y log del keepalive |
 | `p` | Dejar de responder el keepalive o reanudarlo (a los 5 s el display muestra "Sin conexion con la central") |
 | `t` | Enviar `TIEMPO` ahora, sin que lo pida el display |
-| `o <seg>` | Desfasar el `TIMESTAMP` (en segundos) para probar la falla de hora (`o 10` la dispara; `o 0` la quita). Usarlo **después** de que el display arrancó: el primer `TIMESTAMP` pone su hora |
+| `o <seg>` | Desfasar el `TIMESTAMP` (en segundos): el display corre su reloj a esa hora (`o 0` lo vuelve a la hora real). El ajuste se ve en Sistema |
 | `k` | Estado del keepalive: pedidos de hora recibidos, último, pausado y desfase |
 | `q` | Salir |
 

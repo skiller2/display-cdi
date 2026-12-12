@@ -61,13 +61,12 @@
 #define FRAME_MAX_PAYLOAD   2048   /* el emisor usa char json_data[2048] */
 #define FRAME_RX_TIMEOUT_MS 300    /* trama a medias sin bytes nuevos -> descartar */
 
-/* Falla de hora: se compara TIMESTAMP de la central con la hora del display */
-#define TIME_DIFF_MAX_S        5            /* diferencia máx. tolerada (s) */
+/* Hora: el display sigue el TIMESTAMP que manda la central en el keepalive */
+#define TIME_SYNC_TOL_S        1            /* diferencia (s) tolerada antes de corregir el reloj */
 #define TIME_VALID_MIN_EPOCH   1704067200LL /* 2024-01-01: antes de esto se asume hora no seteada */
 #define TIME_NVS_NAMESPACE     "disp_time"  /* NVS: última hora conocida (sobrevive a reinicios) */
 #define TIME_NVS_KEY           "last_ts"
 #define TIME_SAVE_PERIOD_S     3600         /* cada cuánto se guarda la hora en NVS */
-#define TIME_RESYNC_PERIOD_S   86400        /* cada cuánto se vuelve a poner en hora con la central (24 h) */
 
 /* Zona horaria (formato POSIX TZ): -03:00 sin horario de verano */
 #define TIMEZONE_POSIX "<-03>3"
@@ -222,12 +221,9 @@ static frame_rx_t s_rx;
 
 /* ---- Hora persistente (NVS) ---------------------------------------------
  * Sin RTC, el reloj arranca en 1970. Se guarda la última hora conocida en NVS
- * y se restaura al arrancar (aproximada: no cuenta el tiempo apagado). La hora
- * se verifica con la central: la primera respuesta válida tras el arranque
- * pone el reloj en hora; de ahí en más solo se vigila la diferencia. */
-static bool    s_time_synced;      /* ya se puso en hora con la central desde el arranque */
+ * y se restaura al arrancar (aproximada: no cuenta el tiempo apagado). Después
+ * manda la central: cada respuesta al keepalive pone el reloj en su hora. */
 static int64_t s_time_saved_s;     /* esp_timer (s) del último guardado en NVS */
-static int64_t s_time_synced_s;    /* esp_timer (s) de la última puesta en hora con la central */
 
 static void time_save_to_nvs(void)
 {
@@ -256,66 +252,32 @@ static void time_restore_from_nvs(void)
     ESP_LOGI("TIME", "hora restaurada desde NVS (aproximada)");
 }
 
-static time_t  s_time_expected;    /* hora mandada a la central desde General */
-static int64_t s_time_expected_s;  /* esp_timer (s) en que se mando */
-
-static void time_expect(time_t when)
-{
-    s_time_expected   = when;
-    s_time_expected_s = esp_timer_get_time() / 1000000;
-}
-
-/* Controla "TIMESTAMP" (epoch, segundos) de la central contra la hora del display.
- * - Primera respuesta tras el arranque, y luego cada TIME_RESYNC_PERIOD_S: pone el
- *   reloj en hora con la central (se limpia la falla) y la guarda en NVS.
- * - Entre resincronizaciones: si difieren más de TIME_DIFF_MAX_S marca la falla
- *   de hora (barra en Main) sin tocar el reloj. Con hora correcta, la guarda en
- *   NVS cada TIME_SAVE_PERIOD_S. */
-static void check_time_diff(const char *json)
+/* Sincroniza el reloj con "TIMESTAMP" (epoch, segundos) de la respuesta al keepalive.
+ * Si la diferencia supera TIME_SYNC_TOL_S pone el reloj en la hora de la central
+ * (el TIMESTAMP es entero: corregir siempre haría saltar el reloj de a 1 s).
+ * Guarda la hora en NVS al corregir y cada TIME_SAVE_PERIOD_S. */
+static void sync_time_from_central(const char *json)
 {
     const char *p = strstr(json, "\"TIMESTAMP\"");
     if (!p || !(p = strchr(p, ':'))) return;
     long long ts = strtoll(p + 1, NULL, 10);
 
     if (ts < TIME_VALID_MIN_EPOCH) {            /* la central no tiene hora válida */
-        panel_model_set_time_diff(0, false, false);
-        return;
-    }
-
-    int64_t up_s = esp_timer_get_time() / 1000000;
-    if (!s_time_synced || up_s - s_time_synced_s >= TIME_RESYNC_PERIOD_S) {
-        long long adj = ts - (long long)time(NULL);
-        struct timeval tv = { .tv_sec = (time_t)ts, .tv_usec = 0 };
-        settimeofday(&tv, NULL);
-        if (s_time_synced) ESP_LOGI("TIME", "hora resincronizada con la central (ajuste %+lld s)", adj);
-        else               ESP_LOGI("TIME", "hora puesta con la central");
-        s_time_synced   = true;
-        s_time_synced_s = up_s;
-        time_save_to_nvs();
-        panel_model_set_time_diff(0, true, false);
+        panel_model_set_time_diff(0, false);
         return;
     }
 
     long long diff = ts - (long long)time(NULL);
-    bool fault = diff > TIME_DIFF_MAX_S || diff < -TIME_DIFF_MAX_S;
-    /* La central tomo la hora editada en General: resincronizar en la proxima trama.
-     * Si la rechazo, su hora no cambia y aca no pasa nada. */
-    if (fault && s_time_expected && up_s - s_time_expected_s < 30 &&
-        ts >= s_time_expected && ts < s_time_expected + 30) {
-        s_time_expected = 0;
-        s_time_synced = false;
-        return;
-    }
-    if (fault != panel_model_get()->time_fault) {
-        /* El formato de ESP_LOGx debe ser literal: no se puede elegir con "?:" */
-        if (fault) ESP_LOGW("TIME", "falla de hora: central %+lld s respecto del display", diff);
-        else       ESP_LOGI("TIME", "hora de la central y del display coinciden (%+lld s)", diff);
-    }
-    panel_model_set_time_diff((int32_t)diff, true, fault);
-
-    /* Solo se guarda una hora confiable (sin falla) */
-    if (!fault && up_s - s_time_saved_s >= TIME_SAVE_PERIOD_S)
+    if (diff > TIME_SYNC_TOL_S || diff < -TIME_SYNC_TOL_S) {
+        struct timeval tv = { .tv_sec = (time_t)ts, .tv_usec = 0 };
+        settimeofday(&tv, NULL);
+        ESP_LOGI("TIME", "hora tomada de la central (ajuste %+lld s)", diff);
         time_save_to_nvs();
+    } else if (esp_timer_get_time() / 1000000 - s_time_saved_s >= TIME_SAVE_PERIOD_S) {
+        time_save_to_nvs();
+    }
+    /* diff = desfase antes de corregir (se ve en Sistema) */
+    panel_model_set_time_diff((int32_t)diff, true);
 }
 
 /* Se llama con una trama válida. Corre dentro de un timer de LVGL,
@@ -379,7 +341,7 @@ static void on_frame_payload(const char *json, size_t len)
      * cada 1 s: renueva la conexión y controla la diferencia de hora; no se loguea. */
     if (strstr(json, "\"TIEMPO\"")) {
         panel_model_feed(json, len, lv_tick_get());
-        check_time_diff(json);
+        sync_time_from_central(json);
         return;
     }
     ESP_LOGI("RX", "JSON(%u): %.*s", (unsigned)len, (int)len, json);
@@ -677,7 +639,7 @@ void app_main(void)
         lv_obj_add_event_cb(objects.btn_test, btn_test_cb, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(objects.btn_config, btn_config_cb, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(objects.cfg_sysinfo, cfg_nav_cb, LV_EVENT_CLICKED, (void *)(intptr_t)SCREEN_ID_SYS_INFO);
-        panel_cfg_general_init(uart_send_json, time_expect);
+        panel_cfg_general_init(uart_send_json);
         sys_info_start(uart_send_json);
         panel_cfg_lines_init(uart_send_json);
         panel_cfg_list_init(uart_send_json);
