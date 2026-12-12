@@ -78,4 +78,6 @@ Desktop.ini
 
 # Herramienta de fuentes (tools/gen_fonts.py): node_modules y copias de TTF
 tools/.fontgen/
+# Herramienta de iconos (tools/gen_icons.mjs)
+tools/.icongen/
 .vscode/settings.json

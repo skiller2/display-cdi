@@ -6,6 +6,9 @@ file(GLOB_RECURSE EEZ_UI_SRCS
 # Fuentes con acentos (tools/gen_fonts.py): reemplazan a las Montserrat integradas de LVGL
 file(GLOB FONT_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/fonts/*.c")
 
+# Iconos de la web (tools/gen_icons.mjs)
+file(GLOB ICON_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/icons/*.c")
+
 idf_component_register(
     SRCS
         "main.c"
@@ -33,6 +36,7 @@ idf_component_register(
         "../components/waveshare_rgb_lcd_port.c"
         ${EEZ_UI_SRCS}
         ${FONT_SRCS}
+        ${ICON_SRCS}
     INCLUDE_DIRS
         "."
         "ui"

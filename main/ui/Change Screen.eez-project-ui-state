@@ -1,6 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/2",
+    "selectedUserPageObject": "[Change Screen.eez-project]:/userPages/0",
     "subnavigationSelectedItems": {
       "variables-tab/sub-navigation/selected-item": "Actions"
     }
@@ -204,10 +204,10 @@
                 {
                   "type": "tab",
                   "id": "#070fca68-2cc2-4768-a8d4-54d0882a8172",
-                  "name": "SysInfo",
+                  "name": "Main",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[Change Screen.eez-project]:/userPages/2",
+                    "objectPath": "[Change Screen.eez-project]:/userPages/0",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -1072,10 +1072,10 @@
       },
       "transform": {
         "translate": {
-          "x": -437.12922077922076,
-          "y": -243.42604617604627
+          "x": -206.25845109518474,
+          "y": -198.75209387797156
         },
-        "scale": 1
+        "scale": 0.5
       },
       "timeline": {
         "isEditorActive": false,
@@ -1257,7 +1257,7 @@
           "x": -400,
           "y": -240
         },
-        "scale": 0.8
+        "scale": 0.25
       },
       "timeline": {
         "isEditorActive": false,
@@ -1271,16 +1271,18 @@
       "selectionBack": {
         "0": {
           "4": {
-            "$selected": true
+            "17": {
+              "$selected": true
+            }
           }
         }
       },
       "transform": {
         "translate": {
-          "x": -317.64999999999975,
+          "x": -218.64999999999975,
           "y": -231.7
         },
-        "scale": 0.8
+        "scale": 0.25
       },
       "timeline": {
         "isEditorActive": false,
@@ -1495,7 +1497,7 @@
   ],
   "showInactiveFlowsInDebugger": true,
   "globalFlowZoom": true,
-  "flowZoom": 0.25,
+  "flowZoom": 0.5,
   "implementationLanguage": "C",
   "openDialogDefaultPath": "C:\\Users\\fmosc\\CODE\\display-cdi\\main\\ui"
 }

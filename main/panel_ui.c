@@ -8,6 +8,7 @@
 #include "panel_ui.h"
 #include "ui/screens.h"
 #include "i18n.h"
+#include "icons/ui_icons.h"
 
 #define REFRESH_MS      200
 #define CLOCK_MIN_YEAR  2024    /* hora del sistema anterior a este año = no seteada -> "--:--:--" */
@@ -47,7 +48,7 @@ static const struct { uint32_t bg, border, text; } BAR_COLORS[] = {
 
 typedef struct {
     bar_color_t  color;
-    const char  *icon;   /* LV_SYMBOL_* */
+    const lv_image_dsc_t *icon;   /* de la web (tools/gen_icons.mjs) */
 } bar_look_t;
 
 /* Fondo de la pantalla Main según el peor estado (getSystemColor del widget).
@@ -71,18 +72,19 @@ static bool line_status_known(int st)
 }
 
 /* getBarColor / getBarIcon del widget, type 'line'.
- * Íconos: bell -> BELL, fault -> WARNING, disconnect -> CLOSE, check -> OK */
+ * Íconos: los mismos archivos que la web */
 static bar_look_t line_look(int st)
 {
     switch (st) {
-    case 2: case 4: case 19:
+    case 19: return (bar_look_t){ C_RED, &ui_icon_robbery };
+    case 2: case 4:
     case 21: case 22: case 23: case 24: case 25: case 26:
-             return (bar_look_t){ C_RED,    LV_SYMBOL_BELL };
-    case 3:  return (bar_look_t){ C_ORANGE, LV_SYMBOL_BELL };
+             return (bar_look_t){ C_RED,    &ui_icon_bell };
+    case 3:  return (bar_look_t){ C_ORANGE, &ui_icon_bell };
     case 6: case 7:
-             return (bar_look_t){ C_YELLOW, LV_SYMBOL_WARNING };
-    case 8:  return (bar_look_t){ C_YELLOW, LV_SYMBOL_CLOSE };
-    default: return (bar_look_t){ C_GREEN,  LV_SYMBOL_OK };
+             return (bar_look_t){ C_YELLOW, &ui_icon_fault };
+    case 8:  return (bar_look_t){ C_YELLOW, &ui_icon_disconnect };
+    default: return (bar_look_t){ C_GREEN,  &ui_icon_check };
     }
 }
 
@@ -100,10 +102,10 @@ static bar_look_t input_look(int st)
 {
     switch (st) {
     case 1: case 4: case 9: case 12:
-             return (bar_look_t){ C_RED,    LV_SYMBOL_BELL };
-    case 5:  return (bar_look_t){ C_YELLOW, LV_SYMBOL_WARNING };   /* falla */
-    case 8:  return (bar_look_t){ C_YELLOW, LV_SYMBOL_CLOSE };     /* excluida (igual que línea 8) */
-    default: return (bar_look_t){ C_GREEN,  LV_SYMBOL_OK };
+             return (bar_look_t){ C_RED,    &ui_icon_bell };
+    case 5:  return (bar_look_t){ C_YELLOW, &ui_icon_fault };   /* falla */
+    case 8:  return (bar_look_t){ C_YELLOW, &ui_icon_fault };      /* excluida */
+    default: return (bar_look_t){ C_GREEN,  &ui_icon_check };
     }
 }
 
@@ -235,7 +237,7 @@ static int cmp_items(const void *a, const void *b)
     return d ? d : strcmp(x->title, y->title);
 }
 
-static void add_item(bar_color_t c, const char *icon, const char *title, const char *text)
+static void add_item(bar_color_t c, const lv_image_dsc_t *icon, const char *title, const char *text)
 {
     if (s_n_items >= MAX_BARS) return;
     bar_item_t *it = &s_items[s_n_items++];
@@ -266,11 +268,10 @@ static void bar_create_text(lv_obj_t *parent, const bar_look_t *lk, const char *
     lv_obj_remove_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(bar, LV_OBJ_FLAG_EVENT_BUBBLE);   /* scroll de la lista */
 
-    lv_obj_t *ic = lv_label_create(bar);
-    lv_obj_set_style_text_font(ic, &lv_font_montserrat_32, 0);
+    lv_obj_t *ic = lv_image_create(bar);
+    lv_image_set_src(ic, lk->icon);
     lv_obj_set_width(ic, 44);
-    lv_obj_set_style_text_align(ic, LV_TEXT_ALIGN_CENTER, 0);
-    lv_label_set_text(ic, lk->icon);
+    lv_obj_add_flag(ic, LV_OBJ_FLAG_EVENT_BUBBLE);
 
     lv_obj_t *col = lv_obj_create(bar);
     lv_obj_remove_style_all(col);
@@ -296,23 +297,23 @@ static void add_status_items(const panel_status_t *s)
     if (!s->valid) return;
     char buf[32];
 
-    if (s->desconexion) add_item(C_YELLOW, LV_SYMBOL_CLOSE,   TXT_ST_FALLA, TXT_ST_DESCONEXION);
-    if (s->tierra)      add_item(C_YELLOW, LV_SYMBOL_WARNING, TXT_ST_FALLA, TXT_ST_TIERRA);
-    if (s->test)        add_item(C_GREEN,  LV_SYMBOL_SETTINGS, TXT_ST_TEST, "");
-    if (s->extincion)   add_item(C_RED,    LV_SYMBOL_WARNING, TXT_ST_EXTINCION, "");
+    if (s->desconexion) add_item(C_YELLOW, &ui_icon_disconnect, TXT_ST_FALLA, TXT_ST_DESCONEXION);
+    if (s->tierra)      add_item(C_YELLOW, &ui_icon_ground, TXT_ST_FALLA, TXT_ST_TIERRA);
+    if (s->test)        add_item(C_GREEN,  &ui_icon_test, TXT_ST_TEST, "");
+    if (s->extincion)   add_item(C_RED,    &ui_icon_extinction, TXT_ST_EXTINCION, "");
     if (s->flag_fbat) {
         snprintf(buf, sizeof(buf), TXT_ST_BAT_FALLA, s->bateria);
-        add_item(C_YELLOW, LV_SYMBOL_BATTERY_EMPTY, TXT_ST_BATERIA, buf);
+        add_item(C_YELLOW, &ui_icon_battery_fault, TXT_ST_BATERIA, buf);
     }
-    if (!s->alimentacion) add_item(C_YELLOW, LV_SYMBOL_CHARGE, TXT_ST_ALIM, TXT_ST_FALLA);
-    if (!s->red)          add_item(C_YELLOW, LV_SYMBOL_WIFI,   TXT_ST_RED,  TXT_ST_FALLA);
+    if (!s->alimentacion) add_item(C_YELLOW, &ui_icon_power_fault, TXT_ST_ALIM, TXT_ST_FALLA);
+    if (!s->red)          add_item(C_YELLOW, &ui_icon_network_fault, TXT_ST_RED,  TXT_ST_FALLA);
 
     /* Módulos (solo equipo modular): -1 no instalado, 0 falla -> barra, 1 normal */
     if (s->modular) {
-        if (s->modulo_i1 == 0) add_item(C_YELLOW, LV_SYMBOL_CLOSE, "M_I1", TXT_ST_DESCONEXION);
-        if (s->modulo_i2 == 0) add_item(C_YELLOW, LV_SYMBOL_CLOSE, "M_I2", TXT_ST_DESCONEXION);
-        if (s->modulo_o1 == 0) add_item(C_YELLOW, LV_SYMBOL_CLOSE, "M_O1", TXT_ST_DESCONEXION);
-        if (s->modulo_o2 == 0) add_item(C_YELLOW, LV_SYMBOL_CLOSE, "M_O2", TXT_ST_DESCONEXION);
+        if (s->modulo_i1 == 0) add_item(C_YELLOW, &ui_icon_disconnect, "M_I1", TXT_ST_DESCONEXION);
+        if (s->modulo_i2 == 0) add_item(C_YELLOW, &ui_icon_disconnect, "M_I2", TXT_ST_DESCONEXION);
+        if (s->modulo_o1 == 0) add_item(C_YELLOW, &ui_icon_disconnect, "M_O1", TXT_ST_DESCONEXION);
+        if (s->modulo_o2 == 0) add_item(C_YELLOW, &ui_icon_disconnect, "M_O2", TXT_ST_DESCONEXION);
     }
 }
 
@@ -467,8 +468,24 @@ static void refresh_timer_cb(lv_timer_t *t)
     refresh_bars(m);
 }
 
+/* Botones del encabezado: los mismos iconos que la web, en lugar del simbolo de EEZ */
+static void set_button_icon(lv_obj_t *btn, const lv_image_dsc_t *icon)
+{
+    if (!btn) return;
+    lv_obj_t *symbol = lv_obj_get_child(btn, 0);
+    if (symbol) lv_obj_add_flag(symbol, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_t *img = lv_image_create(btn);
+    lv_image_set_src(img, icon);
+    lv_obj_center(img);
+}
+
 void panel_ui_start(void)
 {
+    set_button_icon(objects.btn_ack, &ui_icon_check);
+    set_button_icon(objects.btn_reset, &ui_icon_reset);
+    set_button_icon(objects.btn_test, &ui_icon_test);
+    set_button_icon(objects.btn_config, &ui_icon_config);
+
     /* Botones de comando: atenuados mientras están bloqueados (cooldown) */
     lv_obj_t *cmd_btns[] = { objects.btn_ack, objects.btn_reset, objects.btn_test };
     for (int i = 0; i < 3; i++)
