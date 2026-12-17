@@ -1,0 +1,57 @@
+# Publica el manual en https://docs.efaisa.com.ar/display-cdi/
+# Workflow propio (no el reutilizable de docs-efaisa) porque este repo está en otra cuenta.
+# Necesita en Settings → Secrets and variables → Actions:
+#   secrets DOCS_SSH_KEY y DOCS_KNOWN_HOSTS, variable DOCS_HOST
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/manual/**"
+      - "mkdocs.yml"
+      - "requirements-docs.txt"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch: {}
+
+env:
+  SLUG: display-cdi
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: docs-display-cdi
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+
+      - name: Build
+        run: |
+          pip install -r requirements-docs.txt
+          mkdocs build --strict
+
+      - name: Validar _meta.json
+        run: jq -e --arg s "$SLUG" '.title and .slug == $s' site/_meta.json
+
+      - name: Configurar SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DOCS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DOCS_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
+
+      - name: Subir al VPS
+        env:
+          HOST: ${{ vars.DOCS_HOST }}
+        run: |
+          test -n "$HOST" || { echo "::error::Falta la variable DOCS_HOST"; exit 1; }
+          rsync -az --delete site/ "deploy@$HOST:/var/www/docs/$SLUG/"
+          ssh "deploy@$HOST" /usr/local/bin/docs-reindex
+          echo "Publicado en https://$HOST/$SLUG/" >> "$GITHUB_STEP_SUMMARY"
