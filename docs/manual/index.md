@@ -15,3 +15,5 @@ Display táctil del panel de incendio **CDI**: muestra el estado general del pan
 ## Contenido
 
 Próximamente.
+
+probando cambios
