@@ -46,5 +46,5 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.superfences
 
-nav:
-  - Inicio: index.md
+# Sin nav: el menú se arma solo con los archivos de docs/manual, ordenados por nombre
+# (01-..., 02-...). Así las páginas creadas desde el editor web aparecen solas.
