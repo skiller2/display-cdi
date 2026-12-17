@@ -1,19 +1,24 @@
----
-title: Principal
-orden: '99'
----
-
 # Display CDI
 
-![](img/qr-code-20261217-170704.svg)
+El **Display CDI** es la pantalla táctil que va junto al panel de incendio **CDI**. Muestra de un vistazo el estado del sistema (alarmas, fallas, líneas y entradas) y permite operar el panel sin una computadora: aceptar eventos, resetear, probar y configurar.
 
-Display táctil del panel de incendio **CDI**: muestra el estado general del panel, sus líneas y entradas, y permite ejecutar los comandos ACK, Reset y Test con PIN.
+![Pantalla principal con alarmas](img/main-alarma.png)
+<!-- CAPTURA: reemplazar img/main-alarma.png por una foto real del display -->
 
-!!! note "Manual en construcción"
-    Este manual todavía se está escribiendo.
+## ¿Qué se puede hacer desde el display?
 
-## Contenido
+| Tarea | Quién | Dónde |
+|---|---|---|
+| Ver el estado del sistema | Cualquiera | [Pantalla principal](02-pantalla-principal.md) |
+| Aceptar (silenciar) un evento | Cualquiera | [Comandos](03-comandos.md#aceptar-ack) |
+| Resetear la central o hacer una prueba | Usuario nivel 1 o 2 | [Comandos](03-comandos.md) |
+| Configurar líneas, entradas, usuarios, red... | Usuario nivel 2 | [Configuración](04-configuracion.md) |
 
-Próximamente.
+## Cómo leer este manual
 
-probando cambios
+- Si es la primera vez que usás el display, empezá por [Primeros pasos](01-primeros-pasos.md) y [Pantalla principal](02-pantalla-principal.md).
+- Si sos el responsable de la instalación, seguí con [Configuración](04-configuracion.md) y los capítulos siguientes.
+- Si algo no funciona, andá directo a [Solución de problemas](10-problemas.md).
+
+!!! note "Sobre las imágenes"
+    Las imágenes de este manual se generaron a partir del diseño de las pantallas, con datos de ejemplo. Los colores y la disposición coinciden con el equipo; las letras y los íconos pueden verse un poco distintos en la pantalla real.
