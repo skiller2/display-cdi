@@ -1,6 +1,6 @@
 ---
 title: Pantalla principal
-orden: '99'
+orden: '02'
 ---
 
 # Pantalla principal
