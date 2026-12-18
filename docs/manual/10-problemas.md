@@ -1,6 +1,6 @@
 ---
 title: Solución de problemas
-orden: '99'
+orden: '10'
 ---
 
 # Solución de problemas
