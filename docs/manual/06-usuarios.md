@@ -1,3 +1,8 @@
+---
+title: Códigos de acceso (usuarios)
+orden: '06'
+---
+
 # Códigos de acceso (usuarios)
 
 Define quién puede operar el panel y con qué nivel. Los mismos usuarios valen para el display y para la página web de la central.
