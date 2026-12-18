@@ -1,3 +1,8 @@
+---
+title: Pantalla principal
+orden: '99'
+---
+
 # Pantalla principal
 
 Es la pantalla que se ve siempre. Muestra **solo lo que necesita atención**: si todo está normal, la pantalla queda verde y limpia.
