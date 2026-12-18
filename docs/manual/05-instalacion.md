@@ -1,6 +1,6 @@
 ---
 title: 'Instalación: líneas, entradas y salidas'
-orden: '99'
+orden: '05'
 ---
 
 # Instalación: líneas, entradas y salidas
