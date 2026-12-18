@@ -1,3 +1,8 @@
+---
+title: Configuración
+orden: '04'
+---
+
 # Configuración
 
 Desde el display se puede configurar casi todo lo que se configura desde la página web de la central. Para entrar: botón del **engranaje azul** en la pantalla principal y código de **nivel 2**.
