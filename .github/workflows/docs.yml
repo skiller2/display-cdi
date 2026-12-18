@@ -11,6 +11,8 @@ on:
       - "docs/manual/**"
       - "mkdocs.yml"
       - "requirements-docs.txt"
+      - "overrides/**"
+      - "scripts/manual-pdf.sh"
       - ".github/workflows/docs.yml"
   workflow_dispatch: {}
 
@@ -32,10 +34,15 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-docs.txt
 
+      - name: Instalar MkDocs
+        run: pip install -r requirements-docs.txt
+
+      # Chrome headless imprime /print_page/ a docs/manual/manual-display-cdi.pdf (ignorado por git)
+      - name: Generar PDF del manual
+        run: sh scripts/manual-pdf.sh
+
       - name: Build
-        run: |
-          pip install -r requirements-docs.txt
-          mkdocs build --strict
+        run: mkdocs build --strict
 
       - name: Validar _meta.json
         run: jq -e --arg s "$SLUG" '.title and .slug == $s' site/_meta.json

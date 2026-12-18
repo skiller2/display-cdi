@@ -84,3 +84,6 @@ tools/.icongen/
 
 # MkDocs
 site/
+
+# PDF generado por scripts/manual-pdf.sh (CI)
+docs/manual/manual-display-cdi.pdf

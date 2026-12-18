@@ -6,18 +6,24 @@ site_dir: site
 
 theme:
   name: material
+  custom_dir: overrides
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  font:
+    text: Open Sans
+    code: Roboto Mono
   language: es
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: red
+      primary: white
       accent: red
       toggle:
         icon: material/weather-night
         name: Cambiar a tema oscuro
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: red
+      primary: black
       accent: red
       toggle:
         icon: material/weather-sunny
@@ -31,6 +37,17 @@ theme:
     - search.highlight
     - content.code.copy
     - toc.follow
+
+plugins:
+  - search
+  - print-site:   # último; genera /print_page/, que scripts/manual-pdf.sh imprime a PDF
+      add_to_navigation: false
+      print_page_title: Manual Display CDI
+      add_table_of_contents: true
+      toc_title: Índice
+      add_cover_page: true
+      cover_page_template: overrides/print-cover.tpl
+      enumerate_headings: false
 
 extra:
   homepage: https://docs.efaisa.com.ar/
