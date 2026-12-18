@@ -1,3 +1,8 @@
+---
+title: Dispositivos inalámbricos
+orden: '99'
+---
+
 # Dispositivos inalámbricos
 
 La central puede trabajar con pulsadores y detectores inalámbricos, agrupados en zonas.
