@@ -1,3 +1,8 @@
+---
+title: Solución de problemas
+orden: '99'
+---
+
 # Solución de problemas
 
 ## La pantalla está negra
@@ -5,7 +10,7 @@
 - Probablemente está en **ahorro de energía**. Tocá el centro de la pantalla.
 - Si no enciende, verificá que el panel CDI tenga alimentación.
 
-## Sin conexión con la central
+## Sin conexión con la central A
 
 La barra amarilla **Sin conexión con la central** indica que el display no recibe datos.
 
@@ -38,7 +43,7 @@ Después de ACK, Reset o Test el botón queda bloqueado unos 2 segundos. Esperá
 ## No se guarda la configuración
 
 | Mensaje | Causa probable |
-|---|---|
+| --- | --- |
 | Falta un usuario nivel 2 | Siempre debe quedar al menos uno |
 | Texto demasiado largo | Acortar el texto |
 | Demasiados cambios: guardar por partes | Guardar lo hecho y seguir |
