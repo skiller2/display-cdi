@@ -1,3 +1,8 @@
+---
+title: Display CDI
+orden: '99'
+---
+
 # Display CDI
 
 El **Display CDI** es la pantalla táctil que va junto al panel de incendio **CDI**. Muestra de un vistazo el estado del sistema (alarmas, fallas, líneas y entradas) y permite operar el panel sin una computadora: aceptar eventos, resetear, probar y configurar.
