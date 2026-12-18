@@ -7,29 +7,38 @@
   <link rel="stylesheet" href="{{ 'assets/stylesheets/efaisa.css' | url }}">
 {% endblock %}
 
-{% block extrahead %}
-  {{ super() }}
-  {# PDF: pie de página en español y con la tipografía del sitio (el plugin lo trae en inglés) #}
-  <style media="print">
-    @page { @bottom-right { content: "Página " counter(page) !important; font-family: Roboto, sans-serif; font-size: 9pt; color: #e60012 !important; } }
-  </style>
-{% endblock %}
-
 {% block scripts %}
   {{ super() }}
   {# Botón "Descargar PDF" en la barra superior, entre el selector de tema y el buscador #}
   <script>
     (function () {
+      var lang = (document.documentElement.lang || "es").slice(0, 2);
+      var T = {
+        es: { page: "Página", toc: "Índice", pdf: "Descargar manual en PDF" },
+        en: { page: "Page", toc: "Contents", pdf: "Download the manual as PDF" },
+        pt: { page: "Página", toc: "Índice", pdf: "Baixar o manual em PDF" },
+        it: { page: "Pagina", toc: "Indice", pdf: "Scarica il manuale in PDF" }
+      }[lang] || { page: "Página", toc: "Índice", pdf: "Descargar manual en PDF" };
+
+      // Impresión / PDF: pie de página y título del índice en el idioma de la página
+      var st = document.createElement("style");
+      st.media = "print";
+      st.textContent = '@page { @bottom-right { content: "' + T.page + ' " counter(page) !important; font-family: Roboto, "Open Sans", sans-serif; font-size: 9pt; color: #e60012 !important; } }';
+      document.head.appendChild(st);
+      var tocTitle = document.querySelector(".print-page-toc-title");
+      if (tocTitle) tocTitle.textContent = T.toc;
+
+      // Botón de descarga del PDF en la barra superior, entre el selector de tema y el buscador
       var inner = document.querySelector(".md-header__inner");
       var search = inner && inner.querySelector(".md-search");
       if (!inner || document.getElementById("pdf-download")) return;
       var a = document.createElement("a");
       a.id = "pdf-download";
       a.className = "md-header__button md-icon";
-      a.href = "/display-cdi/manual-display-cdi.pdf";
-      a.setAttribute("download", "manual-display-cdi.pdf");
-      a.title = "Descargar manual en PDF";
-      a.setAttribute("aria-label", "Descargar manual en PDF");
+      a.href = "/display-cdi/manual-display-cdi" + (lang === "es" ? "" : "." + lang) + ".pdf";
+      a.setAttribute("download", "");
+      a.title = T.pdf;
+      a.setAttribute("aria-label", T.pdf);
       a.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg>';
       inner.insertBefore(a, search);
     })();

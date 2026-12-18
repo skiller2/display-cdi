@@ -29,7 +29,6 @@ theme:
         icon: material/weather-sunny
         name: Cambiar a tema claro
   features:
-    - navigation.instant
     - navigation.tracking
     - navigation.top
     - navigation.footer
@@ -40,6 +39,29 @@ theme:
 
 plugins:
   - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: es
+          default: true
+          name: Español
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_name: Display CDI Manual
+          site_description: Touchscreen display for the CDI fire alarm panel.
+        - locale: pt
+          name: Português
+          build: true
+          site_name: Manual Display CDI
+          site_description: Display touchscreen do painel de incêndio CDI.
+        - locale: it
+          name: Italiano
+          build: true
+          site_name: Manuale Display CDI
+          site_description: Display touchscreen del pannello antincendio CDI.
   - print-site:   # último; genera /print_page/, que scripts/manual-pdf.sh imprime a PDF
       add_to_navigation: false
       print_page_title: Manual Display CDI
@@ -48,6 +70,9 @@ plugins:
       add_cover_page: true
       cover_page_template: overrides/print-cover.tpl
       enumerate_headings: false
+
+validation:
+  anchors: warn
 
 extra:
   homepage: https://docs.efaisa.com.ar/
