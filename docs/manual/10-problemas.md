@@ -10,7 +10,7 @@ orden: '99'
 - Probablemente está en **ahorro de energía**. Tocá el centro de la pantalla.
 - Si no enciende, verificá que el panel CDI tenga alimentación.
 
-## Sin conexión con la central A
+## Sin conexión con la central
 
 La barra amarilla **Sin conexión con la central** indica que el display no recibe datos.
 
