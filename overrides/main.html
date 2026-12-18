@@ -35,7 +35,7 @@
       var a = document.createElement("a");
       a.id = "pdf-download";
       a.className = "md-header__button md-icon";
-      a.href = "/display-cdi/manual-display-cdi" + (lang === "es" ? "" : "." + lang) + ".pdf";
+      a.href = "/display-cdi/" + (lang === "es" ? "" : lang + "/") + "manual-display-cdi.pdf";
       a.setAttribute("download", "");
       a.title = T.pdf;
       a.setAttribute("aria-label", T.pdf);
