@@ -1,3 +1,8 @@
+---
+title: 'Instalación: líneas, entradas y salidas'
+orden: '99'
+---
+
 # Instalación: líneas, entradas y salidas
 
 Estas pantallas definen cómo está armada la instalación. Normalmente las configura el instalador una sola vez. Ver antes [Cómo funcionan las pantallas de configuración](04-configuracion.md#como-funcionan-las-pantallas-de-configuracion).
